@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-11-21
+last_updated: 2026-11-30
 update_trigger: Sprint completed and changes reflected in docs
 status: current
 ---
@@ -15,6 +15,13 @@ status: current
 ---
 
 ## [Unreleased]
+
+## v2.29.0 — routine work runs in the session; a dispatch needs a named reason (2026-11-30)
+
+**MINOR** — no new skill; the roster stays at 16, and the standard is spec 0.21.0. Restart the session after installing.
+Released on a Codex review of the shipped diff since v2.28.0 (R1 NOT CLEAR: 2 High, 6 Med, 3 Low, all fixed in e574920b;
+R2 all resolved, one new Med fixed in f9d22a2b) and the off-host gate. SPRINT-186 (TASK-700 to TASK-704) carries the
+evidence; the consumer proof in a workdoo snapshot cut Agent calls per lane from 10 to 1 and relayed owner answers from 43 to 0.
 
 ### Changed
 - **Routine work runs in the session; a sub-agent needs a named reason** (SPRINT-186 T1, TASK-700). `/orchestrator` no longer
@@ -44,23 +51,3 @@ Released on a Codex review of the shipped diff since v2.27.0 (R1 CLEAR, no findi
 - **`/orchestrator sprint-bulk`: a pre-run sweep asks every foreseeable question at batch G1/G2 before the first dispatch; a member still blocked leaves only by the owner's ruling (TASK-696).**
 - **`/orchestrator`, `/flow`, `/prime` and `/handoff`: after G2, attended and overnight runs park a blocker, continue disjoint work and ask at the end; units advance on their own readiness instead of a wave barrier, and `/prime` surfaces the open questions from the handoff or the Execution Log (TASK-698).**
 - **`docs/research/loop-audit-2026-11.md`: a ranked audit of the lane and loop workflow (TASK-697).**
-
-## v2.27.0 — shorter skill descriptions and bodies, same behaviour (2026-11-21)
-
-**MINOR** — no new skill; the roster stays at 16, and the standard is spec 0.21.0. Restart the session after installing.
-Released on a Codex review of the shipped diff since v2.26.0 (R1 CLEAR, no findings) and the off-host gate. SPRINT-184
-(TASK-684 to TASK-693) carries the before/after evidence; each trimmed skill was run on real input before and after the trim.
-
-- **`/humanizer`: the inline commit-message path now reads the optional host glossary for Indonesian infra terms too; an absent glossary leaves the catalog defaults in use (TASK-688).**
-- **`/council` and `/lean-doc-generator`: shorter descriptions, with every trigger kept (TASK-690).**
-- **`/task-decomposer`, `/triage` and `/prime`: shorter skill bodies with unchanged behaviour; `/triage` now keeps its rejection procedure in its own `references/out-of-scope.md` (TASK-691).**
-- **`/lean-doc-generator`: shorter skill body with unchanged behaviour; promote and close approval stops, retention rules and template requirements stay in place (TASK-693).**
-
-## v2.26.0 — the dispatch trial is ruled: one opt-in cell kept, the rest back to defaults (2026-11-20)
-
-**MINOR** — no new skill; the roster stays at 16, and the standard is spec 0.21.0. Restart the session after installing.
-Released on a Codex review of the shipped diff since v2.25.0 (R1 CLEAR; its one Low, trial figures in the shipped cell
-table, was fixed before the bump) and the off-host gate. SPRINT-181 (TASK-671) carries the per-cell evidence; its RTK and
-graphify trials ship nothing (graphify Drop, RTK inconclusive, EPIC-026 closed).
-
-- **`/orchestrator`: the model-and-effort trial is ruled. Only the intake draft check (strongest tier, blind Codex pair) is kept, opt-in per host; the other cells return to their defaults and the `dispatch-trial` declaration is retired (ADR-010, TASK-671).**
