@@ -55,7 +55,7 @@ parameters.
 
 | Role | Tier | Effort | Pair | Why kept |
 |---|---|---|---|---|
-| Intake draft check: the `/task-decomposer` task draft, after the intake worker returns it and before the owner's `approve` | `decision-escalation` | high | Blind Codex pairing on the same unmodified draft; each reviewer's findings recorded | In the trial it found real defects the paired review missed, at about the paired review's cost (ADR-010 addendum) |
+| Intake draft check: the `/task-decomposer` task draft, once the draft is complete, whether inline intake or its worker wrote it, and before the owner's `approve` | `decision-escalation` | high | Blind Codex pairing on the same unmodified draft; each reviewer's findings recorded | In the trial it found real defects the paired review missed, at about the paired review's cost (ADR-010 addendum) |
 
 Tiers are remappable roles from the host's model map. `decision-escalation` is the strongest tier; an undefined role
 uses the next-strongest defined role. "Codex" means the host's declared cross-model CLI, selected by `via <cli>` in
