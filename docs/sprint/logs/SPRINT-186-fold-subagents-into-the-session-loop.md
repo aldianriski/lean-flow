@@ -53,3 +53,4 @@ G1 stands at 752d193f. G2: the coordinator's design record (scratchpad `SPRINT-1
 Owner rulings at the intent popup, verbatim: attribution "Use the Base-directory line (Recommended)" (scope-change above) · P1 pass "Pass at the proposal (Recommended)" · spend "15 USD, track as we go (Recommended)".
 Coordinator rulings (settled facts): compaction summary = the session history opening with the harness's continued-from-a-previous-conversation summary; a fresh session started from a `/handoff` doc has none · the only "worker returns" draft-check wording is dispatch.md § Kept cell · adoption uses `ListAgents` + `SendMessage` with the full brief · the live checkout is `claude --plugin-dir D:/Project/lean-flow` at the commit holding T1 to T4 · trivial work needs no condition; only a dispatch names one.
 Owner answer verbatim: "Sign G2 + start W1 (Recommended)".
+consequence · T1 · behaviour:low · governance:high

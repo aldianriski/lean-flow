@@ -235,6 +235,9 @@ A gated loop: you give intent → it becomes tasks → executes with human check
 gates are **inline checklists** (lean-flow ships no agent definitions of its own), and the loop dispatches Claude's
 **built-in** agents where they help — recon → `Explore`, review → `/code-review`, verify → `/verify`,
 security → `/security-review`. `/council` is the one skill that orchestrates sub-agents internally.
+Routine work runs in the session itself; a sub-agent is dispatched only for a named reason (bulky output, two or more
+parallel worktree tasks, a black-box check, the cross-model route, or a worker you ask for), so answers and findings are
+not relayed through workers ([`dispatch.md`](skills/orchestrator/references/dispatch.md), ADR-010).
 A repo can opt in to the [cross-model route](skills/orchestrator/references/cross-model-route.md) to have another
 provider's CLI review, build or diagnose. The route is off by default.
 A host can opt in to one [kept dispatch cell](skills/orchestrator/references/dispatch.md#kept-cell-opt-in-per-host): the intake draft check runs on the strongest tier at high effort, blind-paired with Codex. Without the opt-in, dispatch keeps its defaults.

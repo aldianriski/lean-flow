@@ -39,7 +39,7 @@ Every skill works standalone; the loop is just the order they reward most togeth
 new behaviour→`/tdd` **(default, test-first)** · bug→`/diagnose` · hard-to-change→`/refactor-advisor` · docs/spike→direct. `/prototype` feeds design (can't resolve on paper → fold into G2 + ADR); `/council` feeds a hard fork → verdict → ADR §4.
 
 ## Built-in leverage
-lean-flow ships **no custom agent definitions and no hooks today** — both are *admissible* under ADR-044, held to ADR-001's bar, and the first hook candidate was withdrawn at review (TASK-366). It dispatches Claude's built-ins in **isolated passes** (fresh context): recon→`Explore` ·
+lean-flow ships **no custom agent definitions and no hooks today** — both are *admissible* under ADR-044, held to ADR-001's bar, and the first hook candidate was withdrawn at review (TASK-366). Routine work runs inline on the session model; a class row names the model only for an admitted dispatch (`dispatch.md`), such as the built-ins in **isolated passes** (fresh context): recon→`Explore` ·
 `/code-review` (small/med → one scoped `sonnet`; **Standards vs Spec** reported separately; the worst finding per axis feeds **one bounded builder retry** — attended auto; unattended only per ADR-022's mechanical carve-out, → `review-scoping.md` § The revise loop) · `/verify` · `/security-review` ·
 `/council` (internal sub-agents); commands `/goal /plan /batch /loop /run /simplify`. Wiring → docs/architecture/overview.md § Key integration points. Cross-model route (opt-in): another provider's CLI may review, build or diagnose; see `orchestrator/references/cross-model-route.md`.
 cross-model: draft-review, design-review, code-review, build, diagnose via codex
@@ -86,13 +86,13 @@ A HITL step is **parked**: record → continue disjoint AFK → clean halt via `
 **Continuation contract** — a run does not pause between tasks the owner already approved, and ends at exactly one of five terminal states, named in the rollup by the launcher: `PLAN_EXHAUSTED` · `AUTHORITY_BOUNDARY` · `HARD_FAILURE` · `BUDGET_STOP` · `USER_STOP` → `orchestrator/references/night-run.md` Part 0b. After G2, attended and overnight runs follow one rule: park the blocked unit, continue disjoint approved work, ask at the end (attended: one frontier round; overnight: the `/handoff` slot plus a Log digest `/prime` recovers); user and budget stops, hard failures and pre-execution gates still halt at once → `sprint-bulk-run.md` § Runtime.
 
 ## Model tiers (dispatch discipline · ADR-010)
-Route by **nature, not size — ambiguity & consequence up, volume & repetition down**. lean-flow controls only the models it **dispatches** (Agent-tool `model:`); the session model is advisory. **Role-based + remappable** — undefined role → next-strongest defined.
+Route by **nature, not size — ambiguity & consequence up, volume & repetition down**. Inline work runs on the session model (advisory); a class row sets an admitted dispatch's `model:`. **Role-based + remappable** — undefined role → next-strongest defined.
 
 | Role (default) | Fires on |
 |---|---|
 | `decision` → **Opus** *(session · advisory)* | gates · grill · design · synthesis · review judgment · council chairman |
-| `execution` → **Sonnet** *(dispatched)* | implement · recon (`Explore`) · council advisors + review · research |
-| `mechanical-ingest` → **Haiku** *(dispatched)* | bulk extraction · validation · triage · high-volume reads |
+| `execution` → **Sonnet** *(if dispatched)* | implement · recon (`Explore`) · council advisors + review · research |
+| `mechanical-ingest` → **Haiku** *(if dispatched)* | bulk extraction · validation · triage · high-volume reads |
 
 **`decision-escalation` → Fable**: manual by default on two execution failures or ADR-grade fork (opt. `/council`); **no automated ladder** (fail-point built-in allowed, never hook). Spawn-with-brief: execution gets procedure skill (runtime Skill, `general-purpose`), not paraphrase; G1/G2 + review guard quality. Routing, preflight → `orchestrator/references/dispatch.md`.
 Opted in here: intake draft check (`decision-escalation` high, blind Codex pair; cell in `dispatch.md`).

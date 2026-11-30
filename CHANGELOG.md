@@ -16,6 +16,13 @@ status: current
 
 ## [Unreleased]
 
+### Changed
+- **Routine work runs in the session; a sub-agent needs a named reason** (SPRINT-186 T1, TASK-700). `/orchestrator` no longer
+  dispatches every Implement step. It builds routine steps itself and dispatches only for bulky output, two or more parallel
+  disjoint units, a black-box review, verify or builder check, the cross-model route, or a worker the owner or a compaction asks
+  for; the dispatch names its reason and gets its procedure skill. A lone ready task runs inline. ADR-010 carries the amendment.
+  Why: on a consumer repo the old rule produced 10 dispatches and 43 relayed messages in one lane against 17 edits of its own.
+
 ## v2.28.0 — hand-off offers, a pre-run sweep and one park rule (2026-11-22)
 
 **MINOR** — no new skill; the roster stays at 16, and the standard is spec 0.21.0. Restart the session after installing.
