@@ -39,7 +39,7 @@ Default-spawn sends routine work to subagents, and the article, Bloodlines and E
 **Acceptance:** the ADR-010 amendment, SKILL.md § Phases and dispatch.md state one closed list of admitted dispatch conditions, and the old default-spawn wording census reads 0.
 
 ### T2 — Run intake and promote inline by default `[size: S · risk: low · class: execution · HITL · J2]`
-Layers: `skills/task-decomposer/SKILL.md` · `skills/task-decomposer/references/intake-brief.md` · `skills/lean-doc-generator/SKILL.md` · `skills/lean-doc-generator/references/promote-brief.md` · `skills/orchestrator/references/dispatch.md`
+Layers: `skills/task-decomposer/SKILL.md` · `skills/task-decomposer/references/intake-brief.md` · `skills/lean-doc-generator/SKILL.md` · `skills/lean-doc-generator/references/promote-brief.md` · `skills/orchestrator/references/dispatch.md` · `docs/work/review/TASK-702-run-one-builder-check-reader-per-g2-batch.md`
 Depends-on: T1
 Cites: TASK-701 · `skills/orchestrator/references/mode-choice.md`
 The worker route relays each frontier round by SendMessage. Second writer of dispatch.md (§ Kept cell), after T1.
