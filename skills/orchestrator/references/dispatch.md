@@ -29,7 +29,8 @@ session model. A dispatch is admitted only when it names one of these conditions
 - **(e) a worker by trigger**: the session already carries a compaction summary (its history opens with the harness's
   continued-from-a-previous-conversation summary), or the owner or a coordinator brief asks for a worker. Then the
   work goes to a worker briefed per this file (build: `worker-brief.md`; intake or promote: that skill's own brief):
-  after a compaction, each remaining build unit; on an explicit ask, exactly the work asked for.
+  after a compaction, each remaining build unit; on an explicit ask, exactly the work asked for. A `decision` in that
+  work (a design or gate call) stays with the session; the worker implements.
 
 Trivial and `decision`-nature work never needs a condition, because it is not dispatched. Inline build work keeps the
 secret-files rule a builder brief carries: never open `.env`, `.env.*`, key or credential files, or anything the host's
