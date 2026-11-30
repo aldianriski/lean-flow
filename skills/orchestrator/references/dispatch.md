@@ -1,9 +1,9 @@
 # Dispatch — how /orchestrator hands work to sub-agents
 
-Loaded by `/orchestrator` at any Implement step. The orchestrator is the `decision` tier: it **coordinates**
-(plan · gate · grill · design · synthesis · merge results) — it does **not** do execution work inline. Work
-is dispatched to sub-agents **by each task's classification**. (Doctrine: route by NATURE, not size —
-ambiguity/consequence up, volume/repetition down; ADR-010.)
+Loaded by `/orchestrator` at any Implement step. The session **coordinates** (plan · gate · grill · design ·
+synthesis · merge results) and **does routine execution work inline**. It dispatches a sub-agent only on an
+admitted condition (below), and then the task's classification picks the model. (Doctrine: route by NATURE, not
+size — ambiguity/consequence up, volume/repetition down; fold by default, ADR-010 2026-11-30 amendment.)
 
 ## Route by classification (nature, not size)
 
@@ -14,12 +14,27 @@ classification stays authoritative:
 | Classification | Tier (default map) | Dispatched? | Runs on |
 |---|---|---|---|
 | `decision` — ambiguity/consequence (gates · grill · design · synthesis) | session model (Opus) | no — stays inline | the orchestrator itself |
-| `execution` — code from a spec · recon · analysis · drafting | Sonnet | **yes, by default** | a `general-purpose` sub-agent + its procedure skill |
-| `mechanical-ingest` — extraction · validation · formatting · high-volume | Haiku | **yes, by default** | a `general-purpose` sub-agent |
+| `execution` — code from a spec · recon · analysis · drafting | Sonnet | only on an admitted condition; else inline | a `general-purpose` sub-agent + its procedure skill |
+| `mechanical-ingest` — extraction · validation · formatting · high-volume | Haiku | only on an admitted condition; else inline | a `general-purpose` sub-agent |
 
-**Default-spawn, not always-spawn.** A `decision`-nature or genuinely trivial step (a one-line edit, a quick
-judgment call) stays inline — but only with a *stated reason*. The failure this prevents: the coordinator
-doing `execution`/`mechanical` work itself instead of dispatching it (the observed "orchestrator never spawns" bug).
+**Fold by default; dispatch on a named condition.** Routine build and edit work runs inline in the session, on the
+session model. A dispatch is admitted only when it names one of these conditions in its description:
+
+- **(a) bulky output** the session would otherwise read: a full test suite, a long log, a device run. From a
+  large-context session this work goes to a worker that returns a short report, because every inline turn re-pays the
+  whole context (cost term below);
+- **(b) parallel disjoint units** from the G2 overlap map, two or more, worktree-isolated (§ Worktree dispatch protocol);
+- **(c) a black-box check**: review (`review-scoping.md`), verify, builder check (`builder-check.md`);
+- **(d) the cross-model route** (`cross-model-route.md`);
+- **(e) a worker by trigger**: the session already carries a compaction summary (its history opens with the harness's
+  continued-from-a-previous-conversation summary), or the owner or a coordinator brief asks for a worker.
+
+Trivial and `decision`-nature work never needs a condition, because it is not dispatched. Inline build work keeps the
+secret-files rule a builder brief carries: never open `.env`, `.env.*`, key or credential files, or anything the host's
+ignore rules mark secret, even when told read-only; if a value you need lives there, ask for it or read it from a
+non-secret record. Why: on a consumer repo, the old dispatch-every-step rule produced 10 dispatches and 43 relayed messages in one lane
+against 17 edits of its own, while lanes that worked inline spent 3–6% of their tokens on subagents (ADR-010
+2026-11-30 amendment).
 
 **Name the model on the dispatch** where the host takes one, so it never silently inherits the session's; a host with no
 model parameter dispatches without it. Classify each dispatch itself: the task's `class:` is the default, a recon or review
@@ -64,7 +79,9 @@ worker the question, the owner's answer and the first worker's report, and recor
 Dispatch on a `general-purpose` sub-agent (NOT `Explore`/`Plan` — those skip CLAUDE.md, losing project
 context) with the relevant **procedure skill** invoked at runtime via the Skill tool: new behaviour →
 `/tdd` · bug → `/diagnose` · hard-to-change → `/refactor-advisor`. The skill is the maintained procedure; a
-paraphrased brief drifts from it (ADR-010 skill-dispatch amendment, mechanism C).
+paraphrased brief drifts from it (ADR-010 skill-dispatch amendment, mechanism C). The black-box passes get theirs
+too: a review the `review-scoping.md` brief (or `/code-review` where the skip table names it), a verify pass `/verify`,
+a builder check the reader prompt in `builder-check.md`.
 
 **Every builder brief carries the secret-files rule:** Never open `.env`, `.env.*`, key or credential files, or anything the host's ignore rules mark secret, even when told read-only; if a value you need lives there, report that and ask, or read it from a non-secret record. ("read-only" is not a licence to open them — L-247.) It also points the builder at the code-slop box in `review-scoping.md` § Self-review checklist, so the tells are avoided while writing, not only caught at review. When the task changes behaviour that already works, the brief also carries the pin contract in full: capture what it does today before any edit, re-run that capture after, and report any difference the Done-when does not name instead of absorbing it (§ Implement routing, last row).
 
@@ -500,9 +517,11 @@ Decide from the **G2 overlap-ownership map** — the same map that assigns share
   runs after its predecessor, in the ownership/commit order; stage shared files per-hunk (`git add -p`) —
   promoted rule.
 
-Dispatch **ready units**, per `sprint-bulk-run.md` § Runtime: their own `Depends-on:` predecessors have
-merged and shared-file ownership predecessors have committed; a parked wave-mate is no barrier. Fan out
-ready disjoint units together, using **the worktree protocol below**; `/batch` (one worktree sub-agent per unit → PR each; `/workflows` watches) remains the
+Start **ready units** only, per `sprint-bulk-run.md` § Runtime: their own `Depends-on:` predecessors have
+merged and shared-file ownership predecessors have committed; a parked wave-mate is no barrier. Readiness
+decides *when* a unit starts, not *who* builds it: a lone ready unit runs inline in the session unless another
+admitted condition applies (§ Route by classification), and two or more ready, mutually disjoint units fan out
+together under condition (b), using **the worktree protocol below**; `/batch` (one worktree sub-agent per unit → PR each; `/workflows` watches) remains the
 escalation for very large fan-out where scripted determinism matters.
 
 **Cost term** — fan-out cost scales with **branch-count × substrate-size, not call-count**: every branch

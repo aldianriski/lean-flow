@@ -198,3 +198,41 @@ Every strongest-tier cell that was dropped, never fired or inconclusive is back 
 The trial label and the `dispatch-trial` declaration are retired; the amendment above stays as the record of the trial.
 
 The kept intake draft check is a standing per-host opt-in. It supersedes the 2026-11-16 amendment's wording that the cells apply only where the host declares `dispatch-trial` and stop at the named sprint's close. The same-provider `/diagnose` strongest-tier admission in that amendment lapses with the Diagnose escalation cell. The 2026-11-13 cross-model diagnose handoff is unchanged.
+
+## Amendment (2026-11-30) — fold by default: routine work inline, dispatch on a named condition
+
+**Status:** accepted · supersedes the 2026-07-10 amendment's item 1 (the coordinator does not execute inline; default-spawn),
+and the 2026-07-29 amendment's reading of the cost term as sharpening default-spawn. **Source:** owner rulings by popup,
+2026-11-30 (SPRINT-186, TASK-700); the claude.com article "Building agents: when to fold subagents into your main agent
+loop" (2026-10-22).
+
+**Context.** Default-spawn made every Implement step a dispatch. On a consumer repo (motion-studio, 2026-11-26, plugin
+2.28.0) one lane session made 10 `Agent` dispatches and 43 `SendMessage` calls against 17 edits of its own, most of the
+messages relaying owner answers and review findings to workers. The Bloodlines lanes (2026-11-14/15), which did their work
+inline, spent 3–6% of their tokens on subagents. EPIC-024's router trial found that moving shell and edit work to workers
+cut the router's cost by about 4% while worker cost rose about 3.5 times. The article reaches the same conclusion: one loop
+with skills and tools by default, and a subagent only for context bloat, parallel work in fresh contexts, or conflicting
+tools or instructions, with black-box verification a named good use. Each handoff loses detail.
+
+**Decision.**
+1. Routine build and edit work runs **inline in the session**. A dispatch is admitted only when it names one condition:
+   (a) bulky output the session would otherwise read (a full test suite, a long log, a device run);
+   (b) parallel disjoint units from the G2 overlap map, at least two, worktree-isolated;
+   (c) a black-box check: review, verify, builder check;
+   (d) the cross-model route;
+   (e) the session already carries a compaction summary, or the owner or a coordinator brief asks for a worker.
+   An admitted dispatch names its condition in its description. Trivial work needs no condition, because it is not dispatched.
+2. The 2026-07-10 amendment's item 2 (parallel vs sequential from the overlap map) stands as condition (b); sequential
+   work runs inline in ownership order.
+3. A class row picks the model only for an admitted dispatch; inline work runs on the session model.
+4. An admitted dispatch is handed its procedure skill (the skill-dispatch amendment, mechanism C), extended to the
+   black-box passes: a review gets the review-scoping brief, a verify pass `/verify`, a builder check its reader prompt.
+5. Inline build work keeps the secret-files rule every builder brief carries.
+
+**Consequences.** The session's context grows with the work it does itself; conditions (a) and (e) are the valve, and lane
+rotation (`coordinator.md` § 8) bounds a long session. Fewer handoffs means fewer relayed answers and summaries. This is
+still a prompt-driven rule, not a guarantee. Operational detail → `skills/orchestrator/references/dispatch.md` § Route by
+classification.
+
+**Rejected:** removing the worker briefs (they serve condition (e)); a new checker for dispatch reasons (no measured defect
+yet; TASK-704's consumer proof counts them by hand).
