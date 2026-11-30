@@ -63,3 +63,12 @@ Checks: census 0 hits over skills/, CONTEXT, README; SKILL.md 140 lines; check-d
 Files Changed rows (T1): docs/adr/ADR-010-model-dispatch-role-tiers.md · skills/orchestrator/SKILL.md · skills/orchestrator/references/dispatch.md.
 consequence · T2 · behaviour:low · governance:high
 consequence · T3 · behaviour:low · governance:high
+review · T2 · scoped-reviewer · behaviour:low · governance:high
+review · T3 · scoped-reviewer · behaviour:low · governance:high
+
+### 2026-11-30 | progress | T2 (TASK-701) and T3 (TASK-702) done, Codex reviewed jointly
+worker · T2 · none (inline, coordinator) · session model · none
+worker · T3 · none (inline, coordinator) · session model · none
+W2 ran T2 then T3 inline (D5), although the two units are disjoint and condition (b) admits a fan-out: the owner's D5 ruling builds inline. T2 6724a5ea (both Worker-route lines, both brief openings, dispatch.md § Kept cell, the two worker-first reader lines); T3 c214cacc (builder-check.md step 1, packet, prompt; SKILL.md G2 line); coordinator CHANGELOG e265ee91, a8c5c963. Codex joint review (`gpt-6.2-astra`): T2 NOT CLEAR (Med: the trigger could read as dispatching on an explicit ask on a host without resumable subagents), T3 CLEAR with two Lows. Fix pass 75ff3b4b (capability gate first in all four places) and 8e5411e6 (condition (c) named in the reader spawn's description; the fallback's plural kept, correct for a batch). T2 re-review: VERDICT CLEAR. Codex tokens 16,158 and 8,153.
+Checks: line counts 130 / 138 / 140; record-line fixtures 93 pass; night-run.md unchanged since plan_commit; tick writer re-ran check-sprint-by-reference (6 pass) and check-layers-completeness (15 pass).
+Files Changed rows: T2 skills/task-decomposer/SKILL.md · skills/task-decomposer/references/intake-brief.md · skills/lean-doc-generator/SKILL.md · skills/lean-doc-generator/references/promote-brief.md · skills/orchestrator/references/dispatch.md; T3 skills/orchestrator/references/builder-check.md · skills/orchestrator/SKILL.md.
