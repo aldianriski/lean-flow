@@ -4,7 +4,7 @@ slug: fold-subagents-into-the-session-loop
 owner: Maintainer
 last_updated: 2026-11-30
 status: active
-plan_commit: <sha, set after plan locked>
+plan_commit: 90c93168
 update_trigger: sprint execute/close events
 ---
 
