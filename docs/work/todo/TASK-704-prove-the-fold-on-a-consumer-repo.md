@@ -37,8 +37,9 @@ the article's support-agent regression showed in only one of two runs. Owner rul
       condition; the builder check is one spawn for the batch.
 - [ ] An evidence file records per run: Agent calls by purpose, main-session Edit/Write count, SendMessage count, set
       against the motion-studio 2026-11-26 counts (lane 93732c4e: 10 Agent, 17 Edit/Write, 43 SendMessage).
-- [ ] Each counted run is attributable: its `system/init` event shows the plugin loaded from the candidate checkout, its
-      Skill calls succeed, and it starts from the same reverted snapshot state as its twin.
+- [ ] Each counted run is attributable: the skill invocations in its transcript show "Base directory for this skill:" under
+      the candidate checkout `D:\Project\lean-flow\skills\`, its Skill calls succeed, and it starts from the same reverted
+      snapshot state as its twin.
 - [ ] The workdoo snapshot is reverted afterwards and its status is clean.
 - [ ] Negative: a run whose Skill call was blocked is void and re-run, not counted; a run that dispatches a lane as a
       subagent fails P1.
