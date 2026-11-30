@@ -54,3 +54,10 @@ Owner rulings at the intent popup, verbatim: attribution "Use the Base-directory
 Coordinator rulings (settled facts): compaction summary = the session history opening with the harness's continued-from-a-previous-conversation summary; a fresh session started from a `/handoff` doc has none · the only "worker returns" draft-check wording is dispatch.md § Kept cell · adoption uses `ListAgents` + `SendMessage` with the full brief · the live checkout is `claude --plugin-dir D:/Project/lean-flow` at the commit holding T1 to T4 · trivial work needs no condition; only a dispatch names one.
 Owner answer verbatim: "Sign G2 + start W1 (Recommended)".
 consequence · T1 · behaviour:low · governance:high
+review · T1 · scoped-reviewer · behaviour:low · governance:high
+
+### 2026-11-30 | progress | T1 (TASK-700) done: fold by default shipped, Codex reviewed
+worker · T1 · none (inline, coordinator) · session model · none
+Built inline by the coordinator (D5): e63fcc5a (ADR-010 amendment, SKILL.md § Phases and step 3, dispatch.md), coordinator lines 8ef84a30 (CONTEXT, README, CHANGELOG). Codex code review (`gpt-6.2-astra`, cross-model code-review): round 1 Standards clear, Spec NOT CLEAR (High: step 3 ran a lone unit inline unconditionally; Med: the parallel test excluded units sharing a merged predecessor; Med: condition (e) had no routing action; Low: README/CHANGELOG lists incomplete). One bounded fix pass e75622d2 + e168f3d2. Re-review: all four RESOLVED; one new Med (condition (e) could hand a worker a decision) fixed in one clause in the done commit, no third review (revise loop). Codex tokens 19,098 and 11,350.
+Checks: census 0 hits over skills/, CONTEXT, README; SKILL.md 140 lines; check-doc-caps 0 FAIL, token budget ~10977 of 11021; dispatch-preflight and worktree-base fixtures all green; orchestrator-store fixtures 42 pass.
+Files Changed rows (T1): docs/adr/ADR-010-model-dispatch-role-tiers.md · skills/orchestrator/SKILL.md · skills/orchestrator/references/dispatch.md.
