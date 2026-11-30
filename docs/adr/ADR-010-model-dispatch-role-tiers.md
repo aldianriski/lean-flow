@@ -223,7 +223,7 @@ tools or instructions, with black-box verification a named good use. Each handof
    (e) the session already carries a compaction summary, or the owner or a coordinator brief asks for a worker.
    An admitted dispatch names its condition in its description. Trivial work needs no condition, because it is not dispatched.
 2. The 2026-07-10 amendment's item 2 (parallel vs sequential from the overlap map) stands as condition (b); sequential
-   work runs inline in ownership order.
+   work runs inline in ownership order unless another admitted condition applies.
 3. A class row picks the model only for an admitted dispatch; inline work runs on the session model.
 4. An admitted dispatch is handed its procedure skill (the skill-dispatch amendment, mechanism C), extended to the
    black-box passes: a review gets the review-scoping brief, a verify pass `/verify`, a builder check its reader prompt.

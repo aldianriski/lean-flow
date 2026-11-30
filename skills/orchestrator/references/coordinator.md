@@ -41,7 +41,8 @@ A lane brief carries:
 - ceiling `<n>` (default 200k); at a task boundary write `/handoff` and send 'rotate me `<handoff path>`'.
 - the **reply requested** (what the lane sends back, and when);
 - the **work rule**: routine work inline in the lane; dispatch only on `dispatch.md` § Route by classification's admitted
-  conditions; ask your own owner popups, never relay a worker's.
+  conditions; ask your own owner popups; a dispatched worker's `blocked` question is yours to ask (parked post-G2 per
+  `sprint-bulk-run.md` § Runtime), and its answer goes back to that worker by `SendMessage`.
 
 A brief never claims a G1 or G2 sign-off the owner did not give. A gate the owner already signed (for example an
 owner-signed plan standing as the batch G1/G2) is cited by its record; any other gate goes to the owner as a popup in the

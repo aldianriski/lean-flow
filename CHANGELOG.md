@@ -19,18 +19,18 @@ status: current
 ### Changed
 - **Routine work runs in the session; a sub-agent needs a named reason** (SPRINT-186 T1, TASK-700). `/orchestrator` no longer
   dispatches every Implement step. It builds routine steps itself and dispatches only for bulky output, two or more parallel
-  disjoint units, a black-box review, verify or builder check, the cross-model route, or a worker (the session already carries
-  a compaction summary, or the owner or a coordinator brief asks for one); the dispatch names its reason and gets its procedure skill. A lone ready task runs inline. ADR-010 carries the amendment.
+  disjoint units, a black-box review, verify or builder check, the cross-model route, or a worker on a host that supports one (the session already carries
+  a compaction summary, or the owner or a coordinator brief asks for one); the dispatch names its reason and gets its procedure skill. A lone ready task runs inline unless another named reason applies. ADR-010 carries the amendment.
   Why: on a consumer repo the old rule produced 10 dispatches and 43 relayed messages in one lane against 17 edits of its own.
 - **Intake and promote run in the session** (SPRINT-186 T2, TASK-701). `/task-decomposer` and `/lean-doc-generator promote` ask
-  their own question rounds instead of relaying each answer to a worker. The worker briefs stay for a session that already carries
-  a compaction summary, or when the owner or a coordinator asks for one. The opt-in intake draft check fires on either route's draft.
+  their own question rounds instead of relaying each answer to a worker. The worker briefs stay for an attended session with `Agent` and resumable subagents that
+  already carries a compaction summary, or where the owner or a coordinator asks for a worker; an unattended promote still parks. The opt-in intake draft check fires on either route's draft.
 - **One builder-check reader per G2 batch** (SPRINT-186 T3, TASK-702). The G2 fresh reader now reads every task design in the
   batch in one pass and tags each finding with its task, instead of one reader per task. Each task still gets its own
   `builder-check · Tn` line, so night-run pre-flight is unchanged.
 - **A lane is a separate session, never a sub-agent** (SPRINT-186 T4, TASK-703). Asking for a lane or a new session, or opening
   one and asking to delegate to it, now loads the coordinator procedure even while one session runs. A requested lane is
-  proposed with its full brief and launched with `claude --bg`; a session the owner opened is found with `ListAgents` and sent
+  proposed with its full brief and launched with `claude --bg` only after the owner approves it; a session the owner opened is found with `ListAgents` and sent
   the full brief, which now carries the work rule (routine work inline, dispatch only on a named condition, ask your own popups).
 
 ## v2.28.0 — hand-off offers, a pre-run sweep and one park rule (2026-11-22)

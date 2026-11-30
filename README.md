@@ -237,7 +237,7 @@ gates are **inline checklists** (lean-flow ships no agent definitions of its own
 security → `/security-review`. `/council` is the one skill that orchestrates sub-agents internally.
 Routine work runs in the session itself; a sub-agent is dispatched only for one of the named reasons in
 [`dispatch.md`](skills/orchestrator/references/dispatch.md) § Route by classification (for example bulky output, parallel
-worktree tasks or a black-box check), so answers and findings are not relayed through workers (ADR-010).
+worktree tasks or a black-box check), so routine work does not round-trip through workers (ADR-010).
 A repo can opt in to the [cross-model route](skills/orchestrator/references/cross-model-route.md) to have another
 provider's CLI review, build or diagnose. The route is off by default.
 A host can opt in to one [kept dispatch cell](skills/orchestrator/references/dispatch.md#kept-cell-opt-in-per-host): the intake draft check runs on the strongest tier at high effort, blind-paired with Codex. Without the opt-in, dispatch keeps its defaults.

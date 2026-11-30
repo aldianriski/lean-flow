@@ -26,7 +26,8 @@ session model. A dispatch is admitted only when it names one of these conditions
 - **(b) parallel disjoint units** from the G2 overlap map, two or more, worktree-isolated (§ Worktree dispatch protocol);
 - **(c) a black-box check**: review (`review-scoping.md`), verify, builder check (`builder-check.md`);
 - **(d) the cross-model route** (`cross-model-route.md`);
-- **(e) a worker by trigger**: the session already carries a compaction summary (its history opens with the harness's
+- **(e) a worker by trigger**, on a host with `Agent` and resumable subagents (intake and promote: attended only; an
+  unattended promote still parks): the session already carries a compaction summary (its history opens with the harness's
   continued-from-a-previous-conversation summary), or the owner or a coordinator brief asks for a worker. Then the
   work goes to a worker briefed per this file (build: `worker-brief.md`; intake or promote: that skill's own brief):
   after a compaction, each remaining build unit; on an explicit ask, exactly the work asked for. A `decision` in that
@@ -539,8 +540,8 @@ about 3.5 times (lean-flow's EPIC-024 router trial).
 
 This protocol covers in-session worktree agents; separate lane sessions per stream → `coordinator.md`.
 
-Fires at **sprint-bulk** when the G2 overlap map marks a batch's tasks disjoint (no shared file,
-no `depends-on`): dispatch one `Agent(isolation: "worktree")` call per disjoint task, all in a
+Fires at **sprint-bulk** when the G2 overlap map marks two or more ready tasks disjoint (no shared file and no
+dependency between them; condition (b)): dispatch one `Agent(isolation: "worktree")` call per disjoint task, all in a
 **single message**. Soft cap **3–5 concurrent** — no first-party concurrency limit is published
 (folklore only); revisit if one ships. Rationale/decisions: the lean-flow repo's `docs/research/fog-fleet-orchestration.md`.
 
@@ -632,8 +633,8 @@ on the next unpushed commit, which is a coincidence wearing a fix's clothes.
 
 **Corollary that survives either setting: a task EDITING a file that exists only in unpushed commits
 must not be worktree-dispatched under a `"fresh"` base** — the merge becomes add/add on that file.
-Fall back to shared-tree parallel dispatch (disjoint files, agents run no git writes, coordinator
-commits sequentially). Where the stale base is merely inconvenient rather than disqualifying, brief
+Fall back to building those tasks sequentially inline in ownership order; condition (b) admits only
+worktree-isolated parallel units, so there is no shared-tree parallel dispatch. Where the stale base is merely inconvenient rather than disqualifying, brief
 agents to read newer docs via `git show main:<path>` (read-only, L-043-safe); the three-way merge
 reconciles the old base as long as only the task's own files changed on its branch.
 
@@ -880,6 +881,6 @@ diagnosis handoff per [cross-model-route.md](cross-model-route.md), a single sec
 
 ## The ceiling (honest)
 
-This is a **prompt-driven** skill: it makes dispatch the strong *default*, but can't *guarantee* the model
-spawns. For large disjoint fan-out where determinism matters, use `/batch` (one worktree sub-agent per unit)
+This is a **prompt-driven** skill: it makes inline work the default and a named-condition dispatch the exception, but
+can't *guarantee* the model follows either. For large disjoint fan-out where determinism matters, use `/batch` (one worktree sub-agent per unit)
 or `/workflows` — the deterministic path lean-flow deliberately keeps out of core (agent-free, ADR-002).
