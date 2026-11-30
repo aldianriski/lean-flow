@@ -12,7 +12,7 @@ version: "0.4.0"
 Generate high-signal docs against a canonical format. Every template ships inside this skill under
 `${CLAUDE_SKILL_DIR}/`; the standard itself is cited from the versioned `spec/STANDARD.md` — the
 SSOT for every standard-owned rule (ADR-023).
-**Inline by default; worker route on a trigger** — `promote` runs inline in this session and asks its own popups. Follow `${CLAUDE_SKILL_DIR}/references/promote-brief.md` before source reads only when attended with Agent + resumable subagents **and** the session already carries a compaction summary or the owner / a coordinator brief asks for a worker. Otherwise (including unattended), read inline as below; unattended promote still parks. Workers do not redispatch promote.
+**Inline by default; worker route on a trigger** — `promote` runs inline in this session and asks its own popups. Use the worker route (`${CLAUDE_SKILL_DIR}/references/promote-brief.md`, before source reads) only in an attended session with Agent + resumable subagents; in such a session, use it when the history opens with a compaction summary or the owner / a coordinator brief asks for a worker. Otherwise (including unattended), read inline as below; unattended promote still parks. Workers do not redispatch promote.
 
 ## Golden Rule
 

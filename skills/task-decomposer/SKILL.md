@@ -12,7 +12,7 @@ version: "0.2.0"
 Translate any form of human intent into fully-formed `TASK-NNN` task files. The approved output
 serves as the scope gate — `/orchestrator` G1 then runs as a fast-path confirm (scope unchanged?),
 not a re-grill.
-**Inline by default; worker route on a trigger** — intake runs inline in this session and asks its own frontier popups. Follow `${CLAUDE_SKILL_DIR}/references/intake-brief.md` before source reads only when attended with Agent + resumable subagents **and** the session already carries a compaction summary or the owner / a coordinator brief asks for a worker. Otherwise (including unattended), read inline as below. Workers follow the procedure inline without redispatching intake.
+**Inline by default; worker route on a trigger** — intake runs inline in this session and asks its own frontier popups. Use the worker route (`${CLAUDE_SKILL_DIR}/references/intake-brief.md`, before source reads) only in an attended session with Agent + resumable subagents; in such a session, use it when the history opens with a compaction summary or the owner / a coordinator brief asks for a worker. Otherwise (including unattended), read inline as below. Workers follow the procedure inline without redispatching intake.
 `TODO.md` present and no `docs/work/` → v1 · both present → mixed · only `docs/work/` → v2 (existence only, never content).
 On v1 or mixed, name it and refuse to write — point to `/lean-doc-generator migrate`, the only 2.x path for a v1 tree.
 

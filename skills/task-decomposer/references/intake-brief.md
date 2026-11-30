@@ -1,6 +1,6 @@
 # Intake worker brief
 
-Use this brief only when attended with `Agent` + resumable subagents **and** the session already carries a compaction summary (its history opens with the harness's continued-from-a-previous-conversation summary) or the owner / a coordinator brief asks for a worker. Otherwise the session runs intake inline and asks its own frontier popups; no owner answer is relayed to a worker.
+Use this brief only in an attended session with `Agent` + resumable subagents; in such a session, use it when the history opens with the harness's continued-from-a-previous-conversation (compaction) summary or the owner / a coordinator brief asks for a worker. Otherwise the session runs intake inline and asks its own frontier popups; no owner answer is relayed to a worker.
 
 Coordinator: paste everything from the `Worker contract (lean-flow):` line down as the start of one general-purpose Agent dispatch, then the packet below; keep its id for every resume.
 Name the execution tier on the dispatch where the host takes a model (`sonnet` on Claude), so the worker never inherits the session's; the coordinator's review stays on the session model.
