@@ -27,7 +27,9 @@ session model. A dispatch is admitted only when it names one of these conditions
 - **(c) a black-box check**: review (`review-scoping.md`), verify, builder check (`builder-check.md`);
 - **(d) the cross-model route** (`cross-model-route.md`);
 - **(e) a worker by trigger**: the session already carries a compaction summary (its history opens with the harness's
-  continued-from-a-previous-conversation summary), or the owner or a coordinator brief asks for a worker.
+  continued-from-a-previous-conversation summary), or the owner or a coordinator brief asks for a worker. Then the
+  work goes to a worker briefed per this file (build: `worker-brief.md`; intake or promote: that skill's own brief):
+  after a compaction, each remaining build unit; on an explicit ask, exactly the work asked for.
 
 Trivial and `decision`-nature work never needs a condition, because it is not dispatched. Inline build work keeps the
 secret-files rule a builder brief carries: never open `.env`, `.env.*`, key or credential files, or anything the host's
@@ -510,12 +512,13 @@ exit $fail
 
 Decide from the **G2 overlap-ownership map** — the same map that assigns shared-file single-owner + order:
 
-- **Parallel** — a task with **no shared file AND a persisted `Depends-on: none`** is independent. Dispatch
-  independent tasks concurrently by issuing **multiple Agent calls in a single assistant message** (they run
-  as background sub-agents). This is the speed win of `sprint-bulk`.
-- **Sequential** — a task that **shares a file** (per the overlap map) or has a persisted `Depends-on:` list
-  runs after its predecessor, in the ownership/commit order; stage shared files per-hunk (`git add -p`) —
-  promoted rule.
+- **Parallel** — two or more **ready** units (below) with **no shared file and no dependency between them** are
+  independent, even when they depend on the same predecessor that has already merged. Dispatch them concurrently
+  by issuing **multiple Agent calls in a single assistant message** (they run as background sub-agents),
+  condition (b). This is the speed win of `sprint-bulk`.
+- **Sequential** — a unit that **shares a file** with another (per the overlap map) or depends on one not yet
+  merged runs after its predecessor, in the ownership/commit order, inline in the session unless another admitted
+  condition applies; stage shared files per-hunk (`git add -p`) — promoted rule.
 
 Start **ready units** only, per `sprint-bulk-run.md` § Runtime: their own `Depends-on:` predecessors have
 merged and shared-file ownership predecessors have committed; a parked wave-mate is no barrier. Readiness
