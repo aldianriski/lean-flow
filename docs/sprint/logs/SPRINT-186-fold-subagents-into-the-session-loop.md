@@ -62,3 +62,4 @@ Built inline by the coordinator (D5): e63fcc5a (ADR-010 amendment, SKILL.md § P
 Checks: census 0 hits over skills/, CONTEXT, README; SKILL.md 140 lines; check-doc-caps 0 FAIL, token budget ~10977 of 11021; dispatch-preflight and worktree-base fixtures all green; orchestrator-store fixtures 42 pass.
 Files Changed rows (T1): docs/adr/ADR-010-model-dispatch-role-tiers.md · skills/orchestrator/SKILL.md · skills/orchestrator/references/dispatch.md.
 consequence · T2 · behaviour:low · governance:high
+consequence · T3 · behaviour:low · governance:high

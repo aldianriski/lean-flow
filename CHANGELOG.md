@@ -25,6 +25,9 @@ status: current
 - **Intake and promote run in the session** (SPRINT-186 T2, TASK-701). `/task-decomposer` and `/lean-doc-generator promote` ask
   their own question rounds instead of relaying each answer to a worker. The worker briefs stay for a session that already carries
   a compaction summary, or when the owner or a coordinator asks for one. The opt-in intake draft check fires on either route's draft.
+- **One builder-check reader per G2 batch** (SPRINT-186 T3, TASK-702). The G2 fresh reader now reads every task design in the
+  batch in one pass and tags each finding with its task, instead of one reader per task. Each task still gets its own
+  `builder-check · Tn` line, so night-run pre-flight is unchanged.
 
 ## v2.28.0 — hand-off offers, a pre-run sweep and one park rule (2026-11-22)
 
