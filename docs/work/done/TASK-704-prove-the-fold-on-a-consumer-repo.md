@@ -41,7 +41,7 @@ the article's support-agent regression showed in only one of two runs. Owner rul
       checkout `D:\Project\lean-flow\skills\` and its Skill calls succeed; a run with none shows `lean-flow@inline` at
       `D:\Project\lean-flow` in its init event and reads every lean-flow file under that checkout; each starts from the same
       reverted snapshot state as its twin.
-- [ ] The workdoo snapshot is reverted afterwards and its status is clean.
+- [x] The workdoo snapshot is reverted afterwards and its status is clean. ✓ docs/work/evidence/TASK-704/counts.md § Revert: worktrees and branches removed, workdoo main 884d897, status shows only pre-existing .claude/worktrees/
 - [x] Negative: a run whose Skill call was blocked is void and re-run, not counted; a run that dispatches a lane as a ✓ docs/work/evidence/TASK-704/counts.md § Not counted: void run re-run; no run dispatched a lane as a subagent
       subagent fails P1.
 

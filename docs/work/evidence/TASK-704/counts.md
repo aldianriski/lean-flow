@@ -55,3 +55,12 @@ The cap was 15 USD (D6). Headless runs total about 5.0 USD by the harness cost r
 had no cost row yet. Estimated from their token counts, at per-token rates that reproduce the headless cost rows, they come
 to about 8.6 and 7.6 USD. **Total about 21 USD, about 6 USD over the cap.** The P2 spend could not be read while the owner's
 sessions ran, and the overrun was found when tallying after both finished.
+
+## Revert
+
+All six `s186-*` worktrees were removed and their branches deleted. workdoo main is at `884d897`, and `git status --porcelain`
+shows only the pre-existing untracked `.claude/worktrees/`. The `sessions` worktree is unchanged (41 status lines at
+`884d897`), and `integration` is at `658fc33`. Two empty `s186-p2-*` folders could not be deleted while a process held
+them open (Device or resource busy). They are not registered worktrees, sit under the already-untracked
+`.claude/worktrees/`, and the owner can delete them once the terminals are closed. P2 cost rows were still absent after
+both sessions stopped, so the P2 spend stays the token estimate above.
