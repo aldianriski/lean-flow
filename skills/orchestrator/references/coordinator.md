@@ -1,23 +1,33 @@
 # Coordinator — running lane sessions across streams
 
-Loaded by `/orchestrator` when work spans several streams or repos and more than one session runs it. Goal: one
-coordinator keeps the lanes aligned without ever standing in for the owner. In-session worktree agents are
-`dispatch.md`; this file covers separate sessions.
+Loaded by `/orchestrator` when work spans several streams or repos and more than one session runs it, or when the
+owner asks for a lane or a new session, or opens a session and asks to delegate to it, even while only one session
+runs. Goal: one coordinator keeps the lanes aligned without ever standing in for the owner. In-session worktree agents
+are `dispatch.md`; this file covers separate sessions.
 
 ## 1. When this applies
 
 Multi-stream or multi-repo work may run one coordinator plus one lane session per stream. Inside a stream, one session runs its workers and never relays. Split sessions by stream, never by step.
 
+This file applies as soon as the owner asks for a lane or a new session, or opens a session and asks to delegate work to
+it, even while only one session is running. A **lane is a separate Claude session per stream, never an `Agent`
+subagent**: an `Agent` dispatch is a worker (`dispatch.md`) and is never called a lane.
+
 The stream rules this relies on: each stream runs one active sprint (its `stream:` frontmatter names it), and a file two
 streams both touch is coordinated or sequenced, never built in parallel. Where the host's CONTEXT file has a streams
-section, it governs. A single-stream repo needs none of this.
+section, it governs. A single-stream repo with no lane request needs none of this.
 
 ## 2. Launching a lane
 
 Start lane sessions outside the editor terminal, so closing the editor does not kill them.
 
-The coordinator proposes a brand-new lane (stream, sprint, worktree, why) in one popup. On the owner's yes it launches
-the lane with `claude --bg`. That popup yes is the authority for a new lane; gate status still follows the rule below.
+A requested lane goes through this popup and `claude --bg`, never an `Agent` dispatch. The coordinator proposes a
+brand-new lane in one popup that shows the full brief below, so the owner approves the brief, not only the lane's name.
+On the owner's yes it launches the lane with `claude --bg`. That popup yes is the authority for a new lane; gate status
+still follows the rule below.
+
+**Adopting a session the owner opened.** Find it with `ListAgents` and send it the full brief below, every item, in one
+`SendMessage`, never a short handoff. It then starts with `/prime`, like a launched lane.
 
 A lane brief carries:
 
@@ -28,7 +38,9 @@ A lane brief carries:
 - **gate status**: each gate (G1, G2) either `signed by record @<sha>`, or `unsigned`, in which case the brief says
   "take your G1/G2 to the owner as a popup in your own session";
 - ceiling `<n>` (default 200k); at a task boundary write `/handoff` and send 'rotate me `<handoff path>`'.
-- the **reply requested** (what the lane sends back, and when).
+- the **reply requested** (what the lane sends back, and when);
+- the **work rule**: routine work inline in the lane; dispatch only on `dispatch.md` § Route by classification's admitted
+  conditions; ask your own owner popups, never relay a worker's.
 
 A brief never claims a G1 or G2 sign-off the owner did not give. A gate the owner already signed (for example an
 owner-signed plan standing as the batch G1/G2) is cited by its record; any other gate goes to the owner as a popup in the
@@ -114,8 +126,9 @@ waits on a rotation.
 
 ## 9. Lane cost
 
-- **Narrow delegation (owner-chosen):** only work whose output would bloat the lane's context goes to an execution-tier
-  worker (ADR-010), which returns a short report: device runs, full test suites, long log reads. Routine edits stay inline.
+- **Narrow delegation (owner-chosen):** a lane dispatches only on `dispatch.md` § Route by classification's admitted
+  conditions; work whose output would bloat the lane's context (device runs, full test suites, long log reads) goes to an
+  execution-tier worker that returns a short report (ADR-010). Routine edits stay inline.
   Preserve device and RAM limits and the single-device lock; a worker never runs a device job another lane holds.
 - **No polling from a large-context session:** a lane waiting on a device lock or free RAM uses a cheap background shell loop
   that exits when the condition holds, so the session wakes once on completion. Never use `/loop` or repeated scheduled
