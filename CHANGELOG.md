@@ -22,6 +22,9 @@ status: current
   disjoint units, a black-box review, verify or builder check, the cross-model route, or a worker (the session already carries
   a compaction summary, or the owner or a coordinator brief asks for one); the dispatch names its reason and gets its procedure skill. A lone ready task runs inline. ADR-010 carries the amendment.
   Why: on a consumer repo the old rule produced 10 dispatches and 43 relayed messages in one lane against 17 edits of its own.
+- **Intake and promote run in the session** (SPRINT-186 T2, TASK-701). `/task-decomposer` and `/lean-doc-generator promote` ask
+  their own question rounds instead of relaying each answer to a worker. The worker briefs stay for a session that already carries
+  a compaction summary, or when the owner or a coordinator asks for one. The opt-in intake draft check fires on either route's draft.
 
 ## v2.28.0 — hand-off offers, a pre-run sweep and one park rule (2026-11-22)
 
