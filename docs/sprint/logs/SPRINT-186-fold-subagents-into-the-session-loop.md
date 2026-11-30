@@ -94,3 +94,6 @@ Proof in D:\Research\workdoo at 884d897 from the live checkout. P1 ×2 and adopt
 Spend: about 21 USD against the 15 USD cap (D6). Headless about 5.0 by cost rows; P2 about 8.6 and 7.6, estimated from tokens because the attended sessions wrote no cost row. The overrun was found at tally, after both P2 runs finished; live P2 spend could not be read. Retro candidate: estimate an attended run's spend from its transcript tokens during the run, not after.
 Revert: all six s186 worktrees and branches removed; workdoo main status clean apart from the pre-existing untracked .claude/worktrees/; sessions and integration untouched. Two empty folders held by an open process remain, for the owner to delete.
 Files Changed rows (T5): docs/work/evidence/TASK-704/counts.md.
+
+### 2026-11-30 | close | Retro written, buckets routed, SPRINT-186 closed
+System-verify on 408b0df5 (off-host, `QA_FULL=1`): `QA-CHECK: 241 pass, 0 fail`, `bun test` 643 pass, 0 fail. `check-sprint-by-reference.ts --close`: 12 pass, 0 fail. Retro in the sprint file; TD-326, L-332 and L-333 filed, L-045 count +1.

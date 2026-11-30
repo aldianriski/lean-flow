@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-11-21
+last_updated: 2026-11-30
 update_trigger: Tech debt filed (Sprint Close), aged (Sprint Promote), or resolved
 status: current
 ---
@@ -1886,3 +1886,7 @@ status: current
   - Summary: **`migrate`'s backup check asked the owner to make the tree clean without showing the git commands.** The owner answered in free text ("where the syntax give me"), then rejected the re-check popup ("where ? i dont see"), and the session had to print the commands as plain text.
   - Mitigation: put the exact commands in the message before the popup, or in its question. A hypothesis, not a plan. Skill prose, unfrozen under ADR-053.
   - Evidence: Sprint-185 · T2 proof session 1 in workdoo
+- **TD-326** severity: low | status: open | created: Sprint-186 (close retro)
+  - Summary: **`session-cost.ts` cannot price an attended session that has no cost row.** SPRINT-186's two owner-run P2 sessions wrote none, even after they stopped, so the script reported "no session with a cost row", and the spend had to be estimated by hand from transcript tokens. For short single-model headless runs it also left main-thread USD unfitted.
+  - Mitigation: fall back to per-model token rates (fitted from other sessions' rows, or stated) when a session has no cost row, and label the figure an estimate. A hypothesis, not a plan.
+  - Evidence: Sprint-186 · T5 P2 runs in workdoo; L-333

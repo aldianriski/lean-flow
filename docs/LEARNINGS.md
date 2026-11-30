@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-11-21
+last_updated: 2026-11-30
 update_trigger: A learning confirmed at Sprint Close, or a learning promoted to a durable rule
 status: current
 ---
@@ -25,7 +25,7 @@ Reviewed at every **Sprint Promote** before planning.
 > `scripts/gen-index.sh` (LEARNINGS + ADRs + research). This file is the LEARNINGS SSOT; the index is derived.
 
 > **Id policy — monotonic, never reused:** a pruned/promoted entry's id retires forever; the next
-> new id continues from the highest id **ever issued** (currently **L-329**), not the highest visible.
+> new id continues from the highest id **ever issued** (currently **L-333**), not the highest visible.
 > `L-001`–`L-021` above stay valid as-is — this rule starts now, not retroactively.
 > **Retired ids:** `L-022`–`L-042` pruned/promoted → durable rule in `CLAUDE.md` anti-patterns ·
 > skill red-flags · sprint archive. `L-016`/`L-017` were briefly reused pre-policy — the ORIGINAL
@@ -146,6 +146,24 @@ A re-test whose key check already scores full marks cannot discriminate on corre
 - **headless-proof-launcher → moved: `docs/LEARNINGS.md` § Durable rules › headless-proof-launcher** · disposition: move-to-reference — no `.claude/CLAUDE.md` or CONTEXT line (both at their caps); flow that hits it: `/orchestrator` G2 of any task whose DoD has a headless consumer proof · learnings: L-293
 
 A worker's nested `claude -p` can be refused by the host's classifier (SPRINT-165 T1: "Create Unsafe Agents", the box left open), and a child's default permissions can block its `Skill` call (SPRINT-180 T1, SPRINT-184 T8). The builder stages the proof only. At G2 name who launches it and how the child gets its tools, and take the owner's approval for each launch. Both are decisions, because no one route holds across hosts: SPRINT-180's classifier refused `--allowedTools` on the child and the owner ruled instead that the prompt name the export's skill folder; SPRINT-184's coordinator ran `--allowedTools Skill Read Glob Grep` with each launch owner-approved in manual mode. A before-run whose `Skill` call was blocked is void, since the model then works by hand (SPRINT-184: the first four before-runs); read the transcript for the call before trusting the run.
+
+---
+
+## L-333 [tags: process] [status: active]: **An attended run's spend cannot be read while it runs, so a cap that counts it needs a live estimate from its transcript.**
+SPRINT-186's proof had a 15 USD cap, "tracked as we go". The headless runs wrote cost rows as they finished, about 5.0 USD. The two owner-run P2 sessions wrote none, not even after they stopped, so their spend was invisible until the tally. Estimated from transcript tokens, it was about 8.6 and 7.6 USD, putting the sprint at about 21 USD. Nobody chose to spend past the cap; it was simply not visible. Before handing an attended run its prompt, state its expected spend. While it runs, estimate from its transcript's token counts at a checkpoint, and stop at the cap the way a headless run would.
+- seen: 2026-11-30 (SPRINT-186 T5 P2 runs)
+- count: 1
+- promoted: no
+- related: L-325 (a spending bound needs an end) · TD-326
+
+---
+
+## L-332 [tags: edit-safety] [status: active]: **Staging a whole folder sweeps a sibling task's writes into this task's commit, even in one session with no other stream.**
+SPRINT-186's coordinator ticked T2's and T3's boxes, then committed T2 with `git add -A` over the work store. T3's ticks rode in T2's commit, and the gate's layers-observed leg failed on a file T2 does not declare. It was fixed with a scope-change and a Layers correction, not a history rewrite. Edit-safety (a) names another stream's WIP, but a sibling task's finished edits are the same hazard, and the coordinator makes them itself. Stage the exact paths the commit's task owns, then read `git diff --cached --stat` before committing.
+- seen: 2026-11-30 (SPRINT-186 T2 done commit 78983f55)
+- count: 1
+- promoted: no
+- related: edit-safety (a) · L-238 (a commit subject is the attribution record) · L-168 (`git add -A` while another writer is live)
 
 ---
 
@@ -2072,7 +2090,8 @@ SPRINT-172 made the error both ways. T3's first draft judged 9 must-FAIL fixture
 - seen: 2026-11-13 (SPRINT-174 close: a `git add` naming a path that no longer existed failed as a whole and staged nothing, so `936eb3e7` carried only the task file under a subject naming T1's re-ask wording; found from `git status` afterwards, fixed forward in `1c6a3798`)
 - seen: 2026-11-20 (SPRINT-182 T3: a tick chain's output went to /dev/null, so a reddened layers check was hidden, the `&&` chain stopped and commit 46295349 carried one tick)
 - seen: 2026-11-20 (SPRINT-181 system verify, first run: the gate command was piped through `| tail`, so exit 0 was tail's; the VPS result files showed qa.rc 1)
-- count: +11 (SPRINT-121 T4 consolidation of family B: 6 entries folded; base count is narrated above; SPRINT-122 close +1; SPRINT-124 close +1; SPRINT-174 close +1; SPRINT-181 close +1; SPRINT-182 close +1)
+- seen: 2026-11-30 (SPRINT-186 T5: a `git add` naming the pre-move path failed as a whole and staged nothing, so `462c5b81` carried only the rename `record-line move` had staged; found from `git status`, fixed forward in `408b0df5`)
+- count: +12 (SPRINT-121 T4 consolidation of family B: 6 entries folded; base count is narrated above; SPRINT-122 close +1; SPRINT-124 close +1; SPRINT-174 close +1; SPRINT-181 close +1; SPRINT-182 close +1; SPRINT-186 close +1)
 
 ## L-044 [tags: tooling] [status: promoted]: leave a worktree directory before removing it, and retry from a fresh shell — the Windows handle-lock caveat.
 - **L-044 → promoted: dispatch.md § Merge-back queue** — the durable rule is the record now (§11 collapse, SPRINT-047 promote). Body: git; seen Sprint-025 + Sprint-026.

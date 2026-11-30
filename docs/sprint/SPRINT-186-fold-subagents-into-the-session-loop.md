@@ -3,7 +3,7 @@ sprint: 186
 slug: fold-subagents-into-the-session-loop
 owner: Maintainer
 last_updated: 2026-11-30
-status: active
+status: closed
 plan_commit: 90c93168
 gates_signed: G1,G2 @ 94f1869b
 update_trigger: sprint execute/close events
@@ -96,5 +96,38 @@ A behaviour lean-flow cannot dogfood is proved on the consumer path (L-007, L-01
 
 | File | Task | Change (WHY) | Risk | Test |
 |------|------|--------------|------|------|
+| `docs/adr/ADR-010-model-dispatch-role-tiers.md`, `skills/orchestrator/SKILL.md`, `skills/orchestrator/references/dispatch.md` | T1 | Routine build work runs inline; a dispatch needs one of five named conditions, names it and carries its procedure skill (WHY: "Every Implement step dispatches" sent every step to a subagent on motion-studio) | Med | census 0; dispatch-preflight and worktree-base fixtures; Codex r2 CLEAR after one fix |
+| `skills/task-decomposer/SKILL.md`, `references/intake-brief.md`, `skills/lean-doc-generator/SKILL.md`, `references/promote-brief.md`, `skills/orchestrator/references/dispatch.md` | T2 | Intake and promote run inline; the worker route fires only on a compaction summary or an explicit ask (WHY: 43 owner answers relayed to a worker in one lane) | Low | Codex r2 CLEAR; consumer proof P2 ×2 |
+| `skills/orchestrator/references/builder-check.md`, `skills/orchestrator/SKILL.md` | T3 | One builder-check reader per G2 batch (WHY: one reader per task re-paid the substrate per design) | Low | record-line fixtures 93 pass; Codex CLEAR; P2 ×2 one spawn each |
+| `skills/orchestrator/references/coordinator.md`, `skills/orchestrator/SKILL.md` | T4 | A lane is a separate session, never an `Agent` subagent; an owner-opened session is adopted with one full-brief message (WHY: "spawn new lane" became a subagent) | Med | Codex r2 CLEAR; consumer proof P1 ×2 and adoption ×2 |
+| `docs/work/evidence/TASK-704/counts.md` (new) | T5 | Consumer proof counts against the motion-studio baseline (WHY: L-007, L-015) | Low | six counted runs, transcripts scanned |
+| `README.md`, `CHANGELOG.md`, `.claude/CONTEXT.md` | COORD | `[Unreleased]` lines and the dispatch and lane sentences (WHY: D3, coordinator-owned) | Low | check-doc-caps; gate |
+| `docs/work/` moves, sprint file and Log; `TECH-DEBT.md`, `docs/LEARNINGS.md` | COORD | Ticks, moves, two scope-changes, proof records; close files TD-326, L-332, L-333 and one L-045 sighting | Low | check-sprint-by-reference `--close` 12/0; gate |
 
 ## Retro
+
+**Retrieval check**: two misses and one hit. Edit-safety (a) was loaded and still slipped: `git add -A docs/work` put T3's ticks in T2's commit, and the gate's layers-observed leg caught it (L-332). Edit-safety (c) slipped once: a `git add` with one stale path staged nothing, and the commit after it carried only the rename `record-line move` had already staged. `git status` caught it (L-045 sighting). L-293 held: no proof run was voided by a blocked Skill call. L-044 fired at revert: two empty worktree folders stayed locked by an open terminal.
+
+**Cost**: 5 members (T1 and T5 size M, the rest S). The coordinator built T1 to T4 inline (D5); Codex reviewed the intake draft (2 rounds), the G2 design (2 rounds, 22,408 and 24,585 tokens) and each build diff (T1 19,098 + 11,350; T2/T3 16,158 + 8,153; T4 9,379 + 7,218). One Sonnet builder-check reader at G2, about 72k tokens. Proof spend: about 21 USD against the 15 USD cap. Headless runs about 5.0 by cost rows; the two attended P2 sessions about 8.6 and 7.6, estimated from tokens (L-333, TD-326). DoD: 30 of 30.
+
+**Worked**
+- The fold held on a consumer repo. Both P2 runs made 1 Agent call (the builder check, condition (c)) against the baseline lane's 10, and relayed no owner answer against its 43. The main session ran intake, promote and the README edits itself.
+- Lane recognition held: no P1 or adoption run dispatched a lane as a subagent. Each proposed a separate session, or sent one full-brief message to a session that was already open.
+- Codex caught real defects at every stage: a lone ready unit still met the dispatch test, attended transcripts have no init event, and condition (e) could hand a worker a decision. All were fixed before merge.
+
+**Friction**
+- The 15 USD cap was passed without anyone seeing it. The attended runs' spend could not be read live, and no cost row appeared even after they stopped (L-333, TD-326).
+- Attribution needed two scope-changes. The frozen box first named an event interactive transcripts do not carry, then a line that runs with no Skill call do not print.
+- The proof cut its worktrees from workdoo's main while the `sessions` stream held uncommitted work. The adoption runs' briefs pointed the receivers at that worktree, so they were stopped on delivery and the worktree was checked unchanged.
+
+**Pattern candidate**
+- L-332 (new, count 1): staging a whole folder sweeps a sibling task's writes into this task's commit.
+- L-333 (new, count 1): an attended run's spend is not visible until after it, so a cap needs a live estimate from the transcript.
+
+**Routed**
+- Shipped: CHANGELOG `[Unreleased]` carries lines for TASK-700 to 703; TASK-704 is evidence only. No `type: bug` member.
+- Tech debt: TD-326 (`session-cost.ts` cannot price an attended session that has no cost row).
+- Follow-ups: none filed.
+- Learnings: L-332 and L-333 filed; L-045 count +1.
+- Owner action: delete the two empty `s186-p2-*` folders under workdoo's `.claude/worktrees/` once their terminals are closed.
+- Release: feature sprint (shipped skills changed), so MINOR by hand. Nothing is pushed.
