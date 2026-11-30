@@ -244,7 +244,7 @@ A host can opt in to one [kept dispatch cell](skills/orchestrator/references/dis
 Every build dispatch carries a short worker contract ([`worker-brief.md`](skills/orchestrator/references/worker-brief.md)): the
 worker owns its checks, asks one question when blocked, and never ends its turn while a job it needs still runs; a blocked worker
 is resumed with `SendMessage` from the session that dispatched it, or a fresh worker gets the context when that session is gone.
-Work across several streams or repos may run one coordinator plus one lane session per stream; the lane brief, status check and relay rules are in [`coordinator.md`](skills/orchestrator/references/coordinator.md).
+Work across several streams or repos may run one coordinator plus one lane session per stream; the lane brief, status check and relay rules are in [`coordinator.md`](skills/orchestrator/references/coordinator.md). A lane is always a separate Claude session, never a sub-agent: asking for a lane brings a proposal with the full brief, and a session you opened yourself gets that same brief, including the rule to work inline.
 
 **Gates** — humans approve; the skill never self-approves:
 - **G1 Scope** (all modes) — goal restated as one verifiable sentence · size S/M/L (an **L splits**) · files / blast-radius · out-of-scope named · assumptions confirmed.

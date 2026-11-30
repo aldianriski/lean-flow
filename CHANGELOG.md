@@ -28,6 +28,10 @@ status: current
 - **One builder-check reader per G2 batch** (SPRINT-186 T3, TASK-702). The G2 fresh reader now reads every task design in the
   batch in one pass and tags each finding with its task, instead of one reader per task. Each task still gets its own
   `builder-check · Tn` line, so night-run pre-flight is unchanged.
+- **A lane is a separate session, never a sub-agent** (SPRINT-186 T4, TASK-703). Asking for a lane or a new session, or opening
+  one and asking to delegate to it, now loads the coordinator procedure even while one session runs. A requested lane is
+  proposed with its full brief and launched with `claude --bg`; a session the owner opened is found with `ListAgents` and sent
+  the full brief, which now carries the work rule (routine work inline, dispatch only on a named condition, ask your own popups).
 
 ## v2.28.0 — hand-off offers, a pre-run sweep and one park rule (2026-11-22)
 
