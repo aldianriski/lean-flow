@@ -10,6 +10,7 @@ class: execution
 tier: X
 authority: J2
 origin: decomposer
+sprint: SPRINT-186
 state: ready
 depends-on: [TASK-700, TASK-701, TASK-702, TASK-703]
 ---
