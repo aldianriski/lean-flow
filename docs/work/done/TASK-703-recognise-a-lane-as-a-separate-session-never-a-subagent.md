@@ -25,15 +25,15 @@ opened by hand got a short SendMessage handoff without the lane rules, so they f
 
 ## Done when
 
-- [ ] orchestrator SKILL.md and coordinator.md § 1 say that when the owner asks for a lane or a new session, or opens a
+- [x] orchestrator SKILL.md and coordinator.md § 1 say that when the owner asks for a lane or a new session, or opens a ✓ SKILL.md line 79 + coordinator.md opening and § 1: lane / new-session / owner-opened-session request loads it with one session; lane = session, never Agent subagent; a1960db9
       session and asks to delegate to it, coordinator.md applies even though only one session is running yet; a lane is a
       separate Claude session per stream, never an `Agent` subagent.
-- [ ] coordinator.md § 2: a requested lane goes through the existing popup proposal and `claude --bg` launch; a session
+- [x] coordinator.md § 2: a requested lane goes through the existing popup proposal and `claude --bg` launch; a session ✓ coordinator.md § 2: requested lane via popup (reason + full brief) and claude --bg; owner-opened session found with ListAgents, sent the full brief in one SendMessage; a1960db9, Codex re-review CLEAR
       the owner opened by hand is adopted by sending it the full lane brief, every § 2 item, never a short handoff.
-- [ ] The lane brief carries the work rule: routine work inline, dispatch only on dispatch.md's admitted conditions, and
+- [x] The lane brief carries the work rule: routine work inline, dispatch only on dispatch.md's admitted conditions, and ✓ § 2 brief item 'work rule' (routine inline, dispatch.md admitted conditions, own popups); § 9 points to the same list; a1960db9
       the lane asks its own owner popups rather than relaying a worker's.
-- [ ] README's lane paragraph and CHANGELOG `[Unreleased]` reflect it.
-- [ ] Negative: in a single-stream repo with no lane request, nothing starts a coordinator, an id booking or a lane
+- [x] README's lane paragraph and CHANGELOG `[Unreleased]` reflect it. ✓ README lane paragraph + CHANGELOG [Unreleased] T4 entry, 4d4581a0
+- [x] Negative: in a single-stream repo with no lane request, nothing starts a coordinator, an id booking or a lane ✓ § 1 'A single-stream repo with no lane request needs none of this'; negative census: no line labels an Agent dispatch as a lane (4 hits, each a distinction or history)
       (§ 1's single-stream rule holds), and no `Agent` dispatch is described or labelled as a lane.
 
 ## Touches
