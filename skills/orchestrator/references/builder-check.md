@@ -8,8 +8,8 @@ what they meant. A reader who cannot ask the author has only the text.
 ## Procedure
 
 1. **One reader per G2 batch**, a fresh sub-agent with no session context, on the `execution` tier (`dispatch.md`),
-   handed every design record in the batch, with no per-size split; mvp is one design, so one reader. Its dispatch
-   names condition (c), a black-box check (`dispatch.md` § Route by classification). On a host with no
+   handed every design record in the batch, with no per-size split; mvp is one design, so one reader. Its spawn's
+   description names condition (c), a black-box check (`dispatch.md` § Route by classification). On a host with no
    sub-agents, a fresh session given only the design records is the reader. With neither, record the line as
    `not run (no fresh reader)` and say so in the G2 popup: the owner signs knowing the check did not run.
 2. **Use the G2 design records themselves as the reader packet** (sprint-bulk: the coordinator's design for each `Tn`;
