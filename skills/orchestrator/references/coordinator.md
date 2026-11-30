@@ -22,7 +22,8 @@ section, it governs. A single-stream repo with no lane request needs none of thi
 Start lane sessions outside the editor terminal, so closing the editor does not kill them.
 
 A requested lane goes through this popup and `claude --bg`, never an `Agent` dispatch. The coordinator proposes a
-brand-new lane in one popup that shows the full brief below, so the owner approves the brief, not only the lane's name.
+brand-new lane in one popup that shows why the lane is needed and the full brief below, so the owner approves the
+reason and the brief, not only the lane's name.
 On the owner's yes it launches the lane with `claude --bg`. That popup yes is the authority for a new lane; gate status
 still follows the rule below.
 
