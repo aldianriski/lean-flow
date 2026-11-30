@@ -633,7 +633,7 @@ on the next unpushed commit, which is a coincidence wearing a fix's clothes.
 
 **Corollary that survives either setting: a task EDITING a file that exists only in unpushed commits
 must not be worktree-dispatched under a `"fresh"` base** — the merge becomes add/add on that file.
-Fall back to building those tasks sequentially inline in ownership order; condition (b) admits only
+Fall back to building those tasks sequentially in ownership order, inline unless another admitted condition applies; condition (b) admits only
 worktree-isolated parallel units, so there is no shared-tree parallel dispatch. Where the stale base is merely inconvenient rather than disqualifying, brief
 agents to read newer docs via `git show main:<path>` (read-only, L-043-safe); the three-way merge
 reconciles the old base as long as only the task's own files changed on its branch.
