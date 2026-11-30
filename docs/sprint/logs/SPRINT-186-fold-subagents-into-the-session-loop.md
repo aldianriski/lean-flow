@@ -73,3 +73,10 @@ W2 ran T2 then T3 inline (D5), although the two units are disjoint and condition
 Checks: line counts 130 / 138 / 140; record-line fixtures 93 pass; night-run.md unchanged since plan_commit; tick writer re-ran check-sprint-by-reference (6 pass) and check-layers-completeness (15 pass).
 Files Changed rows: T2 skills/task-decomposer/SKILL.md · skills/task-decomposer/references/intake-brief.md · skills/lean-doc-generator/SKILL.md · skills/lean-doc-generator/references/promote-brief.md · skills/orchestrator/references/dispatch.md; T3 skills/orchestrator/references/builder-check.md · skills/orchestrator/SKILL.md.
 consequence · T4 · behaviour:low · governance:high
+review · T4 · scoped-reviewer · behaviour:low · governance:high
+
+### 2026-11-30 | progress | T4 (TASK-703) done, Codex reviewed
+worker · T4 · none (inline, coordinator) · session model · none
+Built inline (D5): a1960db9 (coordinator.md opening, § 1 trigger and lane definition, § 2 proposal with the full brief and adoption via `ListAgents` + `SendMessage`, the work-rule brief item, § 9 pointer; SKILL.md line 79 routing); coordinator lines 4d4581a0 (README, CHANGELOG). Codex review (`gpt-6.2-astra`): Standards clear; Spec NOT CLEAR, one Med (the proposal popup lost its "why"), fixed in the next commit; re-review VERDICT CLEAR. Codex tokens 9,379 and 7,218.
+Checks: SKILL.md 140 lines; negative census over `skills/` shows no line labelling an `Agent` dispatch as a lane.
+Files Changed rows (T4): skills/orchestrator/references/coordinator.md · skills/orchestrator/SKILL.md.
