@@ -59,7 +59,7 @@ Index of Architecture Decision Records. Each ADR is its own append-only file in 
 | [ADR-013](adr/ADR-013-machine-state-artifacts.md) | Machine-state artifacts: adopt conditioned execution-graph check · defer run-state (5-sprint expiry) · reject run events | accepted | 2026-07-30 |
 | [ADR-012](adr/ADR-012-temidev-repo-structure-standard.md) | Adopt the TemiDev repo-structure standard as the consumer core (placement wins · lifecycle contract · tiered growth) | accepted | 2026-07-29 |
 | [ADR-011](adr/ADR-011-no-gate-enforcement.md) | No gate enforcement: G1/G2 stay human discipline (no hook, no sibling plugin) | accepted | 2026-07-29 |
-| [ADR-010](adr/ADR-010-model-dispatch-role-tiers.md) | Role-based model-dispatch tiers (slimmed adoption; no auto-ladder) | accepted | 2026-07-10 |
+| [ADR-010](adr/ADR-010-model-dispatch-role-tiers.md) | Role-based model-dispatch tiers (slimmed adoption; no auto-ladder); amended 2026-11-30: routine work inline, dispatch only on a named condition | accepted | 2026-07-10 |
 | [ADR-009](adr/ADR-009-knowledge-metadata-ssot.md) | Knowledge corpus: write-time metadata SSOT + a derived, on-demand graph view | accepted | 2026-07-02 |
 | [ADR-008](adr/ADR-008-first-code-qa-check.md) | Admit the first executable code: a hybrid QA check (script + checklist) | accepted | 2026-06-21 |
 | [ADR-007](adr/ADR-007-context-cap-ssot-density.md) | CONTEXT.md cap raised 100 → 130 (the SSOT is a denser doc-kind) | accepted | 2026-06-12 |
