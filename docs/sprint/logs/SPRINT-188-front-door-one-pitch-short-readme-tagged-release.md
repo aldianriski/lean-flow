@@ -3,7 +3,7 @@ sprint: 188
 slug: front-door-one-pitch-short-readme-tagged-release
 owner: Maintainer
 last_updated: 2026-12-01
-status: active
+status: closed
 update_trigger: an Execution Log entry is appended
 ---
 
@@ -69,3 +69,9 @@ review · T2 · scoped-reviewer · behaviour:low · governance:low
 ### 2026-12-01 | progress | T2 (TASK-708) done: a 167-line README front door and a root GUIDE.md, Codex reviewed
 Commits b681c222, 2ba14cfe, 880f6091. README 592 → 167 lines: the benefit sentence at line 5, Quickstart and the paste prompt on the first screen, then the before/after, the six failure modes in one line each, the skills table, what it does not do, Learn more, Provenance and License. Seven sections moved verbatim into root `GUIDE.md` (212 of 212 non-blank lines, bar four planned fixes: modes four, the conformance example illustrative, requirements naming all three agents and sh/bun). "Upgrading to 2.x" and "Design principles" deleted by owner ruling. Two pointers follow the loop diagram to GUIDE.md (CONTEXT line 15, deployment-guide line 20), logged by scope-change first.
 Codex (cross-model route): R1 NOT CLEAR, one High (the shortened /humanizer row dropped audit-first, EN↔ID and the host glossary); restored; R2 CLEAR. Fresh reader (Sonnet, only the first 60 lines): who, what and one-skill-alone answered correctly; it noted G1/G2, sprint-bulk and TASK-NNN as undefined terms (input for the short-path slice). Owner-approved push of main (125fc0d4..b681c222). The first 1280×800 screenshot showed the prompt cut at the bottom edge and overflowing; the badges and nav moved out of the hero and the prompt wraps to three lines (2ba14cfe, pushed); the second screenshot shows the sentence and the whole prompt. TASK-708 6 of 6, done.
+
+### 2026-12-01 | progress | system verify FAIL, then fixed: the template-count check reads README.md
+Off-host gate on 10729fb5: `QA-CHECK: 244 pass, 2 fail` (tmpl-core, tmpl-total: "no claim found in README.md"), `bun test` 643 pass. Cause: `scripts/lib/check-count-claims.sh` reads README.md for "34 canonical doc templates … = 36 total", and that line moved to GUIDE.md with the Architecture section. TASK-708 box 6's verify note ("the only ones that read README.md") came from a census of `qa-check.sh` alone and was wrong; the box's outcome (install steps and adopter commands kept, the two footer legs green) still holds. Fix b4247dbd: the README's `/lean-doc-generator` row states the count. Re-run on b4247dbd: `QA-CHECK: 246 pass, 0 fail`, `bun test` 643 pass, 0 fail.
+
+### 2026-12-01 | close | Retro written, buckets routed, SPRINT-188 closed
+System-verify on b4247dbd (off-host, QA_FULL=1): `QA-CHECK: 246 pass, 0 fail`, `bun test` 643 pass, 0 fail. `check-sprint-by-reference.ts --close`: 8 pass, 0 fail. Rollup: run · 13 of 13 DoD ticked; 3 of 3 members done; terminal state PLAN_EXHAUSTED. Retro and its routing → the sprint file § Retro: Shipped → CHANGELOG [Unreleased] · Tech debt → TD-327 · Follow-ups → none · Learnings → L-251 count 4. EPIC-027: condition 1 (front door) ticked, closed by SPRINT-188; 3 of 4 open. No handoff entry in this log.

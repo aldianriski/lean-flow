@@ -4,7 +4,7 @@ slug: front-door-one-pitch-short-readme-tagged-release
 epic: EPIC-027
 owner: Maintainer
 last_updated: 2026-12-01
-status: active
+status: closed
 plan_commit: e3d8026a
 gates_signed: G1,G2 @ abf0e742
 update_trigger: sprint execute/close events
@@ -85,12 +85,19 @@ The only tag is v2.0.0-rc.1. The tag and the GitHub release are public writes th
 
 ## Retro
 
-**Retrieval check** —
+**Retrieval check** — yes. The README cut relied on the claim that only two gate checks read README.md, taken from `qa-check.sh` alone; `scripts/lib/check-count-claims.sh` also reads it, and system verify failed tmpl-core and tmpl-total. The durable rule "Ticking a box with only part of the checks that read the touched file" (L-251) already covers this → L-251 count 4.
 
-**Cost** —
+**Cost** — inline in one session, coordinator plus two Sonnet sub-agents (builder check ~70k tokens; the fresh reader ~53k). Codex: 1 round each on T1 and T3, 2 on T2. Off-host gate twice (one FAIL, one green). No paid headless runs. Per unit delivered: 3 members, 13 of 13 boxes, EPIC-027 condition 1 of 4.
 
 **Worked**
+- The builder check found STANDARD's README footnote ("don't truncate to hit a line count") before the build; reading it as guidance that endorses moving detail into linked docs settled it in one owner ruling.
+- A line-by-line move check (212 of 212 moved lines present in GUIDE.md) made "verbatim" a measured fact, not a claim.
+- The 1280×800 screenshot caught what source line numbers could not: the prompt was cut at the window edge.
 
 **Friction**
+- The README-reader census missed a check outside `qa-check.sh` (above); the gate caught it at system verify, after the push.
+- Codex R1 on T2 found the shortened `/humanizer` row had dropped three capabilities; compressing a table row is a content change, not formatting.
+- GUIDE.md now repeats the template count that no check reads → TD-327.
 
 **Pattern candidate**
+- L-251 reaches count 4; it is already a durable rule, so the open question for the next promote is placement: the census of a file's readers missed `scripts/lib/`.

@@ -40,7 +40,7 @@ which stays its own.
 
 | Sprint | Theme | Status | What it contributed to the outcome |
 |---|---|---|---|
-| [SPRINT-188](../sprint/SPRINT-188-front-door-one-pitch-short-readme-tagged-release.md) | Front door: one pitch, a short README and a tagged release | active | |
+| [SPRINT-188](../sprint/SPRINT-188-front-door-one-pitch-short-readme-tagged-release.md) | Front door: one pitch, a short README and a tagged release | closed · `<close_commit>` | One benefit sentence is the README's first line, every manifest description and the GitHub About (with six topics); the README fell from 592 to 167 lines with the detail moved verbatim to GUIDE.md, and a fresh reader got who, what and one-skill-alone from the first 60 lines; v2.29.0 is the first tagged GitHub release, and every MINOR is now tagged |
 
 ## Decisions
 
@@ -64,10 +64,10 @@ which stays its own.
 
 ## Closed when
 
-- [ ] The README is about 200 lines or fewer, its first screen holds one benefit sentence and the
+- [x] The README is about 200 lines or fewer, its first screen holds one benefit sentence and the
   Quickstart, and that same sentence is the GitHub About and every manifest description. The
   2026-12-01 contradictions are gone and the current release is tagged with a GitHub release.
-  → TASK-707, TASK-708, TASK-709
+  → TASK-707, TASK-708, TASK-709 · closed by SPRINT-188 (README 592 → 167 lines; v2.29.0 tagged and released)
 - [ ] One documented short path takes a fresh, code-only repo from install to a useful result in 30
   minutes or less, shown by a recorded, timed run. → next slice: short path
 - [ ] A GitHub install puts only what the plugin needs in the cache (no `node_modules`, ledgers, evals or

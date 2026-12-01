@@ -24,8 +24,19 @@ status: current
 - **A before/after of a gated session** at the top of README § Why lean-flow (SPRINT-187 T1, TASK-705): an ungated agent's
   "Done" beside the same request through the loop.
 
+- **One benefit sentence everywhere an adopter first looks** (SPRINT-188 T1, TASK-707): "Stops your coding agent saying
+  'Done' before it is true: you sign the scope and the design, and a failing test comes before the code." It is the README's
+  first line, every manifest description and the GitHub About, which also gains topics.
+- **GUIDE.md** (SPRINT-188 T2, TASK-708): the loop, how it works, what you get, the conformance check, adapting lean-flow,
+  the repo layout and workflow packs, moved verbatim from the README.
+- **Tagged releases** (SPRINT-188 T3, TASK-709): v2.29.0 is tagged and published as a GitHub release; every MINOR from now on
+  is tagged the same way.
+
 ### Changed
 - README's per-agent install sections moved to `INSTALL.md`; Quickstart links it.
+- The README is a 167-line front door (was 592): the sentence and the paste prompt fit the first screen at 1280×800. It
+  drops "Upgrading to 2.x" and "Design principles", and fixes the requirements (all three agents; `sh` and Bun only for the
+  optional check), the scaffolding and telemetry wording, and the mode count.
 
 ## v2.29.0 — routine work runs in the session; a dispatch needs a named reason (2026-11-30)
 

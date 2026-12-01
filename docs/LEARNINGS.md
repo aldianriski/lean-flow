@@ -830,8 +830,8 @@ SPRINT-172 made the error both ways. T3's first draft judged 9 must-FAIL fixture
 ---
 
 ## L-251 [tags: process] [status: promoted]: **A static review cannot run the harnesses that read a shipped file, so search `evals/` for the touched path and run those before ticking.** SPRINT-140 T2 put "vague TODOs" into `review-scoping.md`'s new code-slop box. Two Codex rounds, a builder check and the per-task gates passed it. Only system verify at close ran `run-orchestrator-store-fixtures.ts`, whose text contract allows `TODO` in that file solely in the retired-layout rule: 326/1, one owner ruling and a second QA_FULL run. The reviewer-runs-the-pinning-tests rule covers a sub-agent reviewer; a static Codex pass reads text and runs nothing.
-- seen: 2026-10-25 (SPRINT-140 close, system verify 326/1 → 327/0) · 2026-10-26 (SPRINT-143 T1: a qa-check leg, prose-density, not under `evals/`; an ad-hoc awk stood in for it and two dense lines reached a commit) · 2026-11-03 (SPRINT-160 close: two one-line rewrites of `skills/orchestrator/SKILL.md` passed `check-doc-caps` at 140/140 but crossed 400 characters; prose-density FAILed only at system verify)
-- count: 3
+- seen: 2026-10-25 (SPRINT-140 close, system verify 326/1 → 327/0) · 2026-10-26 (SPRINT-143 T1: a qa-check leg, prose-density, not under `evals/`; an ad-hoc awk stood in for it and two dense lines reached a commit) · 2026-11-03 (SPRINT-160 close: two one-line rewrites of `skills/orchestrator/SKILL.md` passed `check-doc-caps` at 140/140 but crossed 400 characters; prose-density FAILed only at system verify) · 2026-12-01 (SPRINT-188 T2: README content moved to GUIDE.md; its readers were censused from `qa-check.sh` alone, `scripts/lib/check-count-claims.sh` also read it, and system verify failed tmpl-core/tmpl-total)
+- count: 4
 - **L-251 → promoted: `docs/LEARNINGS.md` § Durable rules › edit-safety** · disposition: move-to-reference — run every check that reads a touched shipped file, `evals/` harnesses and gate legs alike, each as itself before ticking
 - related: L-182 (verify against what was built, not the tooling's report) · L-117 (find what reads a block before changing it)
 
