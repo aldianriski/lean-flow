@@ -37,4 +37,4 @@ front-door clarity improvement for adopters.
 
 ## Assumes
 
-- **open:** Which scenario the example shows (a bug fix through `/diagnose`, or a feature through G1/G2). Owner picks at G1.
+- **settled (G2 2026-12-01):** Which scenario the example shows (a bug fix through `/diagnose`, or a feature through G1/G2): owner ruled "Feature (Recommended)", the request "add password reset".

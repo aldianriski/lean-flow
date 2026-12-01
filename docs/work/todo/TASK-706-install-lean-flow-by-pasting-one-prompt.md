@@ -33,8 +33,8 @@ README § Quickstart; nothing an agent can follow end to end.
 
 ## Touches
 
-`README.md` · `AGENTS.md` or a new `INSTALL.md` (G2 decides)
+`README.md` · `INSTALL.md` (G2 ruled; `AGENTS.md` untouched)
 
 ## Assumes
 
-- **open:** Where the install steps live. `AGENTS.md` today addresses agents *working in this repo* (maintainers); upstream puts install steps there, but mixing audiences may misdirect a contributor's agent. G2 rules between an `AGENTS.md` section and a separate `INSTALL.md`.
+- **settled (G2 2026-12-01):** owner ruled "New INSTALL.md" at the root; STANDARD §2 keeps `AGENTS.md` a thin pointer, so it is not touched. The question was: where the install steps live. `AGENTS.md` today addresses agents *working in this repo* (maintainers); upstream puts install steps there, but mixing audiences may misdirect a contributor's agent. G2 rules between an `AGENTS.md` section and a separate `INSTALL.md`.

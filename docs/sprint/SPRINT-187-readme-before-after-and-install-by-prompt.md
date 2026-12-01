@@ -35,9 +35,9 @@ The README shows no concrete example of what the loop changes before its Quickst
 **Acceptance:** an adopter sees one short before/after example above Quickstart, and everything in its "after" side exists in a shipped skill.
 
 ### T2 — Let an adopter install lean-flow by pasting one prompt `[size: S · risk: low · class: execution · HITL · J2]`
-Layers: `README.md` · `AGENTS.md` · `INSTALL.md` · `docs/work/evidence/TASK-706/`
+Layers: `README.md` · `INSTALL.md` · `docs/work/evidence/TASK-706/`
 Depends-on: T1
-Cites: TASK-706 · `.claude/CLAUDE.md` · `.claude-plugin/plugin.json` · `.codex-plugin/plugin.json` · `.kimi-plugin/plugin.json`
+Cites: TASK-706 · `AGENTS.md` · `.claude/CLAUDE.md` · `.claude-plugin/plugin.json` · `.codex-plugin/plugin.json` · `.kimi-plugin/plugin.json`
 Three harness manifests ship, but every install path is a manual command sequence. The `Depends-on: T1` is a shared-file sequence on `README.md`, not a logical one. G2 rules `AGENTS.md` section vs `INSTALL.md`; the unused path is dropped from `Layers:` by a logged correction.
 
 **Acceptance:** a prompt pasted into a fresh Claude Code session in a scratch repo installs lean-flow, and `/prime` runs there.
