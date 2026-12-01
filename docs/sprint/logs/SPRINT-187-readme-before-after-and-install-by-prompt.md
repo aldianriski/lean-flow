@@ -56,3 +56,9 @@ review · T1 · scoped-reviewer · behaviour:low · governance:low
 
 ### 2026-12-01 | progress | T1 (TASK-705) done: README before/after shipped, Codex reviewed
 Commit 11289180: a two-column Before | After table under `## Why lean-flow` (README lines 50-83; Quickstart at 119), the feature scenario "add password reset". The After side quotes no output: only shipped commands and gates with what each skill does (G2 A1, A2). Built inline by the coordinator. Codex on the cross-model route (`gpt-6-astra`, read-only): R1 NOT CLEAR, one High (the brief lacked the shipped "Self-review" lines); R2 with `orchestrator/SKILL.md:85`, `:90` and `dispatch.md:143` pasted: CLEAR, no new High. One R2 launch failed before running (the brief had a byte-cut UTF-8 character from `cut -c`); rebuilt with full lines. TASK-705 4 of 4 boxes ticked, moved to done.
+consequence · T2 · behaviour:low · governance:low
+review · T2 · scoped-reviewer · behaviour:low · governance:low
+
+### 2026-12-01 | progress | T2 (TASK-706) built and Codex reviewed; its install proof waits for the owner's push
+Commit e811dfb1: new root `INSTALL.md` (§3 YAML header) takes README's three install subsections, moved verbatim but for the planned wording fix; README `## Quickstart` opens with the paste prompt pointing at INSTALL.md, then links it with the three spellings. Built inline by the coordinator. Codex on the cross-model route (`gpt-6-astra`, read-only): R1 CLEAR, no findings. Boxes 1, 2 and 4 ticked; TASK-706 moved to review.
+Parked T2 box 3 pending the owner's push and paste test: the agent reads INSTALL.md from GitHub, so the proof needs this commit pushed; unblock = the owner pushes, uninstalls lean-flow, pastes the prompt into a fresh Claude Code session in an empty folder, then starts a new session and runs `/prime`. Nothing else is held.
