@@ -38,7 +38,7 @@ The About, the manifests and the README hero each describe lean-flow differently
 **Acceptance:** one owner-chosen sentence opens the README and is every manifest description and the GitHub About.
 
 ### T2 — Cut the README to a front door of about 200 lines `[size: M · risk: med · class: execution · HITL · J2]`
-Layers: `README.md` · `GUIDE.md` · `docs/work/evidence/TASK-708/`
+Layers: `README.md` · `GUIDE.md` · `.claude/CONTEXT.md` · `docs/deployment/deployment-guide.md` · `docs/work/evidence/TASK-708/`
 Depends-on: T1
 Cites: TASK-708 · `INSTALL.md`
 The README is 618 lines with Quickstart at line 119. `Depends-on: T1` is logical (it opens with T1's sentence) and a shared-file sequence on `README.md`. `docs/` is a placeholder until G2 names each moved section's destination; the unused breadth is pruned by a logged correction.
@@ -78,6 +78,10 @@ The only tag is v2.0.0-rc.1. The tag and the GitHub release are public writes th
 | `README.md` | T1 | the first prose line is the benefit sentence | Low | grep · Codex R1 CLEAR |
 | `.claude-plugin/plugin.json` · `.claude-plugin/marketplace.json` · `.codex-plugin/plugin.json` · `.kimi-plugin/plugin.json` | T1 | `description` is the benefit sentence | Low | JSON parse · lockstep PASS |
 | `docs/deployment/deployment-guide.md` · `docs/deployment/rollback-guide.md` | T3 | a tag-and-release step for every MINOR; the no-tags claims removed | Low | grep · Codex R1 CLEAR |
+| `README.md` | T2 | a 167-line front door: sentence and Quickstart on the first screen, contradictions fixed | Med | Codex R2 CLEAR · fresh reader · screenshot |
+| `GUIDE.md` | T2 | new: the seven moved sections, verbatim | Low | line-by-line move check |
+| `.claude/CONTEXT.md` · `docs/deployment/deployment-guide.md` | T2 | the loop-diagram pointers follow it to GUIDE.md | Low | caps rc 0 |
+| `docs/work/evidence/TASK-708/` | T2 | fresh-reader answer and the 1280×800 screenshot | Low | — |
 
 ## Retro
 
