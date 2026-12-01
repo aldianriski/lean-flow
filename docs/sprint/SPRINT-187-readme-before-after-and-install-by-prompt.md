@@ -68,7 +68,8 @@ Three harness manifests ship, but every install path is a manual command sequenc
 |------|------|--------------|------|------|
 | `README.md` | T1 | a before/after table above Quickstart, so an adopter sees what the loop changes first | Low | grep placement · Codex R2 CLEAR |
 | `INSTALL.md` | T2 | new: the per-agent install steps, so one file can be handed to an installing agent | Low | move diff · grep spellings · Codex R1 CLEAR |
-| `README.md` | T2 | Quickstart opens with the paste prompt and links INSTALL.md | Low | Codex R1 CLEAR · install proof pending |
+| `README.md` | T2 | Quickstart opens with the paste prompt and links INSTALL.md | Low | Codex R1 CLEAR · install proof PASS |
+| `docs/work/evidence/TASK-706/install-proof.md` | T2 | the real-input install proof | Low | two headless sessions, transcripts named |
 
 ## Retro
 
