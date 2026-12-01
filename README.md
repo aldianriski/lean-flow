@@ -47,6 +47,41 @@
 
 ## Why lean-flow
 
+<table>
+<tr>
+<td width="50%">
+
+**Before** — an agent with no loop
+
+> **You:** add password reset
+>
+> **Agent:** writes four files, then replies *"Done — password reset is implemented."*
+>
+> No test ran. It assumed reset links never expire, and you find that out in review.
+
+</td>
+<td width="50%">
+
+**After** — the same request through lean-flow
+
+```text
+/task-decomposer "add password reset"
+  asks what it can't settle, a round at a time
+  → a task with its Done when, written on your approve
+/lean-doc-generator promote
+  → a sprint; its plan is frozen
+/orchestrator sprint-bulk
+  G1 Scope: the goal as one verifiable sentence
+  G2 Design: micro-tasks, each with its check
+  → one pass over the sprint; you sign both
+  /tdd: the failing test first, then the code
+  self-review, then each box ticked with its evidence
+```
+
+</td>
+</tr>
+</table>
+
 Coding agents fail in recognizable ways. Each skill is the fix for one of them.
 
 **1 · It built the wrong thing.** You assumed it understood you; it didn't.
@@ -580,7 +615,7 @@ MIT — see [`LICENSE`](LICENSE). Built and maintained by [Aldian Rizki][website
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<sub>Doc owner: Maintainer · last updated 2026-11-30 · status: current · v2.29.0</sub>
+<sub>Doc owner: Maintainer · last updated 2026-12-01 · status: current · v2.29.0</sub>
 
 <!-- REFERENCE LINKS -->
 [license-shield]: https://img.shields.io/badge/license-MIT-green?style=for-the-badge
