@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-11-30
+last_updated: 2026-12-01
 update_trigger: Tech debt filed (Sprint Close), aged (Sprint Promote), or resolved
 status: current
 ---
@@ -391,16 +391,6 @@ status: current
 > sprint checkers — which glob `docs/sprint/SPRINT-*.md` non-recursively — were still schema-checking
 > two closed sprints as active Plans. Both archived with their logs at this promote.
 
-- **TD-288** severity: low | status: resolved → accepted (no task) | closed: Sprint-184 | created: Sprint-159 (T3 outside review, round 2)
-  - Closed: Sprint-184, owner-approved. The row's own Evidence says no live case exists; every sprint file here is `SPRINT-NNN-<slug>.md` (STANDARD §2). Re-file fresh if a sprint file is ever named outside that standard.
-  - Summary: **The sprint checker follows a copy whose source path carries no `SPRINT-<n>` number.** TASK-596's fix stops at a
-    copy from another sprint by comparing the `SPRINT-<n>` in the paths; a copy from an unnumbered path (e.g. `2026-09-01.md`)
-    is followed, so that file's earlier records could leak into the new sprint's history (a false `PLAN-COMMIT-LATE`).
-  - Evidence: Codex outside review round 2 of TASK-596 (2026-11-02), medium; census: every sprint file in this repo and the
-    A/B adopters is named `SPRINT-NNN-<slug>.md` (STANDARD §2), so no live case exists.
-  - Impact: low; only a repo that names sprint files outside the standard.
-  - Mitigation (hypothesis, re-derive first): resolve an unnumbered source's sprint from its historical `sprint:` frontmatter;
-    a sibling-sprint fixture with an unnumbered source.
 - **TD-287** severity: low | status: open | created: Sprint-158 (close)
   - Summary: **Trial isolation dirs made for judges stay in the work root until the next driver start.** `cleanupIsolation` removes
     a trial's own dir after its row is appended, but the judges' dirs are left for `sweepStale`, which only runs when a driver
@@ -1746,26 +1736,7 @@ status: current
     SPRINT-073 (spec annotation, all HITL, no night run) is the wrong sprint for it. Recorded
     explicitly so the next reviewer starts from *"unblocked but unscheduled"* rather than re-deriving
     a block that has already lifted.
-- **TD-291** severity: low | status: resolved → accepted (no task) | closed: Sprint-184 | created: Sprint-162 (promote; EPIC-023 D20)
-  - Closed: Sprint-184, owner-approved. The watch's trigger is the A/B release arm (D19); the A/B system was deleted (53c91a3e), so it cannot fire. Re-file fresh if an A/B or arm-style measurement is rebuilt, or two or more tasks' residual failures concentrate in backend layers.
-  - Summary: **Backend role watch: duplicated server logic keeps recurring in A/B runs, and no reviewer looks for it.** EPIC-023
-    D20 deferred every role agent; backend is the one it marked **watched**. The trigger fires when the residual failures of two
-    or more tasks concentrate in backend layers on the shipped plugin.
-  - Evidence: EPIC-023 D20 (`docs/epic/archive/EPIC-023-specific-not-short.md`); duplicated server logic on A4b
-    doctor-day-sheet, Final and Final-on-A1 reissue-invitation (x3) and appointment-lookup; arm Release had 0 convention FAILs,
-    so the trigger has not fired.
-  - Impact: low today; if it fires, review misses a defect class that G2 and the session's own checks do not catch.
-  - Mitigation: re-check the trigger at each release arm (D19). If it fires, propose an epic for a backend reviewer, admitted
-    under ADR-053 and measured by one arm against the shipped stack.
 
-- **TD-293** severity: low | status: resolved → accepted (no task) | closed: Sprint-184 | created: Sprint-163 (close; T2 surprise)
-  - Closed: Sprint-184, owner-approved. The harness it names (`evals/ab/lib/classifier.ts`, `operator.ts`) was deleted with the A/B system, and TASK-607 shipped without an arm. Re-file fresh if an A/B or operated-migrate arm harness is rebuilt.
-  - Summary: **The operated migrate route stopped before the Standards question.** On a real-repo copy, an operated migrate halted at its
-    first plan popup: four bundled questions the classifier has no answer for, with Bash and PowerShell reported blocked. The operator
-    can answer the Standards question and its plan item (S81), but that run never got there.
-  - Evidence: SPRINT-163 log, 2026-11-04 surprise entry; `evals/ab/lib/classifier.ts`, `evals/ab/lib/operator.ts`.
-  - Impact: an arm that runs migrate this way may not exercise the question. Whether TASK-607's arm takes this route is unchecked.
-  - Mitigation: settle it at TASK-607's amendment, before its freeze line.
 - **TD-295** severity: trivial | status: open | created: Sprint-163 (close; system verify)
   - Summary: **`gate-remote.ts`'s local bundle step was denied in the default temp directory, cause unknown.** Two consecutive runs failed
     with `cannot create … lf-gate-<sha>-<pid>.bundle: Permission denied`, after two earlier runs that day had passed. The same `git bundle
@@ -1838,30 +1809,10 @@ status: current
   - Summary: **`review-scoping.md` has no rule for a prose-only change on two points.** Which search hits count as "pinning tests" when harnesses only mention the file name, and what the Spec comparand is when no mechanical rung exists.
   - Mitigation: add one line per point to the scoping ladder; no new check is needed.
   - Evidence: Sprint-174
-- **TD-315** severity: low | status: resolved → TASK-685 | closed: Sprint-184 | created: Sprint-176 (close retro)
-  - Closed: Sprint-184 T2 cut the always-loaded set to 10,700 tokens and ratcheted the budget to 11,021 (321 headroom, 69c10681). TD-312 stays open: CONTEXT.md is still 150 of 150 lines.
-  - Summary: **The always-loaded token budget has 8 tokens of headroom (12683 of 12691).** SPRINT-176 T2 spent the rest of about 170 tokens on two pointer clauses; the next addition to CONTEXT, CLAUDE.md or an always-read SKILL.md fails `check-doc-caps.ts`, or is squeezed in by deleting something unreviewed. TD-312 covers CONTEXT's 150-line cap and TD-313 the 140-line SKILL.md cap; neither covers the token budget.
-  - Mitigation: the dedup pass TD-312 names (prose duplicating CLAUDE.md or the README becomes a pointer), measured in tokens this time; run at a promote doc-aging pass.
-  - Evidence: Sprint-176
 - **TD-316** severity: low | status: open | created: Sprint-178 (close retro)
   - Summary: **`evals/epic-archive-differential.test.ts` fails on this Windows host and passes off-host.** The case "check-epic-archive.ts matches check-epic-archive.sh (differential parity) > identical exit code + stdout" on fixture `epic-state/r-nonmember-attrib` fails locally at line 77:24 (`bun test` 637 pass, 1 fail), while the off-host gate is green at `99f85bb6` and `e5236150` (638 pass, 0 fail). The `.ts` and `.sh` checkers differ in output on this host only; the cause is not investigated. TD-242 is a different host difference (harness PASS count).
   - Mitigation: diff the two checkers' stdout on that fixture on this host and name the difference; fix the `.ts` or make the case host-aware.
   - Evidence: Sprint-178
-- **TD-317** severity: low | status: resolved → TASK-688 | closed: Sprint-184 | created: Sprint-180 (close retro)
-  - Closed: Sprint-184 T5 put the host-glossary pointer first in `embedded.md` § Inline path; the domain-calque commit case wrote the host term on a live-checkout run (0e937945).
-  - Summary: **The inline commit-message path never reads the host glossary, so a host override is ignored in commit messages.** `embedded.md` § Inline path sends the pass to the three catalogs and never to `CONTEXT.md`. The global calque rules still apply there ("di-scan" worked).
-  - Mitigation: a one-line pointer to the glossary step in `embedded.md` § Inline path, then re-run the commit-inline override case in `evals/fixtures/humanizer/domain-calque/`. A hypothesis, not a plan; re-derive before building on it.
-  - Evidence: Sprint-180 · 2767637f · d28b0a6f
-- **TD-318** severity: low | status: resolved → TASK-689 | closed: Sprint-184 | created: Sprint-181 (close retro)
-  - Closed: Sprint-184 T6. Cause: under `LC_ALL=C` the case grep's `.` matched one byte of the 3-byte em-dash; an exact-byte match fixes it, and `s13-rows-broken` is the retained must-FAIL (3cc64db0).
-  - Summary: **`evals/run-spec-reader-fixtures.sh` case `s13-rows-intact` fails on this Windows host and passes off-host.** A local bare gate printed "FAIL eval harness run-spec-reader-fixtures.sh … s13-rows-intact" while spec/ was untouched this sprint. The cause is not investigated. TD-316 is a different harness with the same kind of host difference.
-  - Mitigation: run the case on this host, name the difference, then fix the harness or make the case host-aware. A hypothesis; re-derive before building on it.
-  - Evidence: Sprint-181 · 212f0c52
-- **TD-319** severity: low | status: resolved → TASK-689 | closed: Sprint-184 | created: Sprint-182 (close retro)
-  - Closed: Sprint-184 T6 exempts a `repo:path` token; the `member-foreign-path` fixtures keep the missing-path FAIL beside a marked path (3cc64db0).
-  - Summary: **`check-layers-completeness` reads a path in a Done-when box that names another repo's file as a lean-flow file, so a cross-repo test task can silence the member-layers-incomplete FAIL only by declaring the foreign path on `Cites:`.** The Cites line then claims an input lean-flow does not have.
-  - Mitigation: let a Done-when path marked as belonging to another repo be exempt, or accept a named foreign-root prefix. A hypothesis, not a plan; re-derive before building on it. A defect fix of an existing checker, unfrozen under ADR-053.
-  - Evidence: Sprint-182 · c9a755ef
 - **TD-320** severity: low | status: open | created: Sprint-184 (close retro)
   - Summary: **The sprint checks disagree on a member cancelled before any build.** `check-review-depth.sh` asks a review line of every Plan task with no exemption for a `cancel/` member, so SPRINT-184 recorded `review · T9 · not-built` to satisfy it. `check-layers-observed.ts` flags the cancelled task's never-created evidence folder as a token that matches nothing, while `check-layers-completeness.ts` still reads the frozen Done-when naming files in it; the only route that passed both moved them to `Cites:`.
   - Mitigation: have both checks skip, or read alike, a member in `cancel/` with no commit attributed to its task. A hypothesis, not a plan; re-derive before building on it. A defect fix of existing checkers, unfrozen under ADR-053.
