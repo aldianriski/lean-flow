@@ -75,6 +75,9 @@ The only tag is v2.0.0-rc.1. The tag and the GitHub release are public writes th
 
 | File | Task | Change (WHY) | Risk | Test |
 |------|------|--------------|------|------|
+| `README.md` | T1 | the first prose line is the benefit sentence | Low | grep · Codex R1 CLEAR |
+| `.claude-plugin/plugin.json` · `.claude-plugin/marketplace.json` · `.codex-plugin/plugin.json` · `.kimi-plugin/plugin.json` | T1 | `description` is the benefit sentence | Low | JSON parse · lockstep PASS |
+| `docs/deployment/deployment-guide.md` · `docs/deployment/rollback-guide.md` | T3 | a tag-and-release step for every MINOR; the no-tags claims removed | Low | grep · Codex R1 CLEAR |
 
 ## Retro
 

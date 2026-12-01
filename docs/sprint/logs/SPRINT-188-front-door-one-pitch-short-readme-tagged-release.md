@@ -53,3 +53,11 @@ Coordinator rulings (settled facts): STANDARD §2 footnote ¹ on the README is g
 Owner rulings recorded for TASK-708 box 3: delete "Upgrading to 2.x" (no 1.x user besides the maintainer; history stays in CHANGELOG and ADR-046) and "Design principles" (repeats CLAUDE.md § Design Principles and ADR-001).
 Public writes approved: the GitHub About and topics (T1), tag v2.29.0 at 83e6eb39 with a GitHub release (T3), and a push of main for T2's screenshot (which also publishes the local commits since 125fc0d4); each follows its task's Codex review.
 Owner answer verbatim: "Sign G2 + start (Recommended)".
+consequence · T1 · behaviour:low · governance:low
+review · T1 · scoped-reviewer · behaviour:low · governance:low
+consequence · T3 · behaviour:low · governance:low
+review · T3 · scoped-reviewer · behaviour:low · governance:low
+
+### 2026-12-01 | progress | W1 done: T1 (TASK-707) and T3 (TASK-709), Codex reviewed
+T1, commit 2bc23195: the owner's sentence is the README's first prose line and the `description` of all four manifests (grep 1 hit each; JSON parses; versions unchanged; manifest lockstep PASS). Then the approved public write: `gh repo edit` set the GitHub About to the sentence and added six topics; the homepage stays empty (read back with `gh repo view`). Codex R1 CLEAR. TASK-707 4 of 4, done.
+T3, commit 7e641943: deployment-guide.md gains step 4 "Tag and release (every MINOR or MAJOR)" and its verify line names the tag as the second signal; rollback-guide.md drops "no release tags exist". Codex R1 CLEAR on the diff and the commands. Then the approved public writes: annotated tag v2.29.0 at 83e6eb39, pushed; GitHub release v2.29.0 with the CHANGELOG block as notes (https://github.com/aldianriski/lean-flow/releases/tag/v2.29.0). TASK-709 3 of 3, done.
