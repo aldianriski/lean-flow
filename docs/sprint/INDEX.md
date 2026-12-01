@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-11-16
+last_updated: 2026-12-01
 update_trigger: A sprint is closed and archived (DOCS_Guide §11)
 status: current
 ---
@@ -200,3 +200,4 @@ One line per archived sprint (newest first); files live in [`archive/`](archive/
 - SPRINT-184 — Trim lean-flow for Maintainers and Plugin Users — closed 2026-11-21 · `9a2e957d` · 10 members, 36 of 36 DoD on the nine done (TASK-692 cancelled) · always-loaded set 12,634 → 10,700 tokens (−15.3%, budget 11,021), LEARNINGS 2,269 → 2,184 and TECH-DEBT 2,031 → 1,860 lines, four skill bodies and two descriptions trimmed with unchanged behaviour, TD-317/318/319 fixed, 2.66 of 15.00 USD · MINOR v2.27.0 by hand · `L-237` `L-238` `L-293` sightings · TD-320
 - SPRINT-185 — Hand-off Offers, a Pre-run Sweep, One Park Rule and the Loop Audit — closed 2026-11-22 · `eb93a68c` · 5 members, 36 of 36 DoD · init hands over to migrate, each hand-off offers promote then a recommended mode, a pre-run sweep asks every foreseeable question before dispatch, one park-continue-ask-at-end rule for attended and overnight runs (exit order fixed mid-proof, 6c98f393), ranked loop audit · 5.00 of 15.00 USD · MINOR v2.28.0 by hand · `L-331` filed · `L-219` sightings · TD-322 to TD-325
 - SPRINT-186 — Fold Subagents into the Session Loop — closed 2026-11-30 · `8db92fcd` · 5 members, 30 of 30 DoD · routine work runs in the session and a dispatch needs a named condition; intake and promote inline; one builder-check reader per G2 batch; a lane is a session, never a subagent; consumer proof Agent 10 → 1, relays 43 → 0
+- SPRINT-187 — README Before/After and Install by Prompt — closed 2026-12-01 · `438a3cb0` · 2 members, 8 of 8 DoD · README shows a before/after of a gated session; adopters install by pasting one prompt that points their agent at the new INSTALL.md, proved on a fresh install after the push
