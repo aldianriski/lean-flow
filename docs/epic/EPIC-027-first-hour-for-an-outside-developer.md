@@ -1,0 +1,77 @@
+---
+epic: 027
+slug: first-hour-for-an-outside-developer
+owner: Maintainer
+last_updated: 2026-12-01
+status: active
+member_sprints: []
+update_trigger: a member sprint closes, or a decision lands that changes the outcome
+---
+
+# EPIC-027 — The First Hour for an Outside Developer
+
+> **Outcome:** a developer who has never used lean-flow finds what it is for on the README's first
+> screen, installs a small plugin, and gets one useful result on their own repo within the first hour
+> without the maintainer's help, shown by three outside developers.
+
+## Why this, why now
+
+Two independent reviews on 2026-12-01 (Codex and a Fable sub-agent, same brief; the owner asked for
+"usage, easiness, branding") reached the same verdict: the gap is adoption, not capability. The evidence:
+4 stars, 0 forks, 0 issues ever, 0 page views in 14 days, and no known user outside the maintainer's own
+three repos, after 29 minor releases in six months. The README is 618 lines and opens with a list of
+parts; Quickstart starts at line 119. A first feature needs three commands, a sprint and two sign-offs
+before any code. A GitHub install, measured on 2026-12-01, puts 3,024 files and 57 MB in the plugin
+cache (38 MB `node_modules`, the ledgers, evals and 186 sprints), while `skills/` is about 0.7 MB.
+
+It spans sprints because the four conditions need different work: docs, a timed run, a packaging change,
+and the owner's outreach.
+
+## Scope
+
+**In:** the README front door and one pitch sentence shared by GitHub and every manifest · one documented
+short path to a first useful result, timed · a slim install · three outside trials with their friction
+recorded and acted on.
+**Out (explicitly not):** new skills, new governance machinery, or feature releases while this epic is
+active (D1) · a rename · Codex and Kimi parity beyond their install text · EPIC-025's open condition,
+which stays its own.
+
+## Member sprints
+
+| Sprint | Theme | Status | What it contributed to the outcome |
+|---|---|---|---|
+
+## Decisions
+
+- **D1** — Freeze capability additions while this epic is active: no new skill, check or ledger, and no
+  feature MINOR. Defect fixes and deletions stay open. Both reviews named this; it holds until the outside
+  trials show a gap.
+- **D2** — The quick fixes (GitHub About and topics, a tagged release, README contradictions on
+  requirements, scaffolding and telemetry, the 33-vs-45 example) ride the front-door slice, so the pitch
+  sentence is decided once and applied everywhere.
+
+## Open questions
+
+- The pitch sentence. Candidates from the reviews: Codex "Reusable coding-agent workflows for solo
+  developers: clarify the task, verify the change, and carry context into the next session. Start with
+  one skill; adopt the full loop when needed." · Fable "Stops your coding agent saying 'Done' before it
+  is true: you sign the scope and the design, and a failing test comes before the code." → owner ruling
+  at the front-door task's G2.
+- How a GitHub install can ship only the plugin (marketplace `source` pointing at a subdirectory or a
+  release branch, or another mechanism) → a research spike opening the slim-install slice.
+- Who the three outside developers are → owner action, after the front door and short path land.
+
+## Closed when
+
+- [ ] The README is about 200 lines or fewer, its first screen holds one benefit sentence and the
+  Quickstart, and that same sentence is the GitHub About and every manifest description. The
+  2026-12-01 contradictions are gone and the current release is tagged with a GitHub release.
+  → next slice: front door
+- [ ] One documented short path takes a fresh, code-only repo from install to a useful result in 30
+  minutes or less, shown by a recorded, timed run. → next slice: short path
+- [ ] A GitHub install puts only what the plugin needs in the cache (no `node_modules`, ledgers, evals or
+  sprint archive), measured by file count and size against the 2026-12-01 baseline of 3,024 files and
+  57 MB. → next slice: slim install
+- [ ] Three outside developers each install from the README and finish one task on their own repo; their
+  friction is recorded in a research note, and every blocking friction is fixed or filed.
+  → next slice: outside trials
