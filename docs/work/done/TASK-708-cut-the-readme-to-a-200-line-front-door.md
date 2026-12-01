@@ -29,7 +29,7 @@ the 2026-12-01 contradictions both reviewers found.
 - [x] README.md is 200 lines or fewer; TASK-707's benefit sentence sits within its first 15 lines, and the `## Quickstart` ✓ wc -l README.md 167; the sentence at line 5; ## Quickstart at 18 and the paste prompt at 23
   heading with its paste prompt within its first 60 lines, which is this task's measure of the epic's "first screen".
   *Verify: `wc -l`; `grep -n` for the sentence, `## Quickstart` and the prompt's opening words.*
-- [ ] On the rendered GitHub README, the benefit sentence and the Quickstart paste prompt are both visible without
+- [x] On the rendered GitHub README, the benefit sentence and the Quickstart paste prompt are both visible without ✓ docs/work/evidence/TASK-708/readme-first-screen-1280x800.png: headless Chrome 1280x800 on the GitHub README after the push of 2ba14cfe shows the sentence and all three prompt lines
   scrolling in a 1280×800 browser window. *Verify: a screenshot at that size after the push, kept in the task's evidence.*
 - [x] Every section taken out of the README is either in a linked doc, which the README links, or deleted by a recorded owner ✓ seven sections in GUIDE.md, linked from README Learn more (212 of 212 moved lines verbatim bar 4 planned fixes); Upgrading to 2.x and Design principles deleted by owner ruling (G2 entry); git grep README.md# outside history: none
   ruling; no file in the repo links a README anchor that no longer exists. *Verify: grep the repo for `README.md#` and
