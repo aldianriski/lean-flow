@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "lean-flow",
-      "description": "Lean agentic dev loop for Claude Code: prime → lean-doc → orchestrate → repeat. Twelve standalone skills + an opt-in /flow conductor + a /council decision aid.",
+      "description": "Stops your coding agent saying 'Done' before it is true: you sign the scope and the design, and a failing test comes before the code.",
       "version": "2.29.0",
       "source": {
         "source": "github",

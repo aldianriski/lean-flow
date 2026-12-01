@@ -5,7 +5,7 @@
 
 # lean-flow
 
-**A lean agentic dev loop for Claude Code** — twelve standalone skills, a one-command conductor, an opt-in decision council, and two utilities (writing, diagrams).
+Stops your coding agent saying 'Done' before it is true: you sign the scope and the design, and a failing test comes before the code.
 <br />**16 skills · a repo scaffolder (`/lean-doc-generator init`) · no hooks and no agent definitions in the roster today.** Drop it into any repo and adapt.
 
 [![MIT License][license-shield]][license-url]
