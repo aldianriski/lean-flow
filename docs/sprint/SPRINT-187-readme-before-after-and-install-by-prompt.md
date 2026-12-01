@@ -4,7 +4,7 @@ slug: readme-before-after-and-install-by-prompt
 owner: Maintainer
 last_updated: 2026-12-01
 status: active
-plan_commit: <sha, set after plan locked>
+plan_commit: 67b0b04f
 update_trigger: sprint execute/close events
 ---
 
