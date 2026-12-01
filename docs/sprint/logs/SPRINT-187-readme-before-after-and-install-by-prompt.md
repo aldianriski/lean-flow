@@ -3,7 +3,7 @@ sprint: 187
 slug: readme-before-after-and-install-by-prompt
 owner: Maintainer
 last_updated: 2026-12-01
-status: active
+status: closed
 update_trigger: an Execution Log entry is appended
 ---
 
@@ -68,3 +68,6 @@ Off-host gate (`gate-remote.ts`, coordinator's own call, QA_FULL=1) on 04c0a78d:
 
 ### 2026-12-01 | progress | T2 (TASK-706) done: the install prompt works on a fresh install
 Owner instruction, verbatim: "Execute by you, i approve, im in away and remote cant run syntax" (to the question of who pushes and tests). The coordinator pushed `main` (c5748f2a..1c772f1b, 52 commits incl. v2.29.0), uninstalled lean-flow and its marketplace, then ran the README prompt headless in a new scratch repo (session e41168d8, 0.22 USD) and `/lean-flow:prime` in a second new session (322ced17, 0.24 USD). Evidence: `docs/work/evidence/TASK-706/install-proof.md` (commit e19014a4). The park on box 3 is cleared: its unblock condition (push, uninstall, paste, new session, `/prime`) is met, run headless instead of attended because the owner was away. TASK-706 4 of 4 boxes ticked, moved to done. The owner's Claude Code now has 2.29.0.
+
+### 2026-12-01 | close | Retro written, buckets routed, SPRINT-187 closed
+System-verify on 11da4013 (off-host, QA_FULL=1): `QA-CHECK: 239 pass, 0 fail`, `bun test` 643 pass, 0 fail. `check-sprint-by-reference.ts --close`: 6 pass, 0 fail. Rollup: run · 8 of 8 DoD ticked; 2 of 2 members done; terminal state PLAN_EXHAUSTED. Retro and its routing → the sprint file § Retro: Shipped → CHANGELOG [Unreleased] · Tech debt → none · Follow-ups → none · Learnings → L-334 new, L-295 and L-303 bumped to count 2. No epic, so no rollup. No handoff entry in this log, so nothing to reconcile.

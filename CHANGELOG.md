@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-11-30
+last_updated: 2026-12-01
 update_trigger: Sprint completed and changes reflected in docs
 status: current
 ---
@@ -15,6 +15,17 @@ status: current
 ---
 
 ## [Unreleased]
+
+### Added
+- **Install by pasting one prompt** (SPRINT-187 T2, TASK-706). README § Quickstart opens with a prompt an adopter pastes into
+  Claude Code, Codex or Kimi Code CLI; it points the agent at the new root `INSTALL.md`, which now holds each agent's install
+  steps and skill spelling. Proved on a fresh install: the agent ran both `claude plugin` commands and handed back the
+  new-session step, and `/prime` ran in the next session (`docs/work/evidence/TASK-706/install-proof.md`).
+- **A before/after of a gated session** at the top of README § Why lean-flow (SPRINT-187 T1, TASK-705): an ungated agent's
+  "Done" beside the same request through the loop.
+
+### Changed
+- README's per-agent install sections moved to `INSTALL.md`; Quickstart links it.
 
 ## v2.29.0 — routine work runs in the session; a dispatch needs a named reason (2026-11-30)
 

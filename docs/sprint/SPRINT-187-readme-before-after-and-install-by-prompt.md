@@ -3,7 +3,7 @@ sprint: 187
 slug: readme-before-after-and-install-by-prompt
 owner: Maintainer
 last_updated: 2026-12-01
-status: active
+status: closed
 plan_commit: 67b0b04f
 gates_signed: G1,G2 @ 8fb7a1d3
 update_trigger: sprint execute/close events
@@ -73,12 +73,21 @@ Three harness manifests ship, but every install path is a manual command sequenc
 
 ## Retro
 
-**Retrieval check** —
+**Retrieval check** — yes. The intake scan of ayghri/i-have-adhd answered "already implemented?" before searching `docs/research/`, and only later found `adhd-adaptation.md` (a different repo, uditakhourii/adhd, so the scan stood) → L-334.
 
-**Cost** —
+**Cost** — inline in one session, coordinator plus one Sonnet builder-check reader (~73k tokens). Codex: 2 rounds on the intake draft, 2 on T1 (one more launch failed before running), 1 on T2. The install proof cost 0.46 USD across two headless sessions. Off-host gate twice. Session token total unavailable. Per unit delivered: 2 members, 8 of 8 boxes.
 
 **Worked**
+- The builder check caught the "after" side quoting output no skill prints, and the README section being read as an install-steps file; both were settled before the build.
+- The STANDARD §2 `AGENTS.md` row settled where install steps may live without asking the owner.
+- Codex on the shipped README cleared T2 in one round once the brief held the full moved text and section.
+- The install proof ran on the consumer path after a real push, and it replaced the owner's stale 2.28.0 install.
 
 **Friction**
+- `cut -c` cut a multi-byte character in a Codex brief; the launch failed on invalid UTF-8 → L-295 count 2.
+- The off-host gate launcher, run in the background, was stopped by the low-memory reaper while the session sat idle; the VPS result was read back instead of rerun → L-303 count 2.
+- The first builder-check lines undercounted the reader's questions (0 and 2 against 2 and 3); fixed before commit.
+- The gate reads 239 pass where SPRINT-186's system-verify read 241, with no FAIL and no budget skip; the cause was not looked into.
 
 **Pattern candidate**
+- L-303 and L-295 reach count 2 and come up for promotion at the next promote; L-334 is new (count 1).

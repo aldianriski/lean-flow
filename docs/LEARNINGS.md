@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-11-30
+last_updated: 2026-12-01
 update_trigger: A learning confirmed at Sprint Close, or a learning promoted to a durable rule
 status: current
 ---
@@ -25,7 +25,7 @@ Reviewed at every **Sprint Promote** before planning.
 > `scripts/gen-index.sh` (LEARNINGS + ADRs + research). This file is the LEARNINGS SSOT; the index is derived.
 
 > **Id policy — monotonic, never reused:** a pruned/promoted entry's id retires forever; the next
-> new id continues from the highest id **ever issued** (currently **L-333**), not the highest visible.
+> new id continues from the highest id **ever issued** (currently **L-334**), not the highest visible.
 > `L-001`–`L-021` above stay valid as-is — this rule starts now, not retroactively.
 > **Retired ids:** `L-022`–`L-042` pruned/promoted → durable rule in `CLAUDE.md` anti-patterns ·
 > skill red-flags · sprint archive. `L-016`/`L-017` were briefly reused pre-policy — the ORIGINAL
@@ -146,6 +146,15 @@ A re-test whose key check already scores full marks cannot discriminate on corre
 - **headless-proof-launcher → moved: `docs/LEARNINGS.md` § Durable rules › headless-proof-launcher** · disposition: move-to-reference — no `.claude/CLAUDE.md` or CONTEXT line (both at their caps); flow that hits it: `/orchestrator` G2 of any task whose DoD has a headless consumer proof · learnings: L-293
 
 A worker's nested `claude -p` can be refused by the host's classifier (SPRINT-165 T1: "Create Unsafe Agents", the box left open), and a child's default permissions can block its `Skill` call (SPRINT-180 T1, SPRINT-184 T8). The builder stages the proof only. At G2 name who launches it and how the child gets its tools, and take the owner's approval for each launch. Both are decisions, because no one route holds across hosts: SPRINT-180's classifier refused `--allowedTools` on the child and the owner ruled instead that the prompt name the export's skill folder; SPRINT-184's coordinator ran `--allowedTools Skill Read Glob Grep` with each launch owner-approved in manual mode. A before-run whose `Skill` call was blocked is void, since the model then works by hand (SPRINT-184: the first four before-runs); read the transcript for the call before trusting the run.
+
+---
+
+## L-334 [tags: process] [status: active]: **"Is this already implemented?" is answered from the research ledger first: search `docs/research/` for the tool's name before scanning it.**
+Asked about ayghri/i-have-adhd, the session fetched the repo, mapped its delta and had Codex review the draft before it found `docs/research/adhd-adaptation.md`. That note covers a different repo (uditakhourii/adhd), so the scan stood, but the first answer said nothing about it, and a same-repo note would have made the whole scan a repeat. L-017 says map the delta to the existing surface; the existing surface includes earlier verdicts.
+- seen: 2026-12-01 (SPRINT-187 intake, the i-have-adhd scan)
+- count: 1
+- promoted: no
+- related: L-017 · L-198
 
 ---
 
@@ -405,8 +414,8 @@ SPRINT-172 made the error both ways. T3's first draft judged 9 must-FAIL fixture
 ---
 
 ## L-303 [tags: tooling] [status: active]: **Claude Code's low-memory reaper stops background jobs on this host, and a second paid run or an idle session is enough to trigger it.** The operator counted three reaper kills in SPRINT-170; the Log records two: the P-thin probe together with a Codex build, and the M2 job during its pre-launch wait. The host had 1.8 to 3.8 GB free, and older idle sessions held about 380 MB each. Running one paid job at a time avoided it. It is an observation, not a guarantee. A reaped job counts as an abort (S11 allows one reserve rerun), so budget for it, close idle sessions first, and relaunch alone. CLI 2.1.319.
-- seen: 2026-11-09 (SPRINT-170 T1, TASK-632, P-thin; T4, M2 wait)
-- count: 1
+- seen: 2026-11-09 (SPRINT-170 T1, TASK-632, P-thin; T4, M2 wait) · 2026-12-01 (SPRINT-187: the off-host gate launcher, run in the background, was stopped while the session sat idle; the VPS run finished and was read back, not rerun)
+- count: 2
 - promoted: no
 - related: L-216 · L-304
 
@@ -469,8 +478,8 @@ SPRINT-172 made the error both ways. T3's first draft judged 9 must-FAIL fixture
 ---
 
 ## L-295 [tags: tooling] [status: active]: **A worker's scripted edit can leave a non-UTF-8 byte; check the file's encoding before committing it.** SPRINT-166 T3's builder wrote SKILL.md's `§` as a lone Latin-1 byte, so the file read as ISO-8859 and the reference rendered as `�`. Its own checks were greps and line counts, which pass on a broken byte. `file` on the edited path showed it.
-- seen: 2026-11-08 (SPRINT-166 T3)
-- count: 1
+- seen: 2026-11-08 (SPRINT-166 T3) · 2026-12-01 (SPRINT-187 T1: `cut -c` cut a multi-byte character in a Codex review brief, and `codex exec` refused the stdin as invalid UTF-8; `iconv -f UTF-8 -t UTF-8` before launch now checks it)
+- count: 2
 - promoted: no
 - related: L-182 · TASK-620
 
