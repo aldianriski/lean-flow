@@ -6,13 +6,6 @@ Stops your coding agent saying 'Done' before it is true: you sign the scope and 
 
 Use one skill on its own, or let `/flow` run the whole loop. Works in Claude Code, Codex and Kimi Code CLI.
 
-[![MIT License][license-shield]][license-url]
-[![Claude Code][claude-shield]][claude-url]
-[![Skills][skills-shield]][skills-url]
-[![Website][website-shield]][website-url]
-
-[Quickstart](#quickstart) · [Before and after](#before-and-after) · [The skills](#the-skills) · [Guide](GUIDE.md) · [Report a bug][issues-url]
-
 </div>
 
 ## Quickstart
@@ -20,7 +13,9 @@ Use one skill on its own, or let `/flow` run the whole loop. Works in Claude Cod
 **Let your agent install it.** Paste this into Claude Code, Codex or Kimi Code CLI:
 
 ```text
-Install the lean-flow plugin from https://github.com/aldianriski/lean-flow by following its INSTALL.md for the agent you are. Run the commands you can run yourself, then tell me each step only I can do, such as starting a new session or choosing the plugin in a menu.
+Install the lean-flow plugin from https://github.com/aldianriski/lean-flow by following its
+INSTALL.md for the agent you are. Run the commands you can run yourself, then tell me each step
+only I can do, such as starting a new session or choosing the plugin in a menu.
 ```
 
 To install by hand, follow [`INSTALL.md`](INSTALL.md). It covers Claude Code, Codex and Kimi Code CLI,
@@ -151,7 +146,12 @@ lean-flow is the lean cut of [`dev-flow`](https://github.com/aldianriski/dev-flo
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE). Built and maintained by [Aldian Rizki][website-url].
+[![MIT License][license-shield]][license-url]
+[![Claude Code][claude-shield]][claude-url]
+[![Skills][skills-shield]][skills-url]
+[![Website][website-shield]][website-url]
+
+MIT — see [`LICENSE`](LICENSE). Built and maintained by [Aldian Rizki][website-url]. Found a problem? [Report a bug][issues-url].
 
 <sub>Doc owner: Maintainer · last updated 2026-12-01 · status: current · v2.29.0</sub>
 
