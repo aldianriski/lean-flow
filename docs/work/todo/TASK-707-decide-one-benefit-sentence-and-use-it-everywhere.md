@@ -13,6 +13,7 @@ authority: J2
 origin: decomposer
 state: ready
 depends-on: []
+sprint: SPRINT-188
 ---
 
 # TASK-707 — Decide one benefit sentence and put it everywhere an adopter first meets lean-flow

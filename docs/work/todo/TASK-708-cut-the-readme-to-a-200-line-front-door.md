@@ -13,6 +13,7 @@ authority: J2
 origin: decomposer
 state: blocked
 depends-on: [TASK-707]
+sprint: SPRINT-188
 ---
 
 # TASK-708 — Cut the README to a front door of about 200 lines

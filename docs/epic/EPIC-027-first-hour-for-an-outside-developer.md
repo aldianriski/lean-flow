@@ -4,7 +4,7 @@ slug: first-hour-for-an-outside-developer
 owner: Maintainer
 last_updated: 2026-12-01
 status: active
-member_sprints: []
+member_sprints: [SPRINT-188]
 update_trigger: a member sprint closes, or a decision lands that changes the outcome
 ---
 
@@ -40,6 +40,7 @@ which stays its own.
 
 | Sprint | Theme | Status | What it contributed to the outcome |
 |---|---|---|---|
+| [SPRINT-188](../sprint/SPRINT-188-front-door-one-pitch-short-readme-tagged-release.md) | Front door: one pitch, a short README and a tagged release | active | |
 
 ## Decisions
 

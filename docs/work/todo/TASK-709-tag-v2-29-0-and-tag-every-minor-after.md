@@ -13,6 +13,7 @@ authority: J2
 origin: decomposer
 state: ready
 depends-on: []
+sprint: SPRINT-188
 ---
 
 # TASK-709 — Tag v2.29.0 with a GitHub release and make tagging part of every MINOR
