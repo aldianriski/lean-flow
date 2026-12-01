@@ -66,7 +66,7 @@ which stays its own.
 - [ ] The README is about 200 lines or fewer, its first screen holds one benefit sentence and the
   Quickstart, and that same sentence is the GitHub About and every manifest description. The
   2026-12-01 contradictions are gone and the current release is tagged with a GitHub release.
-  → next slice: front door
+  → TASK-707, TASK-708, TASK-709
 - [ ] One documented short path takes a fresh, code-only repo from install to a useful result in 30
   minutes or less, shown by a recorded, timed run. → next slice: short path
 - [ ] A GitHub install puts only what the plugin needs in the cache (no `node_modules`, ledgers, evals or
