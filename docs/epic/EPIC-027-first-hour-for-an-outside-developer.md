@@ -40,7 +40,7 @@ which stays its own.
 
 | Sprint | Theme | Status | What it contributed to the outcome |
 |---|---|---|---|
-| [SPRINT-188](../sprint/SPRINT-188-front-door-one-pitch-short-readme-tagged-release.md) | Front door: one pitch, a short README and a tagged release | closed · `<close_commit>` | One benefit sentence is the README's first line, every manifest description and the GitHub About (with six topics); the README fell from 592 to 167 lines with the detail moved verbatim to GUIDE.md, and a fresh reader got who, what and one-skill-alone from the first 60 lines; v2.29.0 is the first tagged GitHub release, and every MINOR is now tagged |
+| [SPRINT-188](../sprint/archive/SPRINT-188-front-door-one-pitch-short-readme-tagged-release.md) | Front door: one pitch, a short README and a tagged release | closed · `09f0155d` | One benefit sentence is the README's first line, every manifest description and the GitHub About (with six topics); the README fell from 592 to 167 lines with the detail moved verbatim to GUIDE.md, and a fresh reader got who, what and one-skill-alone from the first 60 lines; v2.29.0 is the first tagged GitHub release, and every MINOR is now tagged |
 
 ## Decisions
 
