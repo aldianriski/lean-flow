@@ -49,4 +49,4 @@ README.md · the docs that receive moved sections (A3, chosen at G2).
 
 ## Assumes
 
-- **open:** where each removed section lands, and whether "Upgrading to 2.x" is deleted (A3, A4). Settled at G2.
+- **settled (G2 2026-12-01):** owner ruled "GUIDE.md + delete 2 (Recommended)": seven sections move verbatim to root `GUIDE.md`; "Upgrading to 2.x" and "Design principles" are deleted. The question was where each removed section lands, and whether "Upgrading to 2.x" is deleted (A3, A4).

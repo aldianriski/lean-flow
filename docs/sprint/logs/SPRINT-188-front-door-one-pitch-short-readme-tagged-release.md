@@ -37,3 +37,19 @@ Sprint number: 188, the maximum in use plus one (newest SPRINT-187, archived). `
 Composition: 3 members, epic EPIC-027, no stream. W1 T1 (TASK-707), T3 (TASK-709); W2 T2 (TASK-708, `Depends-on: T1`). Every blocker joins, so no state change. Commits: promotions b18f0e57 · status move 8342e99a. `promote-check` 10 pass, 0 fail on the real file before `plan locked`.
 G2 notes: (1) T1: the owner picks the sentence; the GitHub About allows 350 characters. (2) T2: name each moved section's destination and prune `docs/` from Layers; rule on deleting "Upgrading to 2.x". (3) T3: the tag and release are public writes. (4) Each diff takes a Codex review on the cross-model route, at most two rounds.
 G1 and G2 are not yet signed; `gates_signed` is omitted from the frontmatter until both are signed.
+
+### 2026-12-01 | gate | batch G1 signed (fast-path), T1–T3
+Owner popup, verbatim: "Scope unchanged, sign G1 (Recommended)" to "Batch G1 (fast-path; all three tasks met the intake grill): is the scope of TASK-707, 708 and 709 unchanged since your approve?". G1 passes for T1–T3 at a2217b6b. G2 is not signed; `gates_signed` stays omitted until batch G2 is signed.
+### 2026-12-01 | scope-change | T2 TASK-708 Layers: docs/ becomes GUIDE.md, the guide sits beside README
+What broke: T2's Plan `Layers:` held `docs/` as a placeholder for the moved README sections. STANDARD's per-feature sibling rule places a sibling doc beside its core file, and README sits at the root, so the guide is root `GUIDE.md` (owner ruling below). Impact: `docs/` leaves T2's `Layers:` and `GUIDE.md` joins it; `docs/work/evidence/TASK-708/` stays. No Done-when text changes. Re-confirmed in the G2 sign-off below.
+builder-check · T1 · 1 contradictions · 1 questions · coordinator settled facts and contradictions in design amendments A1-A7; intent questions to owner popup (sentence, README destination and deletions, public writes)
+builder-check · T2 · 4 contradictions · 5 questions · coordinator settled facts and contradictions in design amendments A1-A7; intent questions to owner popup (sentence, README destination and deletions, public writes)
+builder-check · T3 · 0 contradictions · 4 questions · coordinator settled facts and contradictions in design amendments A1-A7; intent questions to owner popup (sentence, README destination and deletions, public writes)
+
+### 2026-12-01 | g2 | batch G2 signed for T1 to T3 (owner popup, "Sign G2 + start (Recommended)")
+G1 stands at a2217b6b. G2: the coordinator's design record (scratchpad `SPRINT-188-G2-design.md`, designs plus amendments A1 to A7), settled after one batch builder-check reader (Sonnet, condition (c), ~70k tokens; lines above).
+Owner rulings at the intent popup, verbatim: sentence "Fable's (Recommended)" · README "GUIDE.md + delete 2 (Recommended)" · public writes "Approve all three (Recommended)".
+Coordinator rulings (settled facts): STANDARD §2 footnote ¹ on the README is guidance, since `S2.R-README` checks only the anti-SSOT rule and the footer line, and it endorses moving deep detail into linked docs; T2 moves seven sections verbatim and deletes only the two the owner ruled (A1) · README is 592 lines today, and section ranges are re-read at build time (A3) · the tag step becomes deployment-guide step 4 (A6) · the sentence (133 chars) is plain text on the README's first prose line (A5).
+Owner rulings recorded for TASK-708 box 3: delete "Upgrading to 2.x" (no 1.x user besides the maintainer; history stays in CHANGELOG and ADR-046) and "Design principles" (repeats CLAUDE.md § Design Principles and ADR-001).
+Public writes approved: the GitHub About and topics (T1), tag v2.29.0 at 83e6eb39 with a GitHub release (T3), and a push of main for T2's screenshot (which also publishes the local commits since 125fc0d4); each follows its task's Codex review.
+Owner answer verbatim: "Sign G2 + start (Recommended)".

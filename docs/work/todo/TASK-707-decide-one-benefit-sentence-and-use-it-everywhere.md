@@ -41,7 +41,7 @@ README hero · the four manifests · GitHub repo settings (via `gh repo edit`, p
 
 ## Assumes
 
-- **open:** the sentence (A5); candidates: Codex "Reusable coding-agent workflows for solo developers: clarify the
+- **settled (G2 2026-12-01):** owner ruled "Fable's (Recommended)": "Stops your coding agent saying 'Done' before it is true: you sign the scope and the design, and a failing test comes before the code." The question was the sentence (A5); candidates: Codex "Reusable coding-agent workflows for solo developers: clarify the
 task, verify the change, and carry context into the next session. Start with one skill; adopt the full loop when needed." ·
 Fable "Stops your coding agent saying 'Done' before it is true: you sign the scope and the design, and a failing test comes
 before the code." Settled at G2.

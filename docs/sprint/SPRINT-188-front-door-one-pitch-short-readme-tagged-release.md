@@ -37,7 +37,7 @@ The About, the manifests and the README hero each describe lean-flow differently
 **Acceptance:** one owner-chosen sentence opens the README and is every manifest description and the GitHub About.
 
 ### T2 — Cut the README to a front door of about 200 lines `[size: M · risk: med · class: execution · HITL · J2]`
-Layers: `README.md` · `docs/` · `docs/work/evidence/TASK-708/`
+Layers: `README.md` · `GUIDE.md` · `docs/work/evidence/TASK-708/`
 Depends-on: T1
 Cites: TASK-708 · `INSTALL.md`
 The README is 618 lines with Quickstart at line 119. `Depends-on: T1` is logical (it opens with T1's sentence) and a shared-file sequence on `README.md`. `docs/` is a placeholder until G2 names each moved section's destination; the unused breadth is pruned by a logged correction.
