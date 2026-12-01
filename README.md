@@ -100,7 +100,7 @@ stage-skills each also run **standalone** (none require another); `/council` is 
 |---|---|---|
 | **conduct** | `/flow` | opt-in — run the whole loop in order; enforces gates + governance, never auto-approves |
 | **orient** | `/prime` | session start — ordered context load + health check (incl. whether the installed skills match the repo) |
-| **plan** | `/lean-doc-generator` | docs / ADRs / sprint promote + close (WHY & WHERE only) — **ships its own templates + standard** |
+| **plan** | `/lean-doc-generator` | docs / ADRs / sprint promote + close (WHY & WHERE only) — **ships its own standard and 34 canonical doc templates (+2 non-core = 36 total)** |
 | | `/task-decomposer` | intent / ticket / PRD → `TASK-NNN` backlog entries (tracer-bullet slices; or a **fog-map** for foggy work too big to plan) |
 | | `/triage` | re-prioritise + state the backlog; route rejects to `.out-of-scope/`; file a reported bug as a `type: bug` work item |
 | **build** | `/orchestrator` | gate-driven execution — `quick` · `mvp` · `sprint-bulk` · `overnight` |
