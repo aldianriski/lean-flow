@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-08-09
+last_updated: 2026-12-01
 update_trigger: Install steps, environment variables, or dev tooling changed
 status: current
 ---
@@ -18,7 +18,7 @@ claude plugin marketplace add https://github.com/aldianriski/lean-flow
 claude plugin install lean-flow@lean-flow
 ```
 
-Per-tool variants (Codex, Kimi Code CLI) → [`README.md`](../../README.md) § Quickstart.
+Per-tool variants (Codex, Kimi Code CLI) → [`INSTALL.md`](../../INSTALL.md).
 
 Skills auto-discover from `skills/`. Nothing else is required — there is no build, no runtime, and no
 configuration file to create.
