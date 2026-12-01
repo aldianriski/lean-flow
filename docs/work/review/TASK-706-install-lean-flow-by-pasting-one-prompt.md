@@ -26,10 +26,10 @@ README § Quickstart; nothing an agent can follow end to end.
 
 ## Done when
 
-- [ ] README § Quickstart opens with one copy-paste install prompt that works in Claude Code, Codex and Kimi, pointing the agent at a single install-steps file.
-- [ ] That install-steps file gives each harness's install commands and its skill-invocation spelling (`/prime` · `$lean-flow:prime` · `/skill:prime`), matching README § Quickstart (one source; the README section points to it or the two are verified equal).
+- [x] README § Quickstart opens with one copy-paste install prompt that works in Claude Code, Codex and Kimi, pointing the agent at a single install-steps file. ✓ README Quickstart line 121 opens with the paste prompt naming INSTALL.md; Claude Code exercised in box 3, Codex and Kimi a judgment tick from their written steps (G2 A6); Codex R1 CLEAR
+- [x] That install-steps file gives each harness's install commands and its skill-invocation spelling (`/prime` · `$lean-flow:prime` · `/skill:prime`), matching README § Quickstart (one source; the README section points to it or the two are verified equal). ✓ INSTALL.md holds all three harnesses' commands and spellings (grep: /prime 3, $lean-flow:prime 2, /skill:prime 1); README Quickstart links it; the move diff differs only by the planned wording fix
 - [ ] Exercised on real input: the prompt is pasted into a fresh Claude Code session in a scratch repo, the agent installs lean-flow, and `/prime` runs there.
-- [ ] Negative: the install-steps file contains no maintainer instruction (no `.claude/CLAUDE.md` working rules), so an agent installing the plugin is not told to follow lean-flow's own repo rules.
+- [x] Negative: the install-steps file contains no maintainer instruction (no `.claude/CLAUDE.md` working rules), so an agent installing the plugin is not told to follow lean-flow's own repo rules. ✓ grep INSTALL.md for .claude/CLAUDE.md, CONTEXT.md, LEARNINGS: 0 hits; Codex R1 CLEAR
 
 ## Touches
 
