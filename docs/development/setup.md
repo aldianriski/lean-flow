@@ -58,6 +58,9 @@ sh scripts/gen-index.sh             # regenerate docs/knowledge-index.md (derive
 Run the gate **bare**. Piping it into a formatter inside an `&&` chain returns the *formatter's* exit
 status, so a real FAIL sails through; a failed redirect reports non-zero before the gate ever ran. An
 exit code is evidence about the reporter, never about the artifact (L-045 · L-057 · L-089).
+On a low-memory host, run the off-host gate (`scripts/gate-remote.ts`) in the foreground: Claude Code's reaper stops
+background jobs while a session sits idle. If it stops the launcher after the run started remotely, read that run's
+result files for the same sha instead of rerunning (L-303).
 
 Some eval fixtures cost real API calls and stay a manual step — see `evals/README.md`.
 

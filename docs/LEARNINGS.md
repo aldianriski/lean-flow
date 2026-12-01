@@ -58,7 +58,7 @@ to the rules in § Project Overview, § Definition of Done and § Behavioral Gui
 
 ❌ **Ticking a member that sits in a folder its task's `Layers:` does not name, under a `Tn:` subject** — the tick is a write the leg cannot attribute to that task, so it fails `layers observed` at close. Commit it as a bare `sprint(N):` coordinator write, as L-238 already rules for status moves. Declaring `review/` at promote instead guesses the route and fails whichever way the guess goes (L-258 ×2).
 
-❌ **Writing escape-heavy source through an escaping layer** — a shell heredoc into Python into TypeScript can turn a backslash or `\n` into a literal byte or a real newline that still reads right in review. Write regex and escape-heavy source with the Edit tool; when a script must do it, build the characters with `chr(92)` and `chr(10)`, assert a match count, and re-read what landed (L-266 ×2).
+❌ **Writing escape-heavy source through an escaping layer** — a shell heredoc into Python into TypeScript can turn a backslash or `\n` into a literal byte or a real newline that still reads right in review. Write regex and escape-heavy source with the Edit tool; when a script must do it, build the characters with `chr(92)` and `chr(10)`, assert a match count, and re-read what landed (L-266 ×2). A scripted text step can also leave a non-UTF-8 byte (a Latin-1 write, a byte-wise `cut -c`): check the file is valid UTF-8 (`iconv -f UTF-8 -t UTF-8`) before committing it or piping it to another CLI as a prompt (L-295 ×2).
 
 ### plugin-cache
 
@@ -413,10 +413,10 @@ SPRINT-172 made the error both ways. T3's first draft judged 9 must-FAIL fixture
 
 ---
 
-## L-303 [tags: tooling] [status: active]: **Claude Code's low-memory reaper stops background jobs on this host, and a second paid run or an idle session is enough to trigger it.** The operator counted three reaper kills in SPRINT-170; the Log records two: the P-thin probe together with a Codex build, and the M2 job during its pre-launch wait. The host had 1.8 to 3.8 GB free, and older idle sessions held about 380 MB each. Running one paid job at a time avoided it. It is an observation, not a guarantee. A reaped job counts as an abort (S11 allows one reserve rerun), so budget for it, close idle sessions first, and relaunch alone. CLI 2.1.319.
+## L-303 [tags: tooling] [status: promoted]: **Claude Code's low-memory reaper stops background jobs on this host, and a second paid run or an idle session is enough to trigger it.** The operator counted three reaper kills in SPRINT-170; the Log records two: the P-thin probe together with a Codex build, and the M2 job during its pre-launch wait. The host had 1.8 to 3.8 GB free, and older idle sessions held about 380 MB each. Running one paid job at a time avoided it. It is an observation, not a guarantee. A reaped job counts as an abort (S11 allows one reserve rerun), so budget for it, close idle sessions first, and relaunch alone. CLI 2.1.319.
 - seen: 2026-11-09 (SPRINT-170 T1, TASK-632, P-thin; T4, M2 wait) · 2026-12-01 (SPRINT-187: the off-host gate launcher, run in the background, was stopped while the session sat idle; the VPS run finished and was read back, not rerun)
 - count: 2
-- promoted: no
+- **L-303 → promoted: `docs/development/setup.md` § Validate** · disposition: move-to-reference — one line beside the gate commands: run the off-host gate in the foreground on a low-memory host, and read a stopped run's result files instead of rerunning (SPRINT-188 promote)
 - related: L-216 · L-304
 
 ---
@@ -477,10 +477,10 @@ SPRINT-172 made the error both ways. T3's first draft judged 9 must-FAIL fixture
 
 ---
 
-## L-295 [tags: tooling] [status: active]: **A worker's scripted edit can leave a non-UTF-8 byte; check the file's encoding before committing it.** SPRINT-166 T3's builder wrote SKILL.md's `§` as a lone Latin-1 byte, so the file read as ISO-8859 and the reference rendered as `�`. Its own checks were greps and line counts, which pass on a broken byte. `file` on the edited path showed it.
+## L-295 [tags: tooling] [status: promoted]: **A worker's scripted edit can leave a non-UTF-8 byte; check the file's encoding before committing it.** SPRINT-166 T3's builder wrote SKILL.md's `§` as a lone Latin-1 byte, so the file read as ISO-8859 and the reference rendered as `�`. Its own checks were greps and line counts, which pass on a broken byte. `file` on the edited path showed it.
 - seen: 2026-11-08 (SPRINT-166 T3) · 2026-12-01 (SPRINT-187 T1: `cut -c` cut a multi-byte character in a Codex review brief, and `codex exec` refused the stdin as invalid UTF-8; `iconv -f UTF-8 -t UTF-8` before launch now checks it)
 - count: 2
-- promoted: no
+- **L-295 → promoted: `docs/LEARNINGS.md` § Durable rules › edit-safety** · disposition: merge — appended to the escaping-layer line: check a scripted file or prompt is valid UTF-8 before committing or launching it (SPRINT-188 promote)
 - related: L-182 · TASK-620
 
 ---
@@ -800,7 +800,7 @@ SPRINT-172 made the error both ways. T3's first draft judged 9 must-FAIL fixture
 - seen: 2026-10-25 (SPRINT-142 T2: pre-fix 0 of 3 on each sample version; owner rulings R1 and R2)
 - seen: 2026-11-16 (SPRINT-180 T1 baseline round 2: run 2 fixed code freeze, final sync and TLS termination through the existing infra rule, leaving 5 of 8 unfixed against a pin of 6; the sample was strengthened with seeds the old rule cannot reach, and round 3 left 8 of 8 unfixed)
 - count: 2
-- promoted: no — **retained** (SPRINT-185 promote) · disposition: retain — covered by L-246, L-007 and CLAUDE.md's must-FAIL rule, and no sighting since SPRINT-180; re-open the promotion on a third sighting.
+- promoted: no — **retained** (SPRINT-185 promote; again at SPRINT-187 and SPRINT-188) · disposition: retain — covered by L-246, L-007 and CLAUDE.md's must-FAIL rule, and no sighting since SPRINT-180; re-open the promotion on a third sighting.
 - related: L-252 (judge a model-driven pass over several runs) · L-246 (a RED that proves nothing about the old code)
 
 ---
