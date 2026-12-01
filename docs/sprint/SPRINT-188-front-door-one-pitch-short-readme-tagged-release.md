@@ -5,7 +5,7 @@ epic: EPIC-027
 owner: Maintainer
 last_updated: 2026-12-01
 status: active
-plan_commit: <sha, set after plan locked>
+plan_commit: e3d8026a
 update_trigger: sprint execute/close events
 ---
 
