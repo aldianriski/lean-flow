@@ -12,7 +12,7 @@ SSOT for the loop, roster, gates, modes, tiers, and sprint model. README and CLA
 ## The loop
 
 `/prime → (/task-decomposer → /triage →) /lean-doc-generator promote → /orchestrator → repeat` · session end → `/handoff` (temp-dir doc) → next `/prime` reads it.
-Every skill works standalone; the loop is just the order they reward most together. (Diagram → README.)
+Every skill works standalone; the loop is just the order they reward most together. (Diagram → GUIDE.md.)
 
 ## Skill roster (16 — 12 stage-skills · 1 conductor · 1 decision aid · 2 utilities)
 

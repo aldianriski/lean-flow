@@ -17,7 +17,7 @@ status: current
   README footer carry the **same** version. This is *the* recurring gotcha — they must never drift (release-patch
   checks the manifests; nothing checks the footer).
 - [ ] CHANGELOG entry for the version written; the sprint is closed (Retro routed per §10).
-- [ ] Consistency grep clean — skill count, the loop diagram, version strings agree across README /
+- [ ] Consistency grep clean — skill count, the loop diagram, version strings agree across README · GUIDE /
   CONTEXT / manifests (the v1.0 checklist, TASK-017).
 
 ## Release steps
