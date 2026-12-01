@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-11-22
+last_updated: 2026-12-01
 update_trigger: Skill/component added, the loop changed, or an integration point changed
 status: current
 ---
@@ -79,7 +79,7 @@ test/             gate-discovery/ — guards ADR-033: a discovered gate still ru
                   (fixtures/gate-discovery/ retained)
   ─────────────────────────────────────────────────────────────────────────────────────
 
-TECH-DEBT.md · README.md · CHANGELOG.md · AGENTS.md · SECURITY.md · LICENSE
+TECH-DEBT.md · README.md · INSTALL.md · GUIDE.md · CHANGELOG.md · AGENTS.md · SECURITY.md · LICENSE
 ```
 
 **The TypeScript tooling owes no `spec/STANDARD.md` §2 rows** — §2 is a *documentation* lifecycle standard
