@@ -66,6 +66,7 @@ Three harness manifests ship, but every install path is a manual command sequenc
 
 | File | Task | Change (WHY) | Risk | Test |
 |------|------|--------------|------|------|
+| `README.md` | T1 | a before/after table above Quickstart, so an adopter sees what the loop changes first | Low | grep placement · Codex R2 CLEAR |
 
 ## Retro
 
