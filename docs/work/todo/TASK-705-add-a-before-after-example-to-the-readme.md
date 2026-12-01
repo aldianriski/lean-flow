@@ -12,6 +12,7 @@ authority: J2
 origin: manual
 state: ready
 depends-on: []
+sprint: SPRINT-187
 ---
 
 # TASK-705 — Add a before/after example of a gated session near the top of the README

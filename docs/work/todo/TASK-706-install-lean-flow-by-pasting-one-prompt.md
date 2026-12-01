@@ -12,6 +12,7 @@ authority: J2
 origin: manual
 state: ready
 depends-on: []
+sprint: SPRINT-187
 ---
 
 # TASK-706 — Let an adopter install lean-flow by pasting one prompt into their agent
