@@ -55,7 +55,7 @@ Today's install is 3,024 files and 57 MB while `skills/` is about 0.7 MB. The sp
 **Acceptance:** a research note with measured mechanisms and one recommendation, and the owner's pick at G2.
 
 ### T4 — Ship the owner-picked slim install mechanism in one PATCH release `[size: M · risk: high · class: execution · HITL · J2]`
-Layers: `.claude-plugin/` · `.codex-plugin/` · `.kimi-plugin/` · `package.json` · `bun.lock` · `INSTALL.md` · `README.md` · `GUIDE.md` · `CHANGELOG.md` · `docs/work/evidence/TASK-713/`
+Layers: `.claude-plugin/` · `.codex-plugin/` · `.kimi-plugin/` · `package.json` · `bun.lock` · `INSTALL.md` · `README.md` · `GUIDE.md` · `CHANGELOG.md` · `scripts/build-release-branch.ts` · `evals/build-release-branch.test.ts` · `docs/deployment/deployment-guide.md` · `docs/deployment/rollback-guide.md` · `docs/architecture/overview.md` · `docs/work/evidence/TASK-713/`
 Depends-on: T2, T3
 Cites: TASK-713 · TASK-712's research note
 The other mechanism files (a release branch, a moved plugin tree) join or leave Layers by a logged correction once the owner has picked. The picked mechanism's effect on existing installs is public and irreversible, so the owner names it in writing.
