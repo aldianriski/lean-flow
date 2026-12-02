@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-01
+last_updated: 2026-12-02
 update_trigger: An install command or a harness's skill spelling changes
 status: current
 ---
@@ -22,6 +22,14 @@ claude plugin install lean-flow@lean-flow
 ```
 
 Start a new Claude Code session, then invoke skills with slash commands such as `/prime`.
+
+The install holds only the plugin (about 100 files), built from the repository's `release` branch. To update to
+a new version, refresh the marketplace, update the plugin, then start a new session:
+
+```bash
+claude plugin marketplace update lean-flow
+claude plugin update lean-flow@lean-flow
+```
 
 ## Codex
 

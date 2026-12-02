@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-01
+last_updated: 2026-12-02
 update_trigger: Rollback process changes
 status: current
 ---
@@ -14,10 +14,12 @@ status: current
 ## Rollback process
 lean-flow is a Claude Code plugin — markdown only, no server, no build, no runtime state. There is
 nothing to migrate back.
-1. Revert the `release:` commit (or re-point the marketplace entry to the prior release commit or its tag; tags start at v2.29.0).
-2. Push. Users get the reverted version on their next `claude plugin install` / marketplace refresh.
+1. On `main`, restore the known-good plugin content: revert the changes that broke it, not the version bump.
+   Keep the marketplace entry on `ref: release`.
+2. Bump to a version above the bad one (a bad 2.29.1 is fixed by 2.29.2): installed users move only on a new
+   version. Rebuild `release` with `bun scripts/build-release-branch.ts`, then push `release` before `main`.
 
 ## Rollback verification — by a real signal, not a proxy
-- [ ] Confirm the prior version is *actually* live again — check `plugin.json` on the remote, **not**
-  "it pushed"; a stale cache can still resolve the old install. [L-013]
+- [ ] Confirm the restored behaviour is *actually* live under the new version — check `plugin.json` on
+  `origin/release`, **not** "it pushed"; a stale cache can still resolve the old install. [L-013]
 - [ ] No data/state check needed — markdown-only, nothing to leave half-migrated.

@@ -40,7 +40,7 @@ The Quickstart offers two ways and a fresh reader found four terms undefined on 
 **Acceptance:** a reader of the README's first 60 lines can name the first command and each glossary term.
 
 ### T2 — Time the short path on a fresh code-only repo and fix what blocks it `[size: M · risk: med · class: execution · HITL · J2]`
-Layers: `docs/work/evidence/TASK-711/`
+Layers: `docs/work/evidence/TASK-711/` · `TECH-DEBT.md`
 Depends-on: T1
 Cites: TASK-711
 The owner runs the clock on published v2.29.0. The files a blocking defect names are unknown until the run; each joins Layers by a logged correction naming the exact path, never a glob.

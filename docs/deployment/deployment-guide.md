@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-01
+last_updated: 2026-12-02
 update_trigger: Release process or environment changes
 status: current
 ---
@@ -25,15 +25,20 @@ status: current
    lockstep, prepends `CHANGELOG.md`) — *it stops before push*. For a MINOR/MAJOR (new skill or
    breaking change), bump every manifest and the README footer by hand with an explicit CHANGELOG entry.
 2. Commit the release (`release: X.Y.Z <PATCH|MINOR> -- <summary>`).
-3. Push `main` to the GitHub remote — **that repo is the marketplace source**.
-4. **Tag and release** (every MINOR or MAJOR) — `git tag -a vX.Y.Z <release commit> -m vX.Y.Z`, `git push origin vX.Y.Z`,
+3. **Build `release`** — `bun scripts/build-release-branch.ts` writes the plugin-only branch Claude Code installs
+   from (it refuses a dirty tree or manifests out of lockstep).
+4. Push `release` **first** (`git push origin release`), then `main` — main's `marketplace.json` points installs at
+   `release`, so pushing main first sends users to a stale or missing branch.
+5. **Tag and release** (every MINOR or MAJOR) — `git tag -a vX.Y.Z <release commit> -m vX.Y.Z`, `git push origin vX.Y.Z`,
    then `gh release create vX.Y.Z --title vX.Y.Z --notes-file <that version's CHANGELOG block>`. Tagging starts at v2.29.0;
    earlier releases stay untagged (owner ruling 2026-12-01).
-5. Propagation — users get it via `claude plugin install lean-flow@lean-flow` (or a marketplace refresh).
+6. Propagation — new users get it via `claude plugin install lean-flow@lean-flow`; existing users run
+   `claude plugin marketplace update lean-flow` and `claude plugin update lean-flow@lean-flow` (only a new version updates).
 
 ## Verify — by a real signal, not a proxy
 - [ ] Every manifest's version on the remote == the CHANGELOG head (the real signal — not "it pushed"; for a
   MINOR or MAJOR, its tag and GitHub release are the second signal). [L-013]
+- [ ] `release` on the remote carries the same version (`git show origin/release:.claude-plugin/plugin.json`).
 - [ ] A fresh `claude plugin install` (or a cold `/prime` in a test repo) resolves the new version.
 
 Rollback process → [`docs/deployment/rollback-guide.md`](rollback-guide.md).

@@ -178,6 +178,9 @@ The documentation standard lean-flow follows lives in [`spec/STANDARD.md`](spec/
 independently of the plugin. One script tells you how your repository measures against it — **no install
 required**, and it works on a repo that has never heard of lean-flow:
 
+Run it from a clone of this repository (`git clone https://github.com/aldianriski/lean-flow`); the plugin
+install does not include it.
+
 ```sh
 sh conformance.sh /path/to/your-repo
 ```
@@ -284,9 +287,9 @@ TECH-DEBT.md · README.md · CHANGELOG.md · AGENTS.md · SECURITY.md · LICENSE
 ```
 
 **You do not need Bun to use the skills.** The Shell implementation is the only conformance engine
-(ADR-051); Bun is needed only to check a 2.x tree (ADR-049). The tree above ships
-in the plugin cache because `plugin.json` declares no
-file manifest — it is inert weight, not a dependency.
+(ADR-051); Bun is needed only to check a 2.x tree (ADR-049). The tree above is the repository; a Claude Code
+install holds only `skills/`, `spec/STANDARD.md`, the manifest and `LICENSE`, built from the `release` branch
+([research](docs/research/slim-plugin-install.md)).
 
 </details>
 

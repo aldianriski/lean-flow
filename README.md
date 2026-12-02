@@ -20,7 +20,7 @@ only I can do, such as starting a new session or choosing the plugin in a menu.
 
 To install by hand, follow [`INSTALL.md`](INSTALL.md). It covers Claude Code, Codex and Kimi Code CLI,
 and each agent spells skills its own way: `/prime` · `$lean-flow:prime` · `/skill:prime`. The examples
-below use Claude Code's spelling.
+below use Claude Code's spelling. In Claude Code the install holds only the plugin, about 100 files.
 
 **2. Make your first change.** Start a new session in your own repo and run:
 
@@ -31,6 +31,7 @@ below use Claude Code's spelling.
 It asks a few questions about the change and shows you the task it drafted. Type `approve` and it saves the
 task as one file, `docs/work/backlog/TASK-NNN-<slug>.md` (`TASK-001` in a repo with no tasks yet); choose
 **Build it now**. It then shows you the scope to sign (G1), makes the change, checks it and commits it locally.
+In a repo with no lean-flow docs yet, it may offer to skip the task file and record G1 in the commit instead.
 
 **Words you'll see.** A *skill* is one slash command, such as `/prime` or `/tdd`.
 *G1* is your sign-off on a task's scope and *G2* on its design; nothing is built before you sign.
