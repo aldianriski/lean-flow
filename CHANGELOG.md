@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-01
+last_updated: 2026-12-02
 update_trigger: Sprint completed and changes reflected in docs
 status: current
 ---
@@ -15,6 +15,28 @@ status: current
 ---
 
 ## [Unreleased]
+
+## v2.29.1 — the plugin installs as 100 files, and the README gives one short path (2026-12-02)
+
+**PATCH**: no new skill; the roster stays at 16, and the standard is spec 0.21.0. Claude Code users update with
+`claude plugin marketplace update lean-flow` and `claude plugin update lean-flow@lean-flow`, then start a new session.
+EPIC-027 work from SPRINT-187 to SPRINT-189, released on a Codex review of each task and the off-host gate.
+
+### Changed
+- **The Claude Code install holds only the plugin** (SPRINT-189 T4, TASK-713). The marketplace now installs from a `release`
+  branch with `skills/`, `spec/STANDARD.md`, the manifest and `LICENSE`: about 100 files and 0.8 MB instead of 3,024 files and
+  57 MB. Most of the old weight was a `node_modules` that Claude Code installed because the repo root has `package.json` and
+  `bun.lock` (`docs/research/slim-plugin-install.md`). `bun scripts/build-release-branch.ts` builds the branch; push it before
+  `main`. Codex and Kimi still install the full repository. Run `conformance.sh` from a clone; the install no longer carries it.
+- **The README Quickstart is one short path** (SPRINT-189 T1, TASK-710): install, then `/orchestrator quick "<change>"`, with a
+  three-line glossary for skill, G1/G2 and TASK-NNN. The `/flow` and step-by-step blocks moved to GUIDE.md § Run the whole
+  loop. Timed on the published v2.29.0: install to a verified, committed change in 4 min 54 s (TASK-711).
+- **Intake can hand straight to the build** (SPRINT-189 T1). When `/orchestrator quick` sends an untracked task through
+  `/task-decomposer`, the hand-off now offers **Build it now (quick one-off)**, so a first change needs no sprint.
+- README's per-agent install sections moved to `INSTALL.md`; Quickstart links it.
+- The README is a short front door (was 592 lines): the sentence and the paste prompt fit the first screen at 1280×800. It
+  drops "Upgrading to 2.x" and "Design principles", and fixes the requirements (all three agents; `sh` and Bun only for the
+  optional check), the scaffolding and telemetry wording, and the mode count.
 
 ### Added
 - **Install by pasting one prompt** (SPRINT-187 T2, TASK-706). README § Quickstart opens with a prompt an adopter pastes into
@@ -31,12 +53,6 @@ status: current
   the repo layout and workflow packs, moved verbatim from the README.
 - **Tagged releases** (SPRINT-188 T3, TASK-709): v2.29.0 is tagged and published as a GitHub release; every MINOR from now on
   is tagged the same way.
-
-### Changed
-- README's per-agent install sections moved to `INSTALL.md`; Quickstart links it.
-- The README is a 167-line front door (was 592): the sentence and the paste prompt fit the first screen at 1280×800. It
-  drops "Upgrading to 2.x" and "Design principles", and fixes the requirements (all three agents; `sh` and Bun only for the
-  optional check), the scaffolding and telemetry wording, and the mode count.
 
 ## v2.29.0 — routine work runs in the session; a dispatch needs a named reason (2026-11-30)
 

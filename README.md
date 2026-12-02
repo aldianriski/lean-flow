@@ -150,7 +150,7 @@ lean-flow is the lean cut of [`dev-flow`](https://github.com/aldianriski/dev-flo
 
 MIT — see [`LICENSE`](LICENSE). Built and maintained by [Aldian Rizki][website-url]. Found a problem? [Report a bug][issues-url].
 
-<sub>Doc owner: Maintainer · last updated 2026-12-02 · status: current · v2.29.0</sub>
+<sub>Doc owner: Maintainer · last updated 2026-12-02 · status: current · v2.29.1</sub>
 
 <!-- REFERENCE LINKS -->
 [license-shield]: https://img.shields.io/badge/license-MIT-green?style=for-the-badge
