@@ -59,7 +59,7 @@ function fixture(files: Record<string, string> = {}): string {
   return root;
 }
 
-const shipped = (root: string) => git(root, "ls-tree", "-r", "--name-only", "release").split("\n").sort();
+const shipped = (root: string) => git(root, "ls-tree", "-r", "--name-only", "dist").split("\n").sort();
 
 describe("build-release-branch", () => {
   test("release holds exactly the allowlist plus .gitattributes", () => {
@@ -75,8 +75,8 @@ describe("build-release-branch", () => {
       "spec/STANDARD.md",
     ]);
     expect(r.files).toBe(6);
-    expect(git(root, "show", "release:.gitattributes")).toBe("* text=auto eol=lf");
-    expect(git(root, "log", "-1", "--format=%s", "release")).toStartWith("release: 1.2.3 from ");
+    expect(git(root, "show", "dist:.gitattributes")).toBe("* text=auto eol=lf");
+    expect(git(root, "log", "-1", "--format=%s", "dist")).toStartWith("release: 1.2.3 from ");
     expect(git(root, "status", "--porcelain")).toBe(""); // working tree and index untouched
   });
 
@@ -86,7 +86,7 @@ describe("build-release-branch", () => {
     const r = buildRelease(root);
     expect(r.ok).toBe(false);
     expect(r.message).toContain("working tree is dirty");
-    expect(spawnSync("git", ["rev-parse", "--verify", "-q", "refs/heads/release"], { cwd: root }).status).not.toBe(0);
+    expect(spawnSync("git", ["rev-parse", "--verify", "-q", "refs/heads/dist"], { cwd: root }).status).not.toBe(0);
   });
 
   test("a manifest out of lockstep refuses by name", () => {
@@ -118,7 +118,7 @@ describe("build-release-branch", () => {
   test("a non-ASCII path under skills/ ships (no quoted-path loss)", () => {
     const root = fixture({ "skills/a/references/café.md": "c\n" });
     expect(buildRelease(root).ok).toBe(true);
-    expect(git(root, "-c", "core.quotepath=false", "ls-tree", "-r", "--name-only", "release")).toContain("skills/a/references/café.md");
+    expect(git(root, "-c", "core.quotepath=false", "ls-tree", "-r", "--name-only", "dist")).toContain("skills/a/references/café.md");
   });
 
   test("an unreachable origin refuses and writes no ref", () => {
@@ -126,23 +126,23 @@ describe("build-release-branch", () => {
     git(root, "remote", "add", "origin", join(root, "no-such-remote"));
     const r = buildRelease(root);
     expect(r.ok).toBe(false);
-    expect(r.message).toContain("cannot read origin's release branch");
-    expect(spawnSync("git", ["rev-parse", "--verify", "-q", "refs/heads/release"], { cwd: root }).status).not.toBe(0);
+    expect(r.message).toContain("cannot read origin's dist branch");
+    expect(spawnSync("git", ["rev-parse", "--verify", "-q", "refs/heads/dist"], { cwd: root }).status).not.toBe(0);
   });
 
-  test("a matching origin/release with no local branch creates the local ref", () => {
+  test("a matching origin/dist with no local branch creates the local ref", () => {
     const root = fixture();
     const bare = mkdtempSync(join(tmpdir(), "lf-rel-bare-"));
     dirs.push(bare);
     git(bare, "init", "-q", "--bare");
     git(root, "remote", "add", "origin", bare);
-    const first = buildRelease(root).commit!; // origin confirms no release yet -> orphan
-    git(root, "push", "-q", "origin", "release");
-    git(root, "update-ref", "-d", "refs/heads/release");
+    const first = buildRelease(root).commit!; // origin confirms no dist branch yet -> orphan
+    git(root, "push", "-q", "origin", "dist");
+    git(root, "update-ref", "-d", "refs/heads/dist");
     const r = buildRelease(root);
     expect(r.ok).toBe(true);
     expect(r.commit).toBe(first);
-    expect(git(root, "rev-parse", "refs/heads/release")).toBe(first);
+    expect(git(root, "rev-parse", "refs/heads/dist")).toBe(first);
   });
 
   test("an executable file keeps its mode", () => {
@@ -150,6 +150,6 @@ describe("build-release-branch", () => {
     git(root, "update-index", "--chmod=+x", "skills/a/run.sh");
     git(root, "commit", "-q", "-m", "exec bit");
     expect(buildRelease(root).ok).toBe(true);
-    expect(git(root, "ls-tree", "release", "skills/a/run.sh")).toStartWith("100755 ");
+    expect(git(root, "ls-tree", "dist", "skills/a/run.sh")).toStartWith("100755 ");
   });
 });

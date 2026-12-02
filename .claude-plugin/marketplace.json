@@ -14,7 +14,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/aldianriski/lean-flow.git",
-        "ref": "release"
+        "ref": "dist"
       }
     }
   ]

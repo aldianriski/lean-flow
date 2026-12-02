@@ -288,7 +288,7 @@ TECH-DEBT.md · README.md · CHANGELOG.md · AGENTS.md · SECURITY.md · LICENSE
 
 **You do not need Bun to use the skills.** The Shell implementation is the only conformance engine
 (ADR-051); Bun is needed only to check a 2.x tree (ADR-049). The tree above is the repository; a Claude Code
-install holds only `skills/`, `spec/STANDARD.md`, the manifest and `LICENSE`, built from the `release` branch
+install holds only `skills/`, `spec/STANDARD.md`, the manifest and `LICENSE`, built from the `dist` branch
 ([research](docs/research/slim-plugin-install.md)).
 
 </details>

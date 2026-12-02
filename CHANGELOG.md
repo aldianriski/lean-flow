@@ -23,7 +23,7 @@ status: current
 EPIC-027 work from SPRINT-187 to SPRINT-189, released on a Codex review of each task and the off-host gate.
 
 ### Changed
-- **The Claude Code install holds only the plugin** (SPRINT-189 T4, TASK-713). The marketplace now installs from a `release`
+- **The Claude Code install holds only the plugin** (SPRINT-189 T4, TASK-713). The marketplace now installs from a `dist`
   branch with `skills/`, `spec/STANDARD.md`, the manifest and `LICENSE`: about 100 files and 0.8 MB instead of 3,024 files and
   57 MB. Most of the old weight was a `node_modules` that Claude Code installed because the repo root has `package.json` and
   `bun.lock` (`docs/research/slim-plugin-install.md`). `bun scripts/build-release-branch.ts` builds the branch; push it before

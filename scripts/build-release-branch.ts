@@ -1,15 +1,16 @@
-// scripts/build-release-branch.ts -- SPRINT-189 T4 (TASK-713): build the `release` branch the Claude Code
+// scripts/build-release-branch.ts -- SPRINT-189 T4 (TASK-713): build the `dist` branch the Claude Code
 // marketplace installs from, holding only what the plugin needs.
-//   bun scripts/build-release-branch.ts            build (or confirm) refs/heads/release from HEAD
+//   bun scripts/build-release-branch.ts            build (or confirm) refs/heads/dist from HEAD
 //   bun scripts/build-release-branch.ts --dry-run  print what would ship, write nothing
 //
 // WHY: a GitHub install copied the whole repo plus a node_modules (3,024 files, 57 MB; EPIC-027); the
 // plugin itself is ~100 files (docs/research/slim-plugin-install.md). Git plumbing only: a temporary
 // index, never the working tree or the real index. Refuses a dirty tree and manifests out of lockstep.
-// Parent = local `release`, else `origin/release` (fetched), else an orphan first commit -- the orphan
-// only when origin is absent or CONFIRMS it has no release branch; a transport failure refuses.
-// Push order (docs/deployment/deployment-guide.md): `git push origin release` BEFORE `main`, because
-// main's marketplace.json points installs at `release`.
+// Parent = local `dist`, else `origin/dist` (fetched), else an orphan first commit -- the orphan
+// only when origin is absent or CONFIRMS it has no dist branch; a transport failure refuses.
+// The branch is `dist`, not `release`: an old `release/2.0.0-rc.1` branch blocks that name (git refs
+// cannot hold both). Push order (docs/deployment/deployment-guide.md): `git push origin dist` BEFORE `main`, because
+// main's marketplace.json points installs at `dist`.
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -24,7 +25,7 @@ export interface Result {
   message: string;
   files?: number;
   bytes?: number;
-  commit?: string; // the release tip after the run
+  commit?: string; // the dist tip after the run
 }
 
 type Opts = { env?: Record<string, string>; input?: string };
@@ -72,21 +73,21 @@ function treeEntries(root: string): Entry[] {
 
 /** The parent for the next release commit, or a refusal when origin's state cannot be known. */
 function findParent(root: string): { local: string; parent: string } | { refuse: string } {
-  const local = git(root, ["rev-parse", "--verify", "-q", "refs/heads/release"]).out;
+  const local = git(root, ["rev-parse", "--verify", "-q", "refs/heads/dist"]).out;
   if (local) return { local, parent: local };
   if (git(root, ["remote", "get-url", "origin"]).status !== 0) return { local: "", parent: "" };
-  const ls = git(root, ["ls-remote", "--exit-code", "--heads", "origin", "release"]);
-  if (ls.status === 2) return { local: "", parent: "" }; // origin confirms: no release branch yet
-  if (ls.status !== 0) return { refuse: `refused: cannot read origin's release branch (${ls.err || `exit ${ls.status}`})` };
-  const f = git(root, ["fetch", "-q", "origin", "refs/heads/release:refs/remotes/origin/release"]);
-  if (f.status !== 0) return { refuse: `refused: fetching origin/release failed (${f.err})` };
-  return { local: "", parent: must(root, ["rev-parse", "--verify", "refs/remotes/origin/release"]) };
+  const ls = git(root, ["ls-remote", "--exit-code", "--heads", "origin", "dist"]);
+  if (ls.status === 2) return { local: "", parent: "" }; // origin confirms: no dist branch yet
+  if (ls.status !== 0) return { refuse: `refused: cannot read origin's dist branch (${ls.err || `exit ${ls.status}`})` };
+  const f = git(root, ["fetch", "-q", "origin", "refs/heads/dist:refs/remotes/origin/dist"]);
+  if (f.status !== 0) return { refuse: `refused: fetching origin/dist failed (${f.err})` };
+  return { local: "", parent: must(root, ["rev-parse", "--verify", "refs/remotes/origin/dist"]) };
 }
 
 export function buildRelease(root: string, opts: { dryRun?: boolean } = {}): Result {
   const st = git(root, ["status", "--porcelain"]);
   if (st.status !== 0) return { ok: false, message: `refused: git status failed (${st.err})` };
-  if (st.out !== "") return { ok: false, message: "refused: the working tree is dirty; commit first so release matches a commit" };
+  if (st.out !== "") return { ok: false, message: "refused: the working tree is dirty; commit first so dist matches a commit" };
   const lock = lockstepProblem(root);
   if (lock) return { ok: false, message: `refused: manifests out of lockstep (${lock})` };
 
@@ -118,15 +119,15 @@ export function buildRelease(root: string, opts: { dryRun?: boolean } = {}): Res
   }
 
   if (parent && must(root, ["rev-parse", `${parent}^{tree}`]) === tree) {
-    if (!local) must(root, ["update-ref", "refs/heads/release", parent, ""]); // so `git push origin release` works
-    return { ok: true, message: `release already matches HEAD's plugin files (${files} files, ${bytes} bytes)`, files, bytes, commit: parent };
+    if (!local) must(root, ["update-ref", "refs/heads/dist", parent, ""]); // so `git push origin dist` works
+    return { ok: true, message: `dist already matches HEAD's plugin files (${files} files, ${bytes} bytes)`, files, bytes, commit: parent };
   }
 
   const version = versionsIn(must(root, ["show", "HEAD:.claude-plugin/plugin.json"]))[0];
   const head = must(root, ["rev-parse", "--short", "HEAD"]);
   const commit = must(root, ["commit-tree", tree, ...(parent ? ["-p", parent] : []), "-m", `release: ${version} from ${head}`]);
-  must(root, ["update-ref", "refs/heads/release", commit, local || ""]); // compare-and-swap: "" = must not exist yet
-  return { ok: true, message: `release -> ${commit.slice(0, 8)} (${version}, ${files} files, ${bytes} bytes)`, files, bytes, commit };
+  must(root, ["update-ref", "refs/heads/dist", commit, local || ""]); // compare-and-swap: "" = must not exist yet
+  return { ok: true, message: `dist -> ${commit.slice(0, 8)} (${version}, ${files} files, ${bytes} bytes)`, files, bytes, commit };
 }
 
 if (import.meta.main) {
@@ -134,6 +135,6 @@ if (import.meta.main) {
   const r = buildRelease(root, { dryRun: process.argv.includes("--dry-run") });
   console.log(r.message);
   if (r.ok && !process.argv.includes("--dry-run"))
-    console.log("Push order: git push origin release   then   git push origin main");
+    console.log("Push order: git push origin dist   then   git push origin main");
   process.exit(r.ok ? 0 : 1);
 }

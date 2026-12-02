@@ -153,7 +153,8 @@ Owner decisions:
 **Owner ruling (2026-12-02, TASK-712 G2 popup):** mechanism (ii) release branch; `conformance.sh` does not
 ship (GUIDE.md says to run it from a checkout); a small Bun script builds `release` from an allowlist and
 release-patch's push message names the branch, with no new gate leg. Coordinator, within scope: `spec/CHANGELOG.md`
-does not ship; Codex and Kimi stay full-repo installs (EPIC-027 scope-out).
+does not ship; Codex and Kimi stay full-repo installs (EPIC-027 scope-out). Built as branch `dist`, not `release`: an old
+`release/2.0.0-rc.1` branch blocks that name (owner popup, T4).
 
 ## Out of scope / open questions
 - Not run: a network install (partial-clone behaviour of `git-subdir`, GitHub transfer size); no paid

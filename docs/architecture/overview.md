@@ -58,7 +58,7 @@ docs/             architecture/ · development/ · deployment/ · adr/ · DECISI
                     generated index, marked (§11)
 conformance.sh    the CONSUMER entry point — `sh conformance.sh <repo-dir>` reports any repo's
                   conformance level + named findings (ADR-027; delegates to scripts/lib/)
-scripts/          qa-check.sh · gen-index.sh · night-run.sh (unattended launcher) · promote-check.ts (pre-`plan locked`) · gate-remote.ts (off-host gate) · merge-check.ts (merge-back legs) · session-cost.ts (spend report) · build-release-branch.ts (plugin-only `release`) · trials/ (agent-role trial harness, maintainer-only) · lib/ (extracted
+scripts/          qa-check.sh · gen-index.sh · night-run.sh (unattended launcher) · promote-check.ts (pre-`plan locked`) · gate-remote.ts (off-host gate) · merge-check.ts (merge-back legs) · session-cost.ts (spend report) · build-release-branch.ts (plugin-only `dist`) · trials/ (agent-role trial harness, maintainer-only) · lib/ (extracted
                   checkers + conformance-engine.sh + read-spec-rules.sh)          (ADR-008 · ADR-027)
                   jev-done-when.ts (Done-when boxes, TASK-626) — maintainer-only Jev script, by hand, never a gate leg
 evals/            must-FAIL/must-SKIP fixtures + assertion scripts guarding a SHIPPED skill's
@@ -95,7 +95,7 @@ repository, reached through the root `conformance.sh`, and their exit code is a 
 adopter may gate CI on — while lean-flow still ships no workflow file and owns no pipeline. The rest of
 `scripts/` (qa-check · gen-index · night-run) remains this repo's own tooling.
 
-Neither directory is in a Claude Code install since 2.29.1: it copies the `release` branch, which holds only
+Neither directory is in a Claude Code install since 2.29.1: it copies the `dist` branch, which holds only
 `skills/`, `spec/STANDARD.md`, the manifest and `LICENSE` (SPRINT-189); adopters run conformance from a
 clone. Before that the whole repo landed in the cache (SPRINT-042). The distinction that matters for a
 consumer-facing check (L-015) is therefore *usable surface*, not presence on disk — and for the
