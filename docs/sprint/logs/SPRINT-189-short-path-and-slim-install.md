@@ -1,0 +1,39 @@
+---
+sprint: 189
+slug: short-path-and-slim-install
+owner: Maintainer
+last_updated: 2026-12-02
+status: active
+update_trigger: an Execution Log entry is appended
+---
+
+# SPRINT-189 — Execution Log
+
+> Append-only companion to [`../SPRINT-189-short-path-and-slim-install.md`](../SPRINT-189-short-path-and-slim-install.md). Uncapped by design:
+> this file grows with the work done, which is exactly why it is not inside the Plan's 400-line
+> budget (STANDARD §9). **Never edit a past entry** — correct it with a new one.
+>
+> Rendered at promote, in the same commit as `plan locked`; its first entry is the `promote` entry
+> carrying the signed governance checklist.
+>
+> The Plan is frozen at promote. A mid-sprint pivot that shifts scope is logged here as a
+> `scope-change` entry — what broke · impact · re-confirm G2 — **before** § Plan is edited.
+> Its heading names every `Tn` it changes, and every path the entry names sits in one of those tasks' `Layers:` or `Cites:`.
+
+
+### 2026-12-02 | promote | plan locked, 5 members: TASK-710 to TASK-714 (5 plan steps), EPIC-027
+Owner rulings, verbatim. Intake: "Short path + slim install (Recommended)" ("One sprint, two independent streams built in parallel. Slim install opens with a research spike on how a GitHub install can ship only the plugin. Outside trials wait until both land."); tasks written by the decomposer and committed in f0543618; "Promote now (Recommended)". Members: "All five in one sprint (Recommended)". Gates: "Two passes (Recommended)". The PATCH bump through `/release-patch` inside TASK-713 was approved earlier by the owner's typed `approve` of the intake draft (TASK-713's Done-when names it), so D3 stands.
+Checklist sign-off, question "Sign the SPRINT-189 promote checklist? Learnings: L-251 (count 4): merge one clause into its existing edit-safety rule ('census every reader of a changed file across scripts/ and evals/, not qa-check.sh alone'), net-zero length. L-255 (count 2): retain, no new sighting. Tech debt: 124 open rows, none high, hold all. Doc caps: 109 pass, 0 fail (CONTEXT.md 150/150, CLAUDE.md 79/80). Epics: both rollups current; EPIC-027 condition 2 gets marked TASK-710/711/714 and condition 3 TASK-712/713/714. No roadmap. No live handoffs." Answer: "Sign it (Recommended)".
+Promote ran from a resumable worker (the coordinator relayed the popups), reading the repo's own `skills/lean-doc-generator` (repo v2.29.0; the installed cache is 2.28.0 and was not used).
+Promote governance checklist, signed by the owner by popup:
+- ☑ L-promotion: one candidate with count >= 2 and `promoted: no` (L-255, by an awk entry parse), plus L-251, already promoted, which reached count 4 at SPRINT-188 and carried the placement question. L-255 → retain, no new sighting (pointer line extended: again at SPRINT-189). L-251 → disposition merge into LEARNINGS § Durable rules › edit-safety: the run-every-check line now says to census every reader across `scripts/` and `evals/`, not `qa-check.sh` alone, and reads ×4.
+- ☑ TD aging: 124 open rows (row-header parse; a created-sprint cross-parse agrees; 78 low · 25 minor · 13 medium · 8 trivial), none `severity: high`, nothing escalates. Every row but TD-327 is aged and held. TD-327 (GUIDE.md repeats the template count, no check reads it) is named in T1.
+- ☑ doc-aging, §11 and §2 caps: `check-doc-caps.ts` 109 PASS, no FAIL or WARN, re-run after the L-251 edit (token budget ~10978 of 11021). At the edge: `.claude/CONTEXT.md` 150 of 150 (A1); CLAUDE.md 79 of 80. No row is `status: resolved`, so no TD deletion is due; CHANGELOG rotation not due.
+- ☑ epic rollup currency: EPIC-025 and EPIC-027 rollups current (`check-epic-archive.ts`).
+- ☑ epic coverage: 4 open conditions (EPIC-025 1, EPIC-027 3), all covered, 0 uncovered. EPIC-027 condition 2 re-marked → TASK-710, TASK-711, TASK-714; condition 3 → TASK-712, TASK-713, TASK-714; condition 4 keeps `next slice: outside trials`.
+- ☑ roadmap coverage: none (no roadmap file).
+- ☑ handoff ledger: none live.
+Sprint number: 189, the maximum in use plus one (newest SPRINT-188, archived). `.claude/worktrees/` is absent.
+Composition: 5 members, epic EPIC-027, no stream. W1 T1 (TASK-710), T3 (TASK-712); W2 T2 (TASK-711, Depends-on T1); W3 T4 (TASK-713, Depends-on T2, T3); W4 T5 (TASK-714, Depends-on T4). Every blocker joins, so no state change; T4 and T5 keep `state: blocked` on the owner's pick and push. Epic row appended, `member_sprints` updated. Commits: moves 58e92971 · plan locked (the commit carrying this entry).
+G2 notes: (1) T1: census every reader of README.md and GUIDE.md including `scripts/lib/check-count-claims.sh`; TD-327. (2) T2: the owner runs the clock; fix files join Layers by a logged correction. (3) T3: the owner picks the mechanism; the real `~/.claude` stays untouched. (4) T4: public, irreversible effect on existing installs; the push is owner-only; re-tier at G2 if `conformance.sh` is edited. (5) Review-round cap 2. (6) Two gate passes (D6): batch G1 and G2 for T1 to T3 at sprint start; G2 for T4 and T5 after the owner's mechanism pick.
+G1 and G2 are not yet signed; `gates_signed` is omitted from the frontmatter until all five are signed.

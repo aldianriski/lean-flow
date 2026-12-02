@@ -2,9 +2,9 @@
 epic: 027
 slug: first-hour-for-an-outside-developer
 owner: Maintainer
-last_updated: 2026-12-01
+last_updated: 2026-12-02
 status: active
-member_sprints: [SPRINT-188]
+member_sprints: [SPRINT-188, SPRINT-189]
 update_trigger: a member sprint closes, or a decision lands that changes the outcome
 ---
 
@@ -41,6 +41,7 @@ which stays its own.
 | Sprint | Theme | Status | What it contributed to the outcome |
 |---|---|---|---|
 | [SPRINT-188](../sprint/archive/SPRINT-188-front-door-one-pitch-short-readme-tagged-release.md) | Front door: one pitch, a short README and a tagged release | closed · `09f0155d` | One benefit sentence is the README's first line, every manifest description and the GitHub About (with six topics); the README fell from 592 to 167 lines with the detail moved verbatim to GUIDE.md, and a fresh reader got who, what and one-skill-alone from the first 60 lines; v2.29.0 is the first tagged GitHub release, and every MINOR is now tagged |
+| [SPRINT-189](../sprint/SPRINT-189-short-path-and-slim-install.md) | Short path and slim install | active | (filled at close) |
 
 ## Decisions
 
@@ -69,10 +70,10 @@ which stays its own.
   2026-12-01 contradictions are gone and the current release is tagged with a GitHub release.
   → TASK-707, TASK-708, TASK-709 · closed by SPRINT-188 (README 592 → 167 lines; v2.29.0 tagged and released)
 - [ ] One documented short path takes a fresh, code-only repo from install to a useful result in 30
-  minutes or less, shown by a recorded, timed run. → next slice: short path
+  minutes or less, shown by a recorded, timed run. → TASK-710, TASK-711, TASK-714
 - [ ] A GitHub install puts only what the plugin needs in the cache (no `node_modules`, ledgers, evals or
   sprint archive), measured by file count and size against the 2026-12-01 baseline of 3,024 files and
-  57 MB. → next slice: slim install
+  57 MB. → TASK-712, TASK-713, TASK-714
 - [ ] Three outside developers each install from the README and finish one task on their own repo; their
   friction is recorded in a research note, and every blocking friction is fixed or filed.
   → next slice: outside trials

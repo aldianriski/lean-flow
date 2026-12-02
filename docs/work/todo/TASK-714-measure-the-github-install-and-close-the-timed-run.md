@@ -11,6 +11,7 @@ class: execution
 tier: X
 authority: J2
 origin: decomposer
+sprint: SPRINT-189
 state: blocked
 depends-on: [TASK-713]
 ---
