@@ -1845,3 +1845,7 @@ status: current
   - Summary: **GUIDE.md repeats the template count (34 core + 2 non-core = 36), and no check reads it.** The count check reads CLAUDE.md, overview.md and README.md; the copy that moved to GUIDE.md's repo layout can drift unseen, as SECURITY.md's skill count once did (TASK-509).
   - Mitigation: point one of the count check's README lines at GUIDE.md as well, or drop the number from GUIDE.md's tree. A hypothesis, not a plan.
   - Evidence: Sprint-188 · system verify FAIL on 10729fb5, fixed in b4247dbd
+- **TD-328** severity: low | status: open | created: Sprint-189 (T2 timed run)
+  - Summary: **On a repo with no lean-flow docs, `/orchestrator quick` built untracked instead of running intake first.** v2.29.0's session offered "Untracked quick one-off" vs "/task-decomposer first" inside its G1 popup and recorded G1 in the commit message; the skill's intake routing says an untracked task goes to `/task-decomposer` first, and the README (TASK-710) documents that path (approve, a TASK file, Build it now). Doc and behaviour can diverge.
+  - Mitigation: owner ruling at T4's G2: document the untracked one-off for a repo with no docs/work, or keep intake and tighten the routing wording. A hypothesis, not a plan.
+  - Evidence: docs/work/evidence/TASK-711/run-1.md F1
