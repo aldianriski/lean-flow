@@ -36,6 +36,7 @@ Each offer returns `promote` · `stop` · `<mode>` with its task/sprint and entr
 
 - Standalone: decomposer consumes `promote` by invoking `/lean-doc-generator promote` for those tasks; promote consumes `<mode>` by invoking `/orchestrator <mode>` once.
 - Under `/flow`: return to flow; only flow invokes the next stage. Under orchestrator intake: return to that orchestrator; it consumes `promote`, then treats the returned `<mode>` as named. A mode already explicitly named is carried through promotion and skips its mode chooser.
+- A `quick` returned by the decomposer's offer is the explicit quick one-off of orchestrator's Backlog routing: build that task with G1 and no sprint, never asking promote-or-quick again.
 - Delegated intake/promote: the worker returns its completed result as `ready`, never offers or invokes the next stage; the coordinator raises the offer and passes its result to the caller above.
 
 ## Promoted member

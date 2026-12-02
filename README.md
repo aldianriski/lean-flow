@@ -10,7 +10,7 @@ Use one skill on its own, or let `/flow` run the whole loop. Works in Claude Cod
 
 ## Quickstart
 
-**Let your agent install it.** Paste this into Claude Code, Codex or Kimi Code CLI:
+**1. Install.** Paste this into Claude Code, Codex or Kimi Code CLI and let your agent install it:
 
 ```text
 Install the lean-flow plugin from https://github.com/aldianriski/lean-flow by following its
@@ -22,26 +22,22 @@ To install by hand, follow [`INSTALL.md`](INSTALL.md). It covers Claude Code, Co
 and each agent spells skills its own way: `/prime` · `$lean-flow:prime` · `/skill:prime`. The examples
 below use Claude Code's spelling.
 
-Two ways to run it — **conducted** or **à la carte**.
-
-**Conducted** — the whole disciplined loop in one command (gates + governance enforced, never auto-approved):
+**2. Make your first change.** Start a new session in your own repo and run:
 
 ```text
-/flow "add OAuth login"     # drives: prime → feed → gated build → governed close
+/orchestrator quick "<one small change, for example: fix the typo in the login error message>"
 ```
 
-**À la carte** — the same loop, your hand on each step:
+It asks a few questions about the change and shows you the task it drafted. Type `approve` and it saves the
+task as one file, `docs/work/backlog/TASK-NNN-<slug>.md` (`TASK-001` in a repo with no tasks yet); choose
+**Build it now**. It then shows you the scope to sign (G1), makes the change, checks it and commits it locally.
 
-```text
-/prime                               # load context + health check
-/task-decomposer "add OAuth login"   # intent → TASK-NNN backlog entries
-/lean-doc-generator promote          # form a sprint from the backlog
-/orchestrator sprint-bulk            # build it through the G1 / G2 gates
-/lean-doc-generator close            # retro → CHANGELOG · TD · LEARNINGS, then /release-patch
-```
+**Words you'll see.** A *skill* is one slash command, such as `/prime` or `/tdd`.
+*G1* is your sign-off on a task's scope and *G2* on its design; nothing is built before you sign.
+`TASK-NNN` is one numbered task file under `docs/work/`.
 
-The rest — `/triage` · `/diagnose` · `/tdd` · `/refactor-advisor` · `/prototype` · `/handoff` — is
-invoked as the work needs it. Every skill also runs **alone**; `/flow` just conducts them in order.
+For more than one change, run the whole loop with `/flow` or step by step:
+[GUIDE.md § Run the whole loop](GUIDE.md#run-the-whole-loop).
 
 ## Before and after
 
@@ -134,7 +130,7 @@ promote` (form sprint) → `/orchestrator` (build). Canonical roster · gates ·
 
 ## Learn more
 
-- [GUIDE.md](GUIDE.md) — the loop, how it works (gates, modes, overnight runs), what you get, checking a repo against the standard, adapting it, the repo layout, workflow packs.
+- [GUIDE.md](GUIDE.md) — running the whole loop, the loop, how it works (gates, modes, overnight runs), what you get, checking a repo against the standard, adapting it, the repo layout, workflow packs.
 - [INSTALL.md](INSTALL.md) — install steps and skill spelling for each agent.
 - [`.claude/CONTEXT.md`](.claude/CONTEXT.md) — the loop, roster, gates and modes in one place; [`spec/STANDARD.md`](spec/STANDARD.md) — the documentation standard.
 - [ADR-001](docs/adr/ADR-001-curated-not-copied.md) — the design rule: curated, not copied.
@@ -153,7 +149,7 @@ lean-flow is the lean cut of [`dev-flow`](https://github.com/aldianriski/dev-flo
 
 MIT — see [`LICENSE`](LICENSE). Built and maintained by [Aldian Rizki][website-url]. Found a problem? [Report a bug][issues-url].
 
-<sub>Doc owner: Maintainer · last updated 2026-12-01 · status: current · v2.29.0</sub>
+<sub>Doc owner: Maintainer · last updated 2026-12-02 · status: current · v2.29.0</sub>
 
 <!-- REFERENCE LINKS -->
 [license-shield]: https://img.shields.io/badge/license-MIT-green?style=for-the-badge

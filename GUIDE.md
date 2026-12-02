@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-01
+last_updated: 2026-12-02
 update_trigger: The loop, gates, modes, the conformance check, adaptation steps or the repo layout change
 status: current
 ---
@@ -9,6 +9,29 @@ status: current
 
 The detail behind the [README](README.md): how the loop runs, what it leaves in your repo, how to check a
 repo against the standard, how to adapt it, and where things live. Install steps are in [INSTALL.md](INSTALL.md).
+
+## Run the whole loop
+
+Two ways to run it — **conducted** or **à la carte**.
+
+**Conducted** — the whole disciplined loop in one command (gates + governance enforced, never auto-approved):
+
+```text
+/flow "add OAuth login"     # drives: prime → feed → gated build → governed close
+```
+
+**À la carte** — the same loop, your hand on each step:
+
+```text
+/prime                               # load context + health check
+/task-decomposer "add OAuth login"   # intent → TASK-NNN backlog entries
+/lean-doc-generator promote          # form a sprint from the backlog
+/orchestrator sprint-bulk            # build it through the G1 / G2 gates
+/lean-doc-generator close            # retro → CHANGELOG · TD · LEARNINGS, then /release-patch
+```
+
+The rest — `/triage` · `/diagnose` · `/tdd` · `/refactor-advisor` · `/prototype` · `/handoff` — is
+invoked as the work needs it. Every skill also runs **alone**; `/flow` just conducts them in order.
 
 ## The loop
 

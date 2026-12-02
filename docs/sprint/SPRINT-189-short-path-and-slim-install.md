@@ -31,7 +31,7 @@ update_trigger: sprint execute/close events
 ## Plan
 
 ### T1 — Rewrite the README Quickstart as the short path `[size: S · risk: low · class: execution · HITL · J1]`
-Layers: `README.md` · `GUIDE.md` · `docs/work/evidence/TASK-710/`
+Layers: `README.md` · `GUIDE.md` · `skills/task-decomposer/SKILL.md` · `skills/orchestrator/references/mode-choice.md` · `docs/work/evidence/TASK-710/`
 Depends-on: none
 Cites: TASK-710 · `docs/work/evidence/TASK-708/fresh-reader.md` · `scripts/lib/check-count-claims.sh`
 The Quickstart offers two ways and a fresh reader found four terms undefined on the first screen. Census every reader of README.md and GUIDE.md across `scripts/` and `evals/` before ticking, `scripts/lib/check-count-claims.sh` included (L-251, TD-327).
