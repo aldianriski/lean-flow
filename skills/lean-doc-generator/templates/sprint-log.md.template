@@ -1,0 +1,57 @@
+---
+sprint: NNN
+slug: [kebab-slug — matches the Plan file's slug]
+owner: [role — not personal name]
+last_updated: YYYY-MM-DD
+status: active | closed
+update_trigger: an Execution Log entry is appended
+---
+
+# SPRINT-NNN — Execution Log
+
+> Append-only companion to [`../SPRINT-NNN-<slug>.md`](../SPRINT-NNN-<slug>.md). Uncapped by design:
+> this file grows with the work done, which is exactly why it is not inside the Plan's 400-line
+> budget (STANDARD §9). **Never edit a past entry** — correct it with a new one.
+>
+> Rendered at promote, in the same commit as `plan locked`; its first entry is the `promote` entry
+> carrying the signed governance checklist.
+>
+> The Plan is frozen at promote. A mid-sprint pivot that shifts scope is logged here as a
+> `scope-change` entry — what broke · impact · re-confirm G2 — **before** § Plan is edited.
+> Its heading names every `Tn` it changes, and every path the entry names sits in one of those tasks' `Layers:` or `Cites:`.
+
+<!-- Newest entries at the BOTTOM: this reads as a chronology, unlike CHANGELOG.md which is
+     newest-first. Event is one of: promote · progress · surprise · scope-change · park · blocker ·
+     run-complete · close · handoff. Keep `surprise` recognised for old logs; fold new surprise findings
+     into the task's `progress` entry, retaining the finding. At each progress entry, derive the
+     Files Changed table's rows from the accepted diff.
+     Close entry and commit sequence → `references/sprint-by-reference.md` § Close by reference.
+     `run-complete` is reserved for the run itself finishing (carries
+     the Part 4 rollup) — a task finishing mid-run is logged as `progress`, never as `complete`.
+     A `run-complete` entry now also carries a typed `outcome · DELIVERED|PARTIAL|FAILED` line plus
+     evidence fields (tasks · parks · repair-cycles · verification · warnings), each tagged
+     mechanical | model-reported | derived (full shape and
+     provenance legend → night-run.md Part 4). Not a new event type — same `run-complete` header. -->
+
+### YYYY-MM-DD | [event] | [one-line summary]
+[detail — what changed and why it matters. Name the task (Tn) it belongs to.]
+
+<!-- A `handoff` entry is the repo-side status stub STANDARD §12(b) prescribes:
+     `/handoff` writes one at `live`; a later `handoff` entry sharing the SAME handoff-path updates
+     it (`consumed` when a session resumes and continues; `spent` when close reconciles it) — the
+     LATEST entry per path is authoritative, never edited in place. Both fields are required; either
+     missing reads as UNKNOWN, which a sprint may never close over. No sprint to log into (governance
+     work, `/triage`, a research session)? The same two-field shape goes in root `HANDOFF-LEDGER.md`
+     instead (create-lazily). Either way the entry is what makes "was this actioned, or is it
+     still live?" answerable from the repo alone. -->
+### YYYY-MM-DD | handoff | [one-line focus of the temp-dir doc]
+handoff-status: live | consumed | spent
+handoff-path: [absolute temp path /handoff printed]
+
+<!-- Every task's entry carries a structured consequence classification — a fixed, whole-line
+     record, not the classification stated in prose above it. Written at the moment review depth is
+     decided (`review-scoping.md` § Two dimensions), whatever depth follows — a missing review must
+     be detectable, not only an incorrectly logged one. If an independent pass then fires, its own
+     `review · Tn · <depth> · behaviour:… · governance:…` line (night-run.md Part 4) supersedes this one
+     as the record of what happened. -->
+consequence · Tn · behaviour:low|material · governance:low|high

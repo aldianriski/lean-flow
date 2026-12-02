@@ -1,0 +1,119 @@
+---
+sprint: NNN
+slug: [kebab-slug]
+stream: [stream name — omit entirely on a single-stream repo]
+epic: [EPIC-NNN if this sprint advances one — omit entirely otherwise]
+owner: [role — not personal name]
+last_updated: YYYY-MM-DD
+status: planned | active | closed
+gates_signed: [G1,G2 @ <sha> (or @ <YYYY-MM-DD> with no git) — set when the batch gates are signed; OMIT until they are. Absence means NOT signed]
+approval_envelope: [goal · scope · acceptance · design · verification · j1-delegation · capabilities · repair-policy · budget · stop-conditions @ <sha> — the pre-launch approval an unattended run consumes. All TEN dimensions, or the envelope can silently widen along the one you left out. OMIT until approved; absence means NOT approved, and this bracketed placeholder counts as absent]
+plan_commit: [sha — set at promote; with no git: none (no git), the Done-when snapshot living in the promote Log entry]
+close_commit: [sha — set at close; with no git: none (no git) · closed <YYYY-MM-DD>]
+update_trigger: sprint execute/close events
+---
+
+# SPRINT-NNN — [Sprint Name] [CUSTOMIZE]
+
+> **Theme:** [One–three sentences. What this sprint is really about and why it comes
+> before other work. Foundations before features — don't build on sand.]
+
+## Scope
+
+**In:** [the 2–5 things this sprint will deliver]
+**Out (deferred):** [explicitly named non-goals — what looks related but is NOT in this sprint]
+
+## Members
+<!-- REQUIRED -- the sprint BY REFERENCE: one member task file
+     (`docs/work/<status>/TASK-NNN-<slug>.md`) per line. `promote` moves each file backlog/ -> todo/ (the git case:
+     `git mv` in its own commit; no git: a plain move) and stamps its `sprint:` frontmatter; the path here records where it
+     sat at promote -- later folder moves do not edit this list. Each task's DoD lives ONLY in its
+     member file's `## Done when`: tick it there, with evidence (`- [x] … ✓ <what proved it>`), and
+     /prime counts it there. `plan_commit` freezes those `## Done when` sections (no git: the promote entry's snapshot does); rewording one after
+     promote needs a `scope-change` Log entry naming the id. `close` requires every member in
+     done/ or cancel/ (references/sprint-by-reference.md). -->
+
+- docs/work/todo/TASK-NNN-kebab-slug.md
+
+## Plan
+
+<!-- One block per unit of work, dependency order, holding ONLY sprint-scoped meta -- never a copy
+     of a member's DoD (a second copy drifts: only one of the two ever gets ticked).
+     Tasks sharing a file: fix single-owner + commit order in § Decisions (a D-row); at commit stage
+     shared files per-hunk, never a plain `git add` over another task/stream's WIP.
+     Mandatory per block: header meta carries `class:`
+     (decision | execution | mechanical-ingest — advisory default, dispatch may override)
+     + an autonomy tag (HITL|AFK) + an authority class (J0|J1|J2 — whose authority the task runs on,
+     night-run.md Part 0 § Authority classes); plus a `Depends-on:` line, `Layers:`, and
+     `**Acceptance:**`. The J-class is DECLARED at promote/G2, never inferred, and an ABSENT one
+     reads as J2 (the safe end) — an undeclared class is an unasked question, and an unasked question
+     is a BLOCK. Against HITL/AFK it is a ONE-WAY IMPLICATION, not independence: J2 => HITL always,
+     HITL =/=> J2 — staffing describes the run, the class describes the task, so a J1 task run with a
+     human present is still J1 and stays J1 when the Plan is later run unattended.
+     `Cites:` is optional but load-bearing when present: it is rung 4 of the Review Spec-axis
+     comparand ladder (orchestrator/references/review-scoping.md § Two axes) — the sources this task
+     answers to. Cited, never touched: the dispatch preflight deliberately excludes it from the
+     shared-file overlap map, so a path belonging in `Layers:` must not be parked here. -->
+
+### T1 — [verb-first title] `[size: M · risk: med · class: execution · HITL · J1]` [CUSTOMIZE]
+Layers: [files / modules this touches]
+Depends-on: [Tn / TASK-NNN list, or none]
+Cites: [the member TASK-NNN(s) this block delivers, then any other sources it answers to]
+[1–3 sentences of WHY + the approach — never step-by-step HOW.]
+
+**Acceptance:** [one observable, human-verifiable outcome — "done when …"]
+<!-- No **DoD:** list here -- the checkable steps are the member file's `## Done when`. There a
+     ticked box names its evidence (a test run, a check, a retained fixture, or a review outcome), and
+     a `*Verify: …*` clause names the mechanical check where one exists -- its FAIL blocks a silent
+     tick until the owner records a ruling. QA (suggestion, never a gate): does this task want tests
+     (type → tdd/references/test-strategy.md), a lint / security-review pass, or a perf budget? Note
+     it in the member file; the Review step raises the same prompt. -->
+
+### T2 — [verb-first title] `[size: S · risk: low · class: execution · AFK]` [CUSTOMIZE]
+…
+
+## Owner-action checklist
+<!-- Non-dev actions a human must do (secrets, env, external dashboards). Not dev tasks. Omit if none. -->
+- [ ] [e.g. rotate the exposed credential / set PROD env var]
+
+## Decisions (pre-locked)
+<!-- Hard-to-reverse + surprising + a real trade-off → also record as an ADR (docs/DECISIONS.md / docs/adr/). -->
+- **D1** — [what was decided + why, one line]. **→ ADR-NNN** (if it qualifies).
+
+## Assumptions
+<!-- Each with how/where it gets confirmed. -->
+- **A1** — [assumption]. *Confirm: [source].*
+
+## Execution Log
+
+> **Lives in its own file** — `docs/sprint/logs/SPRINT-NNN-<slug>.md`, rendered from
+> `templates/sprint-log.md.template` and created at promote, its first entry the `promote` / `plan locked` record (earlier than STANDARD §9's "at the first entry" minimum, which it satisfies). Append there, never here:
+> the Log grows with the work done, so keeping it out of this file is what stops it consuming the
+> 400-line budget the Plan needs (STANDARD §9). The `logs/` subdirectory is load-bearing —
+> the sprint-file checks glob `docs/sprint/SPRINT-*.md` non-recursively, so a same-directory
+> `-log.md` sibling would be capped and schema-checked as if it were a Plan.
+
+## Files Changed
+<!-- Filled during execution; feeds CHANGELOG at close. -->
+
+| File | Task | Change (WHY) | Risk | Test |
+|------|------|--------------|------|------|
+| `path/to/file` | T1 | [why it changed] | Low | [how verified] |
+
+## Retro
+<!-- Written at close. Route the buckets to durable homes (STANDARD §10):
+     shipped → CHANGELOG.md (root; legacy docs/) · tech debt → TD-NNN · follow-ups → TASK-NNN · learnings → docs/LEARNINGS.md.
+     After close, the file moves → docs/sprint/archive/ + a one-line entry in docs/sprint/INDEX.md (§11). -->
+
+**Retrieval check** — did we fail to find, or contradict, a prior `L-NNN`/ADR this sprint? (yes → a Learnings-bucket friction + the retrieval-miss signal, STANDARD §10)
+
+**Cost** — what this sprint cost to run, and in what shape (inline · coordinator + N agents). Record it even when it is unremarkable: one row is an anecdote, and the series is what lets the next promote size a batch instead of guessing. Cost per unit **delivered**, not per unit attempted. Unavailable → say so rather than omitting the line.
+
+**Worked**
+- [what to keep doing]
+
+**Friction**
+- [what slowed us down]
+
+**Pattern candidate** (surface to user → `docs/LEARNINGS.md`)
+- [a confirmed learning worth promoting if it recurs — count ≥ 2 → durable rule]

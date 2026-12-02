@@ -1,0 +1,31 @@
+---
+owner: [role — not personal name]
+last_updated: YYYY-MM-DD
+update_trigger: An integration is added or changed
+status: current
+---
+
+<!-- Lives at docs/architecture/integrations.md (lean-flow STANDARD §2). Backend/integration
+     tier row — fires on the first external integration. Companion to architecture-overview.md. -->
+
+# [Project Name] — Integrations [CUSTOMIZE]
+
+> Every external system this service talks to, and how — orientation for "what breaks if X is
+> down," not the request/response schema.
+
+## Integrations [CUSTOMIZE]
+
+| Service | Purpose | Direction | Credential owner / rotation | Failure mode |
+|:--------|:--------|:----------|:-------------|:--------------|
+| `[service name]` | [why this system depends on it] | [inbound/outbound/both] | [who owns the credential and how it is rotated — not the auth scheme the code shows] | [what happens when it's unreachable — retry, degrade, hard-fail] |
+
+## Webhook / event conventions [CUSTOMIZE]
+- Inbound webhooks: [only what the code does not show — e.g. the trust assumption behind verifying them].
+- Outbound events: [what triggers one, delivery guarantee — at-least-once/exactly-once].
+- Retry/backoff policy: [summary, e.g. exponential, capped at N attempts].
+
+## API contract
+<!-- Name the repo's API contract file (for example an OpenAPI file) only if it exists;
+     otherwise delete this section. -->
+This service's own API surface is defined at `[path to existing API contract]` — this file covers *outbound*
+dependencies and inbound webhook conventions, not the contract this service exposes.

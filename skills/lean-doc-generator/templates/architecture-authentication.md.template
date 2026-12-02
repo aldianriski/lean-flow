@@ -1,0 +1,46 @@
+---
+owner: [role — not personal name]
+last_updated: YYYY-MM-DD
+update_trigger: Authn/authz architecture changes
+status: current
+---
+
+<!-- Lives at docs/architecture/authentication.md (lean-flow STANDARD §2). Auth-exists
+     substrate-conditional row. Architecture-level model only — the policy (who's allowed to do
+     what, secret handling, vuln reporting) lives in SECURITY.md; never duplicate it here. -->
+
+# [Project Name] — Authentication & Authorization [CUSTOMIZE]
+
+> The identity model this system uses, and how access is decided — concept level, not
+> implementation. Policy → `SECURITY.md`.
+
+## Authentication model [CUSTOMIZE]
+- Why identity is verified where it is: [the choice, and the constraint behind it]
+- Why this scheme: [the credential scheme in use, and the constraint that led to it]
+- Why this session/token shape: [the choice and its constraint] — concept only, never the signing
+  secret or implementation.
+
+## Authorization model [CUSTOMIZE]
+
+| Role | Can do | Cannot do | Data scope |
+|:-----|:-------|:-----------|:-----------|
+| `[role_one]` | [permission summary] | [explicit boundary] | [which data it reaches — own records · one tenant/site/workspace · all] |
+| `[role_two]` | [permission summary] | [explicit boundary] | [data scope] |
+
+[Where this repo enforces permissions, seen in `[path/to/file]`, and why there.]
+
+## Token / session lifecycle [CUSTOMIZE — optional]
+
+```mermaid
+sequenceDiagram
+    participant [Client]
+    participant [Auth Service]
+    participant [Resource Service]
+    [Client]->>[Auth Service]: [credential exchange]
+    [Auth Service]-->>[Client]: [token/session issued]
+    [Client]->>[Resource Service]: [request + token]
+    [Resource Service]-->>[Client]: [response, after verification]
+```
+
+Secret handling, rotation, and vulnerability-reporting policy → `SECURITY.md` (never duplicated
+here).

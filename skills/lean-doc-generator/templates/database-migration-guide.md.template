@@ -1,0 +1,32 @@
+---
+owner: [role — not personal name]
+last_updated: YYYY-MM-DD
+update_trigger: Migration or seed process changes
+status: current
+---
+
+<!-- Lives at docs/database/migration-guide.md (lean-flow STANDARD §2). DB-exists
+     substrate-conditional row. Policy level only — WHAT to run and WHY, never the migration
+     tool's internal HOW. Companion: database-erd.md.template · database-schema.md.template. -->
+
+# [Project Name] — Migration Guide [CUSTOMIZE]
+
+> How migrations are run, ordered, and rolled back — the operational runbook, not a tutorial on
+> the migration tool itself.
+
+## Running migrations [CUSTOMIZE]
+[Policy only: when migrations run (deploy step, manually, in CI) and who runs them. The command is
+in the manifest or build file (package scripts, Makefile, task runner) — not repeated here.]
+
+## Ordering & rollback policy [CUSTOMIZE]
+- Migrations apply in [ordering rule, e.g. filename/timestamp order] and are never reordered
+  after merge.
+- Rollback: [the policy — e.g. "forward-fix only past staging" / "one-step-back via `[command]`"].
+
+## Seed data [CUSTOMIZE]
+- Seed fixtures live at `[path/to/seeds]` and contain **sanitized data only** — never a
+  production export or real user data.
+
+## Migration DO / DON'T [CUSTOMIZE]
+- [A rule this project's migrations follow, and why — e.g. a table whose migration needs a review]
+- DON'T seed with production data, even scrubbed-looking — sanitize from a fixture, not a dump.

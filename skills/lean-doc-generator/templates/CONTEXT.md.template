@@ -1,0 +1,36 @@
+---
+owner: [role — not personal name]
+last_updated: YYYY-MM-DD
+update_trigger: New domain concept introduced, or glossary updated
+status: current
+---
+
+# [Project Name] — Context [CUSTOMIZE]
+
+> The project's vocabulary for the AI: the **domain glossary**. A project
+> that runs the lean-flow loop also records its gates / modes / roster here (this file is the SSOT).
+
+## Where the rest lives
+Stack and architecture → `docs/architecture/overview.md`. Conventions in use →
+`docs/development/coding-standards.md` § Conventions in use (when the repo has code). Patterns this
+project rejects → `.claude/CLAUDE.md` § Anti-Patterns (Avoid). Not repeated here.
+
+## Domain Glossary [CUSTOMIZE]
+<!-- Only terms specific to THIS project's domain. General programming concepts (timeout, retry,
+     DTO, cache) do NOT belong, even if used heavily. Be opinionated: when several words mean the
+     same thing, pick the canonical one and list the rest under _Avoid_. One or two sentences max —
+     define what it IS, not what it does. -->
+
+**[Term]**:
+[One- or two-sentence definition of what it is.]
+_Avoid_: [synonyms not to use]
+
+<!-- Example (filled in): -->
+
+**Workspace**:
+The top-level tenant; maps to one customer account.
+_Avoid_: Org, Account, Tenant
+
+**Member**:
+A user belonging to one or more Workspaces.
+_Avoid_: User, Seat

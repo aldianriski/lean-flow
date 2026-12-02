@@ -1,0 +1,47 @@
+---
+owner: [role — e.g. "Tech Lead", "Dev Lead"] [CUSTOMIZE]
+last_updated: YYYY-MM-DD
+update_trigger: Branching, commit, review, or DoD convention changed
+status: current
+---
+
+# [Project Name] — Contributing [CUSTOMIZE]
+
+## Branching [CUSTOMIZE]
+
+- [The branching rule this project follows, and any branch-protection rule worth stating]
+
+## Commits [CUSTOMIZE]
+
+- [The commit rule this project enforces — only what the git history and commit-lint config do not show]
+
+## Pull requests [CUSTOMIZE]
+
+1. [Open against branch X]
+2. [Fill the PR template / link the issue or task]
+3. [CI must pass before review is requested]
+4. [Merge policy — squash / rebase / merge commit]
+
+## Code review [CUSTOMIZE]
+
+- Required approvals: [N]
+- [Who can review — a role, not a name]
+- [What a reviewer checks — correctness, tests, docs, scope]
+
+## Coding standards
+
+See [`docs/development/coding-standards.md`](docs/development/coding-standards.md) (when the repo has code).
+
+## Testing
+
+See [`docs/testing/testing-guide.md`](docs/testing/testing-guide.md). [State the bar — e.g. "a PR
+without a passing test suite is not mergeable."] [CUSTOMIZE]
+
+## Definition of Done
+
+See `.claude/CLAUDE.md` § Definition of Done — the one home for it.
+
+## Reporting bugs [CUSTOMIZE]
+
+[Where to file a bug — e.g. "a `BUG-<slug>.md` per the doc standard, or the issue tracker:
+[link]"]

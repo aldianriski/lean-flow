@@ -1,0 +1,33 @@
+---
+owner: [role — not personal name]
+last_updated: YYYY-MM-DD
+update_trigger: Sprint completed and changes reflected in docs
+status: current
+---
+
+# [Project Name] — Changelog
+
+<!-- Lives at root CHANGELOG.md (canonical, lean-flow STANDARD §2; legacy docs/CHANGELOG.md still matched second). -->
+<!-- Prepend new sprints — newest first. Append-only; never edit past sprint blocks. -->
+<!-- The active sprint's changelog lives in its sprint file. Move it here once the sprint closes. -->
+<!-- Rotation (§11): when a new MINOR version lands, keep current + previous minor inline;
+     older blocks move verbatim → docs/changelog/CHANGELOG-<version>.md + one link line here. -->
+
+---
+
+## Sprint 1 — [Sprint Name] [CUSTOMIZE] (YYYY-MM-DD)
+
+| File | Change | ADR |
+|:-----|:-------|:----|
+| _(no entries yet)_ | — | — |
+
+---
+
+<!-- Example (filled in) — what a completed sprint block looks like: -->
+
+## Sprint 0 — Foundation (2026-01-10)
+
+| File | Change | ADR |
+|:-----|:-------|:----|
+| `docs/architecture/overview.md` | Initial architecture documented — layered service pattern | — |
+| `docs/DECISIONS.md` | ADR-000: PostgreSQL over MongoDB | ADR-000 |
