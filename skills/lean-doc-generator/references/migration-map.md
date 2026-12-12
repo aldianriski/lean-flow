@@ -36,6 +36,16 @@ don't hand-reconcile, and you're not lost in your own existing code.
      "owner approves the per-file plan". Then halt. A prose-only "waiting on your approval" ends the
      session with **no artifact that migrate ran at all**, which is what an overnight owner wakes up
      to: the safety property held, and nothing recorded that it did (TD-017 · night-run.md Part 0).
+   - **Outside consumers** — a grep finds only the links inside the repo; another repo, CI configured elsewhere, a
+     scheduled job or an agent config with a hardcoded path breaks silently when a path stops resolving. So, in the
+     plan-approval popup, ask **once** which plan items have such a consumer, for every item after which an old path
+     no longer resolves (relocate, archive, consolidate, split, retire, `TODO.md` removal, evidence-folder moves).
+     Plan approval does not approve a named item's move: only if some are named, a second round asks per item,
+     **hold** (recommended: it stays where it is) or **move**; a move adds an owner-action line to the report naming
+     each consumer to update. A partly named consolidate or split holds as a whole. `TODO.md` removal is never held,
+     because a held one leaves the layout mixed: it proceeds and carries the owner-action line. Headless, the
+     question goes into the `/handoff` plan with its unblock condition, never assumed "none". Nothing persists: a
+     re-run asks again.
    - **Profile pass** and **Preserve inventory** (both below) — the plan carries the profile as **apply** items,
      approved with the plan; it adds sections and changes no existing text, so it is never listed DEFERRED. In a run
      that has an inventory, an inventory item may only be **kept**, **relocated** or **archived**, content

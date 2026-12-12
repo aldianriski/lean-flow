@@ -16,6 +16,12 @@ status: current
 
 ## [Unreleased]
 
+### Added
+- **migrate asks who outside the repo points at a path before it moves it** (SPRINT-190 T2, TASK-716). Its grep fixes
+  links inside the repo, but another repo, CI configured elsewhere or a scheduled job broke silently when a path moved.
+  The plan popup now asks once which items have such a consumer; a named item is held unless you approve its move, and
+  an approved move adds an owner-action line naming each consumer to update. `TODO.md` removal is never held.
+
 ## v2.29.1 — the plugin installs as 100 files, and the README gives one short path (2026-12-02)
 
 **PATCH**: no new skill; the roster stays at 16, and the standard is spec 0.21.0. Claude Code users update with
