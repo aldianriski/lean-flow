@@ -9,7 +9,7 @@ class: execution
 tier: G
 authority: J2
 origin: decomposer
-state: needs-info
+state: blocked
 depends-on: []
 ---
 
@@ -29,7 +29,6 @@ machinery under ADR-053 and none of its five reasons is on record yet. Source:
 - [ ] Cost per run recorded against the ~$0.43/case figure from `behavioral-eval-feasibility`.
 
 ## Assumes
-- **open:** which of ADR-053's five reasons applies.
 - **blocked-by:** a recorded sighting of a stage skill crossing its own Do-not-use boundary.
 
 ## Tracker

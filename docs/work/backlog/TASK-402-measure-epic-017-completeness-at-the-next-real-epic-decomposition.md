@@ -35,6 +35,12 @@ docs/research/logs/epic-017-effectiveness.md
 
 - **blocked-by:** a real epic decomposition (unblock condition: one `/task-decomposer --epic` run writes ≥ 30 task files).
 
+## Amended 2026-12-12
+
+Cancelled at /triage as stale (owner ruling). `/task-decomposer` has changed many times since SPRINT-114, so an unchanged probe
+would compare a different decomposer against the old baseline. EPIC-017 already records the verdict (NOT demonstrated).
+→ `.out-of-scope/re-measure-superseded-probe.md`
+
 ## Tracker
 
 - SPRINT-114 T5 (TASK-386) · EPIC-017 Closed-when 7 · `docs/research/logs/epic-017-effectiveness.md`

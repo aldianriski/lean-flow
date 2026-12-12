@@ -9,7 +9,7 @@ class: execution
 tier: X
 authority: J1
 origin: decomposer
-state: needs-info
+state: blocked
 depends-on: []
 ---
 
@@ -27,7 +27,6 @@ the CRLF learnings (L-011, SPRINT-124) are Windows issues already caught locally
 - [ ] CHANGELOG line.
 
 ## Assumes
-- **open:** which of ADR-053's five reasons applies.
 - **blocked-by:** a macOS consumer defect, or a CRLF/path regression the VPS + Windows runs did not catch.
 
 ## Tracker
