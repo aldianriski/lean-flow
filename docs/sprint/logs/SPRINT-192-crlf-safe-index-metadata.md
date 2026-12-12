@@ -44,3 +44,14 @@ the fast-path). Member moved in d78f94ea.
 G2 notes: (1) reproduce before fixing (D1); (2) the fixture runner must still supply check-corpus-refs.ts for the topic-corpus
 cases (SPRINT-191 T5); (3) "pass on Windows" needs this host's run recorded beside the VPS gate.
 G1 and G2 are not yet signed; `gates_signed` is omitted from the frontmatter until both are signed.
+consequence · T1 · behaviour:low · governance:low
+
+### 2026-12-12 | progress | T1 done: CRLF files keep their index metadata
+Owner ran `quick` (G1 only; G1 signed `@ b52210ed` in the task file, full checklist since origin triage-bug). Owner rulings,
+verbatim (G1 popup): "Sign G1, build (Recommended)"; "Add one case (Recommended)"; "Re-baseline to LF (Recommended)".
+A1 held in part: the fixture and fix hunks applied as they stood; the runner hunk conflicted only on its import line
+(`mkdirSync`, added since), resolved as the union. D1 met: on the unfixed generator the fixtures went 19 pass / 2 fail, both
+binary-awk CRLF and mixed (native Windows awk masks it); the LF controls stayed green, so no re-baseline was needed. With the
+fix: 21 / 0 on Windows; VPS gate at 68c788e8 qa-check 238/0 (the harness PASS read from its log) and bun test 652/0. A new
+inner-CR case covers the Negative box: seeded as `gsub(/\r/)`, exactly its 2 cases reddened; restored hash matched. Self-review
+only (consequence low/low); 3 of 3 boxes ticked, each tick's checkers green.

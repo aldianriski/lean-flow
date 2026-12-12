@@ -51,6 +51,7 @@ byte-identical.
 
 | File | Task | Change (WHY) | Risk | Test |
 |------|------|--------------|------|------|
+| `scripts/gen-index.sh` · `evals/run-gen-index-locale-fixtures.ts` · `evals/fixtures/gen-index-locale/` | T1 | strip one trailing CR per awk line so CRLF files keep their tags and domain; LF/CRLF/mixed + inner-CR fixtures | Low | red 19/2 → green 21/0; VPS gate 238/0 |
 
 ## Retro
 

@@ -13,6 +13,7 @@ sprint: SPRINT-192
 origin: triage-bug
 state: ready
 depends-on: []
+gates_signed: G1 @ b52210ed
 ---
 
 # TASK-717 — gen-index.sh drops a file's metadata when the file has CRLF line endings
@@ -45,10 +46,10 @@ CRLF and mixed inputs lose their metadata rows (T1's pristine run, above).
   T1 recorded GREEN at `11 pass / 0 fail`. The branch that held it was deleted by the TASK-699 ruling.
 
 ## Done when
-- [ ] Re-run on today's main first: the patch's fixtures redden the unfixed generator. If they stay green, record "not
+- [x] Re-run on today's main first: the patch's fixtures redden the unfixed generator. If they stay green, record "not ✓ reproduced on main b52210ed: 19 pass / 2 fail, binary-crlf + binary-mixed (LF controls green, no re-baseline)
       reproduced" here and cancel this item.
-- [ ] With the fix, the fixtures pass on the VPS gate and on Windows.
-- [ ] Negative: on an LF checkout, `docs/knowledge-index.md` stays byte-identical (`gen-index.sh --check` PASS), and a CR
+- [x] With the fix, the fixtures pass on the VPS gate and on Windows. ✓ 68c788e8: Windows 21/0 (native + binary); VPS gate qa-check 238/0 incl. run-gen-index-locale-fixtures.ts PASS, bun test 652/0
+- [x] Negative: on an LF checkout, `docs/knowledge-index.md` stays byte-identical (`gen-index.sh --check` PASS), and a CR ✓ repo gen-index.sh --check PASS, knowledge-index.md unchanged; inner-cr case reddens 2 of 21 under a seeded gsub(/\r/), restored hash 28ec0105
       inside a line is kept, not stripped. T1's commit names both as must-keep.
 
 ## Touches
