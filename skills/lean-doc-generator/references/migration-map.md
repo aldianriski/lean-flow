@@ -40,7 +40,8 @@ don't hand-reconcile, and you're not lost in your own existing code.
      scheduled job or an agent config with a hardcoded path breaks silently when a path stops resolving. So, in the
      plan-approval popup, ask **once** which plan items have such a consumer, for every item after which an old path
      no longer resolves (relocate, archive, consolidate, split, retire, `TODO.md` removal, evidence-folder moves).
-     Plan approval does not approve a named item's move: only if some are named, a second round asks per item,
+     The grep cannot show that no outside consumer exists, so never recommend "none" from it: recommend that the
+     owner check each listed path, and record "none" only when the owner says so. Plan approval does not approve a named item's move: only if some are named, a second round asks per item,
      **hold** (recommended: it stays where it is) or **move**; a move adds an owner-action line to the report naming
      each consumer to update. A partly named consolidate or split holds as a whole. `TODO.md` removal is never held,
      because a held one leaves the layout mixed: it proceeds and carries the owner-action line. Headless, the
