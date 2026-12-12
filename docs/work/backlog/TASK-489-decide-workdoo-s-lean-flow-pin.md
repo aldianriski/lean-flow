@@ -47,5 +47,10 @@ workdoo's lean-flow pin (in workdoo; owner-run) · this task file · `docs/resea
   never opens workdoo's secret files (L-247).
 - **blocked-by:** the owner pastes workdoo's run record showing lean-flow ≥ 2.23.0 in effect. v2.23.0 was pushed 2026-11-15, so what remains is EPIC-025 Sprint B's `/prime` `Skills:` row in workdoo, launched with `--plugin-dir` on the frozen 2.23.0 worktree (triage 2026-11-15). (Unblock condition: an owner-supplied read, L-253.)
 
+## Amended 2026-12-12
+
+Cancelled here by owner ruling at /triage: lean-flow no longer depends on workdoo. Workdoo's lean-flow pin is workdoo's own
+decision, so it moved to workdoo's backlog as **TASK-095** (`D:/Research/workdoo`). EPIC-025 closed the same day (D10).
+
 ## Tracker
 - SPRINT-138 close Retro (follow-up), from T7 candidate C5

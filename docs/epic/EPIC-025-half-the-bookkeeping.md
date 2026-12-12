@@ -2,8 +2,8 @@
 epic: 025
 slug: half-the-bookkeeping
 owner: Maintainer
-last_updated: 2026-11-15
-status: active
+last_updated: 2026-12-12
+status: closed
 member_sprints: [SPRINT-172, SPRINT-173]
 update_trigger: a member sprint closes, or a decision lands that changes the outcome
 ---
@@ -45,13 +45,17 @@ update_trigger: a member sprint closes, or a decision lands that changes the out
 - New checkers or ledger fields.
 - Cutting a consumer-guard check (manifest lockstep, the conformance engine) whatever its history.
 - Workdoo's ClickUp/Jira work management, which comes next. Workdoo already holds a proposed EPIC-019, "workdoo Works Like a Work-Management Tool".
+- **D10** — Cut the workdoo dependency (owner popup, 2026-12-12, at /triage). lean-flow no longer waits on workdoo: workdoo consumes
+  lean-flow, and nothing in lean-flow depends on a workdoo run. The last condition is closed as moved out: Sprint B is workdoo's own
+  SPRINT-005 (`D:/Research/workdoo`), and the measurement D8 asked for was **not taken in lean-flow**, so the epic's outcome target is
+  unverified. TASK-489 (workdoo's pin) moved to workdoo as its TASK-095.
 
 ## Member sprints
 
 | Sprint | Theme | Status | What it contributed to the outcome |
 |---|---|---|---|
-| [SPRINT-172](../sprint/archive/SPRINT-172-process-cost-census.md) | Census every check and record step | closed · `51b651fd` | The evidence for every cut: 103 check rows and 64 record steps, each with its FAIL history, real defects and a proposed ruling; the median baseline 43/7 and 3 FAILs; and the owner packet for the next slice. Nothing cut. |
-| [SPRINT-173](../sprint/archive/SPRINT-173-cut-checks-and-write-records-by-tool.md) | Sprint A: cut the zero-defect checks, write the record lines by tool, Jev trial, MINOR release | closed · `b114943b` | 28 zero-defect checks and harnesses cut with every kept check still failing its fixture; 13 record steps merged; the record-line writer with the SPRINT-171 replay; the Jev trial run and dropped (0.0054 USD); v2.23.0 prepared and gated, not pushed. |
+| [SPRINT-172](../../sprint/archive/SPRINT-172-process-cost-census.md) | Census every check and record step | closed · `51b651fd` | The evidence for every cut: 103 check rows and 64 record steps, each with its FAIL history, real defects and a proposed ruling; the median baseline 43/7 and 3 FAILs; and the owner packet for the next slice. Nothing cut. |
+| [SPRINT-173](../../sprint/archive/SPRINT-173-cut-checks-and-write-records-by-tool.md) | Sprint A: cut the zero-defect checks, write the record lines by tool, Jev trial, MINOR release | closed · `b114943b` | 28 zero-defect checks and harnesses cut with every kept check still failing its fixture; 13 record steps merged; the record-line writer with the SPRINT-171 replay; the Jev trial run and dropped (0.0054 USD); v2.23.0 prepared and gated, not pushed. |
 
 ## Decisions
 - **D1** — Owner rulings, 2026-11-11, by popup. Slim and optimize, without reducing quality: "both, not only slim, but optimize, dont reduce quality". Slim now, before the workdoo work: "Slim now, before workdoo". The scope covers both shipped skills and lean-flow's own checks.
@@ -87,5 +91,5 @@ update_trigger: a member sprint closes, or a decision lands that changes the out
 - [x] Every record line a gate check parses is written by a tool. A fixture replays the census's real-defect cases (SPRINT-171 T5 among them) through the writer and then the gate, and the gate still demands the review. Given a missing or ambiguous input, the writer refuses and never writes a default. → TASK-652, TASK-653, TASK-656, TASK-657 · closed by SPRINT-173
 - [x] The Jev trial's result and spend are recorded. Jev is either kept as advisory beside `check-review-depth.sh` or dropped, and it is never a gate leg. → TASK-654 · closed by SPRINT-173 (dropped)
 - [x] Released as a MINOR on a Codex review plus the off-host gate. TASK-489 is retargeted from 2.16.0 to this release. → TASK-658 · closed by SPRINT-173 (v2.23.0 pushed by the owner 2026-11-15 at `3e70b5f4`; TASK-489 retargeted at triage `bfb97919`)
-- [ ] A workdoo sprint of five or more members, run on this release, is the measuring sprint (D8). It meets D4's targets under D4's counting rules, and no census-kept check was skipped.
-  Its run record shows it promoted and closed with `/prime`'s `Skills:` row naming this release, and workdoo's own gate green. → next slice: workdoo sprint (Sprint B)
+- [x] A workdoo sprint of five or more members, run on this release, is the measuring sprint (D8). It meets D4's targets under D4's counting rules, and no census-kept check was skipped.
+  Its run record shows it promoted and closed with `/prime`'s `Skills:` row naming this release, and workdoo's own gate green. → moved out of lean-flow by owner ruling D10 (2026-12-12): not measured here; Sprint B continues as workdoo's own SPRINT-005

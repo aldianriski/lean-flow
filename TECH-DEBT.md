@@ -661,10 +661,13 @@ status: current
     dirty (two with one commit not in main). 10 remain registered; 2 stray files (`qa-t4.out`, `red.txt`) are left for the owner.
     Still open: nothing removes worktrees as they accumulate, which is the debt itself.
 
-- **TD-245** severity: minor | status: open | created: Sprint-121 (T6, ADR-052)
+- **TD-245** severity: minor | status: resolved → accepted (no task) | created: Sprint-121 (T6, ADR-052)
   - Summary: **Epic ids now span two repositories and nothing derives the next one across both.** EPIC-016 to 020 live in workdoo
     (ADR-052), and lean-flow continues its own sequence. `/lean-doc-generator epic` derives the maximum from this repository only, so the
     next id can collide with a workdoo epic, and nothing rejects a duplicate EPIC id (L-143 shape).
+  - Accepted 2026-12-12 (owner, /triage): lean-flow and workdoo are now separate. Workdoo consumes lean-flow, no open lean-flow
+    item depends on workdoo, and each repo owns its own epic ids, so a collision has nothing to collide with.
+    **Re-file fresh if** an open lean-flow item cites a workdoo epic id again.
   - Mitigation (hypothesis): name the sibling repository in the epic INDEX and make id derivation read both; or reserve a range per repo.
   - Evidence: Sprint-121
 
