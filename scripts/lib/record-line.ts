@@ -4,7 +4,8 @@
 // review     --log <existing path> --tn Tn --behaviour low|material --governance low|high --depth <depth>
 // scope-change --log <existing path> --date YYYY-MM-DD --summary "Tn/TASK-N ..."
 // builder-check --log <existing path> --tn Tn --contradictions <count> --questions <count> --settled "..."
-// tick TASK-N <box#> "<evidence>" | move TASK-N <status-folder>
+// tick TASK-N <box#> "<evidence>" [<box#> "<evidence>" ...] | move TASK-N <status-folder>
+// Several tick pairs write in one call and run the gate checkers once (TASK-721, L-326).
 // Depth vocabulary: night-run.md Part 4. Line schemas: check-review-depth.sh and
 // check-sprint-by-reference.ts. Exit 2 refuses before writing; tick-box exit 1 means
 // the tick WAS written but a downstream gate failed, and is passed through unchanged.
@@ -94,15 +95,15 @@ function main(argv: string[]): number {
   const root = real("root", resolve(options.get("root") ?? process.cwd()));
   if (!statSync(root).isDirectory()) refuse("root", "expected a directory");
   if (command === "tick" || command === "move") {
-    if (positional.length > (command === "tick" ? 3 : 2)) refuse("arguments", "unexpected positional input");
+    if (command === "tick" ? positional.length > 3 && positional.length % 2 === 0 : positional.length > 2) refuse("arguments", "unexpected positional input");
     const id = value("task", positional[0]);
     if (!/^TASK-\d+$/.test(id)) refuse("task", "expected one TASK-N id");
     // Validate every argument before resolving or mutating any target.
     if (command === "tick") {
-      const box = integer("box", positional[1]);
-      const evidence = value("evidence", positional[2]);
+      const pairs: string[] = [];
+      for (let i = 1; i < Math.max(positional.length, 3); i += 2) pairs.push(integer("box", positional[i]), value("evidence", positional[i + 1]));
       task(root, id); // realpath containment before tick-box's own resolution/write
-      const r = spawnSync(process.execPath, ["--no-env-file", fileURLToPath(new URL("./tick-box.ts", import.meta.url)), id, box, evidence, "--root", root], { cwd: root, stdio: "inherit" });
+      const r = spawnSync(process.execPath, ["--no-env-file", fileURLToPath(new URL("./tick-box.ts", import.meta.url)), id, ...pairs, "--root", root], { cwd: root, stdio: "inherit" });
       if (r.error || r.status === null) refuse("tick", `could not run tick-box: ${r.error ?? r.signal}`);
       return r.status;
     }

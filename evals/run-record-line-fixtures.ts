@@ -145,7 +145,28 @@ try {
     refusal(root, "already ticked", ["tick", "TASK-901", "1", "again"], "box");
     refusal(root, "wrong box after successful tick", ["tick", "TASK-901", "3", "checked"], "box");
     const bad = writer(root, ["tick", "TASK-901", "2", "checked `undeclared.md`"]);
-    check("tick: downstream FAIL stays visible, exit 1 preserves tick-box contract", bad.code === 1 && /FAIL  member-layers-incomplete/.test(bad.out) && /- \[x\] second box ✓ checked `undeclared.md`/.test(readFileSync(join(root, MEMBER), "utf8")), bad.out);
+    check("tick: downstream FAIL stays visible, exit 1 preserves tick-box contract", bad.code === 1 && /FAIL  member-layers-incomplete/.test(bad.out) && /^tick-box: TASK-901 box 2 stays ticked, but a gate checker FAILed/m.test(bad.out) && /- \[x\] second box ✓ checked `undeclared.md`/.test(readFileSync(join(root, MEMBER), "utf8")), bad.out);
+  });
+
+  // TASK-721 (L-326): several boxes in one call, each gate checker run once; every pair validated before any write.
+  scenario("multi-box tick", () => {
+    const root = fixture("tick-multi", true);
+    const once = (out: string, re: RegExp) => (out.match(new RegExp(re.source, "gm")) ?? []).length === 1;
+    refusal(root, "multi tick with one out-of-range box writes nothing", ["tick", "TASK-901", "1", "ok", "9", "ok"], "box");
+    refusal(root, "multi tick naming a box twice writes nothing", ["tick", "TASK-901", "1", "ok", "1", "again"], "box");
+    refusal(root, "multi tick with a dangling box writes nothing", ["tick", "TASK-901", "1", "ok", "2"], "arguments");
+    const r = wrote(root, ["tick", "TASK-901", "1", "first evidence", "2", "second evidence"]);
+    const text = readFileSync(join(root, MEMBER), "utf8");
+    check("multi tick: both boxes ticked with their own evidence", text.includes("- [x] first box ✓ first evidence") && text.includes("- [x] second box ✓ second evidence"), text);
+    check("multi tick: each checker's verdict line printed exactly once", once(r, /^check-sprint-by-reference: \d+ pass, 0 fail$/) && once(r, /^check-layers-completeness: \d+ pass, 0 fail$/), r);
+  });
+
+  // Must-FAIL: a multi-box tick whose second box breaks layers completeness exits 1 and prints the FAIL.
+  scenario("multi-box tick FAIL stays visible", () => {
+    const root = fixture("tick-multi-fail", true);
+    const bad = writer(root, ["tick", "TASK-901", "1", "fine", "2", "checked `undeclared.md`"]);
+    const text = readFileSync(join(root, MEMBER), "utf8");
+    check("multi tick: downstream FAIL prints and exits 1, both boxes stay ticked", bad.code === 1 && /FAIL  member-layers-incomplete/.test(bad.out) && /^tick-box: TASK-901 boxes 1, 2 stay ticked, but a gate checker FAILed/m.test(bad.out) && text.includes("- [x] first box ✓ fine") && /- \[x\] second box ✓ checked `undeclared.md`/.test(text), bad.out);
   });
 
   scenario("move", () => {

@@ -1,5 +1,7 @@
 // scripts/lib/tick-box.ts -- the coordinator's tick step as one mechanical action (TASK-438, L-224 x6).
-// Run by Bun: `bun scripts/lib/tick-box.ts <TASK-NNN> <box#> "<evidence>" [--root <dir>]`.
+// Run by Bun: `bun scripts/lib/tick-box.ts <TASK-NNN> <box#> "<evidence>" [<box#> "<evidence>" ...] [--root <dir>]`.
+// Several pairs tick one task's boxes in ONE call and run each checker once (TASK-721, L-326: a loop of single
+// ticks ran the checkers per box and overran the 120 s tool timeout). Every pair is validated before any write.
 //
 // WHY: the written rule "re-run the checker the gate itself runs after every tick" recurred six times -- the
 // coordinator ticked with an evidence tail, re-checked the freeze only, and the layers-completeness leg
@@ -29,11 +31,16 @@ if (ri >= 0) {
   root = resolve(argv[ri + 1] ?? refuse("--root needs a directory"));
   argv.splice(ri, 2);
 }
-const [id, boxArg, evidence] = argv;
-if (!id || !/^TASK-\d+$/.test(id) || !boxArg || !/^\d+$/.test(boxArg) || !evidence || argv.length !== 3) {
-  refuse('usage: bun scripts/lib/tick-box.ts <TASK-NNN> <box#> "<evidence>" [--root <dir>]');
+const [id, ...rest] = argv;
+const USAGE = 'usage: bun scripts/lib/tick-box.ts <TASK-NNN> <box#> "<evidence>" [<box#> "<evidence>" ...] [--root <dir>]';
+if (!id || !/^TASK-\d+$/.test(id) || rest.length < 2 || rest.length % 2 !== 0) refuse(USAGE);
+const pairs: { box: number; evidence: string }[] = [];
+for (let i = 0; i < rest.length; i += 2) {
+  const [boxArg, evidence] = [rest[i]!, rest[i + 1]!];
+  if (!/^\d+$/.test(boxArg) || !evidence) refuse(USAGE);
+  if (pairs.some((p) => p.box === Number(boxArg))) refuse(`${id} box ${boxArg} is named twice -- nothing written`);
+  pairs.push({ box: Number(boxArg), evidence });
 }
-const box = Number(boxArg);
 
 // Member file: docs/work/<folder>/TASK-NNN-*.md, exactly one.
 const work = join(root, "docs", "work");
@@ -54,22 +61,26 @@ const text = readFileSync(file, "utf8");
 const parts = text.split(/(\r?\n)/); // [line, eol, line, eol, ..., last]
 let inDone = false;
 let n = 0;
-let at = -1;
+const boxes: { i: number; ticked: boolean }[] = []; // boxes[k] = the (k+1)th top-level box
 for (let i = 0; i < parts.length; i += 2) {
   const line = parts[i]!;
   if (/^## /.test(line)) inDone = /^## Done when\s*$/.test(line);
   else if (inDone) {
     const m = /^- \[( |x)\] /.exec(line);
-    if (m && ++n === box) {
-      if (m[1] === "x") refuse(`${id} box ${box} is already ticked -- nothing written`);
-      at = i;
-    }
+    if (m) { n++; boxes.push({ i, ticked: m[1] === "x" }); }
   }
 }
-if (at < 0) refuse(`${id} has ${n} top-level box(es) under ## Done when; box ${box} is out of range -- nothing written`);
-parts[at] = parts[at]!.replace(/^- \[ \]/, "- [x]") + ` \u2713 ${evidence}`;
+for (const { box } of pairs) { // validate every pair before any write
+  const b = boxes[box - 1];
+  if (box < 1 || !b) refuse(`${id} has ${n} top-level box(es) under ## Done when; box ${box} is out of range -- nothing written`);
+  if (b.ticked) refuse(`${id} box ${box} is already ticked -- nothing written`);
+}
+for (const { box, evidence } of pairs) {
+  const at = boxes[box - 1]!.i;
+  parts[at] = parts[at]!.replace(/^- \[ \]/, "- [x]") + ` \u2713 ${evidence}`;
+}
 writeFileSync(file, parts.join(""));
-console.log(`tick-box: ${id} box ${box} ticked in ${file.slice(root.length + 1).split("\\").join("/")}`);
+for (const { box } of pairs) console.log(`tick-box: ${id} box ${box} ticked in ${file.slice(root.length + 1).split("\\").join("/")}`);
 
 const fm = /^sprint:\s*(?:SPRINT-)?0*(\d+)\s*$/m.exec(text.split(/^---\s*$/m)[1] ?? "");
 if (!fm) {
@@ -99,5 +110,6 @@ for (const [name, script] of [["freeze", FREEZE], ["layers-completeness", LAYERS
     if (fails.length === 0) console.log(`FAIL  ${name}: exit ${r.status} ${r.error ?? ""} ${(r.stderr ?? "").trim().split("\n")[0]}`);
   }
 }
-if (failed) console.log(`tick-box: ${id} box ${box} stays ticked, but a gate checker FAILed -- fix the evidence or the Layers: declaration`);
+const named = pairs.length === 1 ? `box ${pairs[0]!.box} stays` : `boxes ${pairs.map((p) => p.box).join(", ")} stay`;
+if (failed) console.log(`tick-box: ${id} ${named} ticked, but a gate checker FAILed -- fix the evidence or the Layers: declaration`);
 process.exit(failed ? 1 : 0);

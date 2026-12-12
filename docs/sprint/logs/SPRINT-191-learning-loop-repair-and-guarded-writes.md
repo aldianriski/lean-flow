@@ -88,3 +88,12 @@ sighting (count 3, so it becomes a promotion candidate) and L-098/L-093's moved 
 headers (two anchored selectors; an unanchored one reads 140 because L-114 and L-155 quote the status token in their text). A
 dated note sits after F1 in the research doc. Scoped review: CLEAR. The script ran from the scratchpad and is not kept. 5 of 5
 boxes ticked.
+consequence · T4 · behaviour:material · governance:low
+review · T4 · scoped-reviewer · behaviour:material · governance:low
+
+### 2026-12-12 | progress | T4 done: a task's boxes tick in one call, with each checker run once
+`record-line tick` takes several box/evidence pairs, validates all before any write, and runs the freeze and layers checkers once.
+Timed on this host in a scratch clone: one box 9.98 s, five boxes 10.01 s, CPU load 4-6%. T4's own four boxes were ticked in one
+9 s call. The typecheck caught a stale single-box variable in the FAIL message: the must-FAIL fixture had passed only because the
+crash also exits 1, so both FAIL fixtures now assert the closing line. L-326's durable rule is rewritten. Scoped review CLEAR;
+record-line fixtures 99 pass, 0 fail; tsc clean.

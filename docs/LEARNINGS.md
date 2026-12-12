@@ -133,7 +133,7 @@ A bare `python` on this Windows host opens an interactive REPL and stalls a tool
 
 - **host-tooling › L-326 → moved: `docs/LEARNINGS.md` § Durable rules › host-tooling** · disposition: move-to-reference — no `.claude/CLAUDE.md` or CONTEXT line (both at their caps; `record-line.ts` is lean-flow-only, so a shipped reference would leak a repo path) · learnings: L-326
 
-`record-line.ts tick` re-runs the gate's checkers on every call, so ticking many boxes in one loop can overrun the 120 s tool timeout (SPRINT-179 T1 ticked 17 boxes in one loop; SPRINT-181 T3's last tick ran past 120 s and finished green). Tick in batches, or run the loop in the background and read the verdict line. Ticks written before a cut stay written, so after a timeout read the member file for which boxes landed, not the loop's status (L-224).
+`record-line.ts tick` takes several `<box#> "<evidence>"` pairs for one task and runs the gate's checkers once per call (TASK-721, SPRINT-191); a loop of single ticks re-ran them per box and overran the 120 s tool timeout (SPRINT-179 T1, SPRINT-181 T3). Tick a task's boxes in one call. Never redirect a tick's output: a chained tick sent to /dev/null hid a real red (SPRINT-182 T3). After a timeout, read the member file for which boxes landed, not the loop's status (L-224).
 
 ### ab-ceiling
 

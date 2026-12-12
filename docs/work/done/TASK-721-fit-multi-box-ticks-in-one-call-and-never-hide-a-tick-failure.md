@@ -41,12 +41,12 @@ L-326 ×3 · research `loop-audit-2026-11` #2 · commits `46295349`, `c9a755ef`.
 
 ## Done when
 
-- [ ] Ticking all boxes of a 5-box task in one call finishes under 120 s on this host and runs each checker once. A single tick's
+- [x] Ticking all boxes of a 5-box task in one call finishes under 120 s on this host and runs each checker once. A single tick's ✓ 5-box tick 10.01 s vs single tick 9.98 s on this Windows host at 4-6% CPU load (scratch clone, probe members); each checker's verdict line printed once
       time and the host load are recorded beside it.
-- [ ] A checker FAIL during a multi-box tick still prints its FAIL line and exits non-zero, shown by a retained must-FAIL fixture.
-- [ ] L-326's durable rule (`docs/LEARNINGS.md` § Durable rules › host-tooling) is rewritten to the new behaviour and says never to
+- [x] A checker FAIL during a multi-box tick still prints its FAIL line and exits non-zero, shown by a retained must-FAIL fixture. ✓ retained fixture multi-box tick FAIL stays visible: exit 1, FAIL line and the boxes-stay-ticked line (99 pass, 0 fail)
+- [x] L-326's durable rule (`docs/LEARNINGS.md` § Durable rules › host-tooling) is rewritten to the new behaviour and says never to ✓ L-326's durable rule rewritten (one call per task, never redirect a tick's output); no shipped line changed
       redirect a tick's output. Any shipped line stays host-neutral, naming no lean-flow script path.
-- [ ] Negative: a single-box tick behaves exactly as today (same output lines, same exit code), shown by the existing fixtures.
+- [x] Negative: a single-box tick behaves exactly as today (same output lines, same exit code), shown by the existing fixtures. ✓ existing single-tick fixtures unchanged and green (99 pass, 0 fail); scoped review CLEAR on byte-identical single-box output
 
 ## Touches
 
