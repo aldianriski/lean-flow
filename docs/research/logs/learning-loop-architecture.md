@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-10-24
+last_updated: 2026-12-12
 update_trigger: a measurement round is appended, or a figure here is re-derived and disagrees
 status: active
 id: learning-loop-architecture-log
@@ -533,3 +533,37 @@ bug-intake, which files `origin: triage-bug` tasks; none of the 49 task files pr
 adopter's own ledger. An `origin: manual` task with the adopter named in `## Why` records storage after receipt, not submission.
 The 35 repo-private L-ids (71 references) are deferred: 31 resolve only to the unshipped ledger and 4 to nothing; cleaning them is
 consumer-facing skill work (unfrozen), separate from C5.
+
+## Round 9 — C3 effect test, S139–S148 (the promised S148 round, appended 2026-12-12 by SPRINT-191 T1)
+
+**Window and source.** The pre-registered window S139–S148. Owner ruling 2026-12-12 (TASK-720's Why; SPRINT-191 promote entry):
+measure from the Execution Logs, as Round 4 did, and drop C3's Cost-line half, which never shipped. **Selector, unchanged from
+Round 4:** each archived sprint log's system-verify entries (`gate`, `surprise`, `system-verify`, `progress` or `close` headings
+and their bodies), with commit subjects naming system verify as the second selector. A first-run red is a close's first system
+verify run ending with a FAIL count; a run stopped before a verdict is not a run. The two selectors agree on all 10 sprints.
+
+| S | first close run | QA_FULL runs (logs) | red runs | cause class of the first-run red | source |
+|---|---|---|---|---|---|
+| 139 | red 317/3 | 2 | 1 | two dense builder lines + three Layers mismatches | log :418, :433 · `ea4a8671` |
+| 140 | red 326/1 | 2 | 1 | builder content (a fixture word) | log :270, :278 · `d66c41c5` |
+| 141 | red 315/1 | 2 | 1 | coordinator scope-change wording | log :129-130 · `a12f4d94` |
+| 142 | green 310/0 | 1 | 0 | — | log :136-137 · `b3ff9a0e` |
+| 143 | green 318/0 | 1 (+1 stopped, no verdict) | 0 | — | log :206-209 · `52858f83` |
+| 144 | red 316/1 | 2 | 1 | Layers: member paths undeclared | log :151-153 · `bbf74f98` |
+| 145 | red 314/1 | 2 | 1 | Layers: tokens matching nothing | log :93-95 · `72b30d12` |
+| 146 | red 312/2 | 2 | 1 | two coordinator misses | log :89-90, :106 · `834e237d` |
+| 147 | red 325/3 | 2 | 1 | three coordinator misses | log :132-133, :145-146 · `95cd0746` |
+| 148 | green 329/0 | 3 (2 mid-sprint task runs) | 1 (mid-sprint typecheck) | — | log :62-66, :115-117 · `2416f14f` |
+
+S143's mid-sprint exercise run (304/2, log :123) and S147's pre-promote local gate are not close runs and are not counted.
+
+**The three figures against C3's targets.**
+- First-run red: **7 of 10** (target ≤ 3, baseline 7). **Missed**, with no change from the baseline.
+- QA_FULL runs per sprint: **19 / 10 = 1.9** (target ≤ 1.5, baseline 2.4). **Missed**, though lower than the baseline.
+- Reds on a leg the merge-back command passed on that revision: **inconclusive**. None of the ten logs names a merge-back
+  run (0 mentions in each), so the figure cannot be established, not 0.
+
+**Verdict: C3 missed.** 6 of the 7 first-run reds were coordinator writes or Layers declarations, not build content, so the
+merge-back check (S138 T3, `scripts/merge-check.ts`) could not have caught them: they were written after any merge-back. Per C3,
+a miss reopens S138 T3's concern; the follow-up is filed as a backlog task, and the dominant cause is the one SPRINT-191 T5
+(TASK-722) targets.

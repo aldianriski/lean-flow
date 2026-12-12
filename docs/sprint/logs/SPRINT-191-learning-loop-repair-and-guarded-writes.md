@@ -71,3 +71,10 @@ builder-check · T2 · 2 contradictions · 3 questions · settled: owner ruling 
 builder-check · T3 · 1 contradictions · 3 questions · settled: one replaced checklist line or a citation of the new clause; spec MINOR by §15; owner ruling on the exercise reading (scope-change)
 builder-check · T4 · 1 contradictions · 2 questions · settled: this Windows host with load recorded; fixture asserts one verdict line per checker
 builder-check · T5 · 2 contradictions · 3 questions · settled: precheck takes --task; leg-by-leg gate comparison; owner ruling allows the move (scope-change); tier G other
+consequence · T1 · behaviour:low · governance:low
+
+### 2026-12-12 | progress | T1 done: C3 missed (first-run red 7 of 10, 1.9 runs per sprint, merge-back figure inconclusive)
+Round 9 is appended to the research log, and the C3 row is marked missed. Round 4's selector was rerun unchanged; the log and
+commit-subject selectors agree on all 10 sprints. 6 of the 7 first-run reds were coordinator writes or Layers declarations,
+written after any merge-back, so the merge-back check could not catch them; that is the cause T5 targets. Follow-up TASK-724
+(blocked on TASK-722) is filed. Self-review only (consequence low/low); 4 of 4 boxes ticked, each tick's checkers green.
