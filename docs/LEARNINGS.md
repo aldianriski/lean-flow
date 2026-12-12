@@ -817,7 +817,7 @@ SPRINT-172 made the error both ways. T3's first draft judged 9 must-FAIL fixture
 - seen: 2026-10-25 (SPRINT-142 T2: pre-fix 0 of 3 on each sample version; owner rulings R1 and R2)
 - seen: 2026-11-16 (SPRINT-180 T1 baseline round 2: run 2 fixed code freeze, final sync and TLS termination through the existing infra rule, leaving 5 of 8 unfixed against a pin of 6; the sample was strengthened with seeds the old rule cannot reach, and round 3 left 8 of 8 unfixed)
 - count: 2
-- promoted: no — **retained** (SPRINT-185 promote; again at SPRINT-187, SPRINT-188, SPRINT-189 and SPRINT-190) · disposition: retain — covered by L-246, L-007 and CLAUDE.md's must-FAIL rule, and no sighting since SPRINT-180; re-open the promotion on a third sighting.
+- promoted: no — **retained** (SPRINT-185 promote; again at SPRINT-187, SPRINT-188, SPRINT-189, SPRINT-190 and SPRINT-191) · disposition: retain — covered by L-246, L-007 and CLAUDE.md's must-FAIL rule, and no sighting since SPRINT-180; re-open the promotion on a third sighting.
 - related: L-252 (judge a model-driven pass over several runs) · L-246 (a RED that proves nothing about the old code)
 
 ---
