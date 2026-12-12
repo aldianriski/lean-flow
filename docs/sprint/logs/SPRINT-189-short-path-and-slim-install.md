@@ -84,3 +84,6 @@ review · T4 · self-review · behaviour:low · governance:low
 The owner pushed dist (b09712f8), then main (6ec05c82); ls-remote confirmed both. INSTALL.md's commands into a scratch config: 100 files, 798,366 bytes, 16 skills, no node_modules/evals/docs/scripts. The owner's install updated 2.29.0 → 2.29.1 (owner popup "Update my install (Recommended)"); smoke runs 91cb6b28 · 24e8860e · bd48c649 from that cache pass (1.13 USD). Box 3 not needed (T2 met C2). Evidence: docs/work/evidence/TASK-714/github-install.md; commit 5a6b8dd3.
 consequence · T5 · behaviour:low · governance:low
 review · T5 · self-review · behaviour:low · governance:low
+
+### 2026-12-12 | progress | system-verify on 117b1cb1: QA-CHECK 244/1, layers completeness (T4 Done when implies spec/STANDARD.md)
+Caused by the coordinator's own box-5 tick note, which named the path in backticks; reworded in prose (T4 commit), no Done-when text changed. The local leg passes; off-host rerun follows.
