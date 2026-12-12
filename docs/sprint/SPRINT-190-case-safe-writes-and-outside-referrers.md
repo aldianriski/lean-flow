@@ -4,6 +4,7 @@ slug: case-safe-writes-and-outside-referrers
 owner: Maintainer
 last_updated: 2026-12-12
 status: active
+plan_commit: f186ebde
 update_trigger: sprint execute/close events
 ---
 
