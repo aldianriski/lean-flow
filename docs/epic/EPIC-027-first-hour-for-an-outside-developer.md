@@ -41,7 +41,7 @@ which stays its own.
 | Sprint | Theme | Status | What it contributed to the outcome |
 |---|---|---|---|
 | [SPRINT-188](../sprint/archive/SPRINT-188-front-door-one-pitch-short-readme-tagged-release.md) | Front door: one pitch, a short README and a tagged release | closed · `09f0155d` | One benefit sentence is the README's first line, every manifest description and the GitHub About (with six topics); the README fell from 592 to 167 lines with the detail moved verbatim to GUIDE.md, and a fresh reader got who, what and one-skill-alone from the first 60 lines; v2.29.0 is the first tagged GitHub release, and every MINOR is now tagged |
-| [SPRINT-189](../sprint/SPRINT-189-short-path-and-slim-install.md) | Short path and slim install | closed | Conditions 2 and 3: the Quickstart is one short path, timed at 4 min 54 s on a code-only repo; a GitHub install is 100 files and 0.8 MB (from 3,024 files and 57 MB) through the `dist` branch, released as v2.29.1 |
+| [SPRINT-189](../sprint/archive/SPRINT-189-short-path-and-slim-install.md) | Short path and slim install | closed · `2ef51e12` | Conditions 2 and 3: the Quickstart is one short path, timed at 4 min 54 s on a code-only repo; a GitHub install is 100 files and 0.8 MB (from 3,024 files and 57 MB) through the `dist` branch, released as v2.29.1 |
 
 ## Decisions
 
