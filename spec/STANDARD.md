@@ -683,9 +683,10 @@ a 2nd occurrence pass unpromoted.
 
 **A promoted rule's recurrence is a re-check, not a new entry.** A sighting of a promoted entry's failure is appended to that
 entry's `seen` as `held` (the rule caught it) or `failed` (it recurred despite the rule), and no new id is filed. Promote lists
-every promoted entry seen since its latest disposition review and asks for a ruling: keep, or a re-check task recorded on the
-entry as `- disposition re-check: TASK-NNN`. That line stays open, and is listed at every promote with or without a new
-sighting, until its task is in `done/`, or in `cancel/` with the reason recorded on the line.
+every promoted entry seen since its latest disposition review and asks for a ruling: keep, or a re-check task marked on the
+entry's `promoted` line as `disposition re-check: TASK-NNN` (setting `promoted` is an edit the ledger already allows). The mark
+stays open, and is listed at every promote with or without a new sighting, until its task is in `done/`, or in `cancel/` with
+the reason added to that line.
 
 **Placement test — the three homes are not interchangeable.** Ask **which flows can hit this failure**,
 then place the rule where *all* of them read. A `skills/<x>/SKILL.md` red-flag is scoped to that skill's
