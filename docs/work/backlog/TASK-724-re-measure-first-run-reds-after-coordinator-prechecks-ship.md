@@ -36,7 +36,10 @@ docs/research/logs/learning-loop-architecture.md
 
 ## Assumes
 
-- **blocked-by:** TASK-722 shipped, and 10 sprint closes after it.
+- **blocked-by:** TASK-722 shipped, and 10 sprint closes after it. Only lean-flow's own closes count: `record-line precheck` is
+  maintainer tooling that no other repo runs.
+- **kill-switch (L-068, owner ruling 2026-12-12):** fewer than 10 closes by 2027-03-31 → record the closes that exist as
+  inconclusive in the research log and cancel this task to `.out-of-scope/`, without re-litigating.
 
 ## Tracker
 
