@@ -55,3 +55,7 @@ docs/research/icm-architect-adaptation.md (Findings, K1 row) · measured 2026-12
 
 ## Tracker
 docs/research/icm-architect-adaptation.md K1 · owner popups 2026-12-12 · intake draft check R1 (decision tier + Codex)
+
+## Cancelled 2026-12-12
+
+The baseline (box 1) found no loss and no twin on the unfixed skill across three attended runs; see evidence/TASK-715/baselines.md and the SPRINT-190 Log scope-change. No skill edit was made.
