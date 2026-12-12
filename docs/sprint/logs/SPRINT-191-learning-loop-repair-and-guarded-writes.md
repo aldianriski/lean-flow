@@ -97,3 +97,14 @@ Timed on this host in a scratch clone: one box 9.98 s, five boxes 10.01 s, CPU l
 9 s call. The typecheck caught a stale single-box variable in the FAIL message: the must-FAIL fixture had passed only because the
 crash also exits 1, so both FAIL fixtures now assert the closing line. L-326's durable rule is rewritten. Scoped review CLEAR;
 record-line fixtures 99 pass, 0 fail; tsc clean.
+consequence · T3 · behaviour:material · governance:high
+review · T3 · scoped-reviewer · behaviour:material · governance:high
+
+### 2026-12-12 | progress | T3 done: a promoted rule's recurrence is recorded held or failed and comes back at promote
+`/insights` step 3 marks a promoted match's sighting held or failed and never files a new id; promote's L-promotion line lists
+every promoted entry seen since its last disposition review and every open re-check line; STANDARD §10 states the rule, spec
+0.22.0 (MINOR by §15). The checklist line was split rather than squeezed (prose density 10 of 11; SKILL.md 139 lines). Exercise:
+L-108's recurrence from T2's census selector was recorded through the new step (0b7841c5), and the read-only promote scan lists
+it with candidates L-170, L-255 and L-332. Codex review CLEAR, no findings. 7 of 7 boxes ticked in one call.
+Coordinator slip, recorded: while checking prose density, a stray stash command in a shell loop stashed T3's uncommitted edits.
+It was popped back at once; all seven changed files were verified by content, and the stash list is empty.

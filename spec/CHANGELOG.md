@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-11-12
+last_updated: 2026-12-12
 update_trigger: The standard's version changes
 status: current
 ---
@@ -8,6 +8,14 @@ status: current
 # lean-flow standard — Changelog
 
 <!-- Prepend new versions — newest first. Append-only; never edit past blocks. -->
+
+## 0.22.0 — 2026-12-12
+
+**MINOR (§15): §10 adds the re-check of a promoted rule's recurrence (SPRINT-191 T3, TASK-719; research learning-loop-architecture C1).**
+A sighting of a promoted entry's failure is appended to its `seen` as `held` or `failed`, never filed as a new id; promote lists
+every promoted entry seen since its latest disposition review, and every open `disposition re-check: TASK-NNN` line until its task
+is done or cancelled with a reason. §15's test: no conformance check reads these lines, so no verdict moves and MAJOR is ruled out.
+It is not PATCH: a rule is added. Admitted over EPIC-027 D1 by owner ruling, 2026-12-12.
 
 ## 0.21.0 — 2026-11-12
 

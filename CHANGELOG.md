@@ -17,6 +17,10 @@ status: current
 ## [Unreleased]
 
 ### Added
+- **A promoted rule that fails again comes back for review** (SPRINT-191 T3, TASK-719). Before, a promoted learning was never
+  looked at again: a recurrence went unrecorded or was filed as a new id. Now `/insights` adds it to the promoted entry's
+  `seen` as `held` (the rule caught it) or `failed` (it recurred anyway), and promote's checklist lists every promoted entry
+  seen since its last review, plus every open `disposition re-check:` line, for a keep or re-check ruling. Spec 0.22.0 (§10).
 - **migrate asks who outside the repo points at a path before it moves it** (SPRINT-190 T2, TASK-716). Its grep fixes
   links inside the repo, but another repo, CI configured elsewhere or a scheduled job broke silently when a path moved.
   The plan popup now asks once which items have such a consumer; a named item is held unless you approve its move, and

@@ -107,7 +107,7 @@ stage-skills each also run **standalone** (none require another); `/council` is 
 | | `/refactor-advisor` | find shallow→deep refactors (seams · deletion test) and design them |
 | **ship** | `/release-patch` | manifest-detect PATCH bump + changelog; stops before push |
 | **continuity** | `/handoff` | compact the conversation → temp-dir doc for the next session |
-| **learn** | `/insights` | capture a friction → an `L-NNN` learning candidate anytime; bumps a match toward promotion |
+| **learn** | `/insights` | capture a friction → an `L-NNN` learning candidate anytime; bumps a match toward promotion, and marks a promoted rule's recurrence held or failed for promote to re-check |
 | **decide** | `/council` | opt-in — pressure-test a hard/ambiguous call via 5 advisors → a calibrated `verdict-<slug>.md` (pre-mortem · confidence+dissent · optional gated fact-verify) → feed an ADR (uses sub-agents) |
 | **write** | `/humanizer` | rewrite AI-sounding prose (pasted text or a named file) so it reads human without changing what it says; English and Indonesian catalogs; on request it audits first (numbered findings, only the picked ones change) or translates EN↔ID; honours an optional host glossary; other skills call it for docs, CHANGELOG entries, handoffs, commit messages and PR bodies |
 | | `/diagram` | draw architecture, workflow, sequence, data flow, state or ERD as Mermaid plus an evidence table that ties every box and arrow to a source line, marked called, configured, proposed or unknown; read-only git only; standalone |
