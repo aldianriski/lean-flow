@@ -1,0 +1,8 @@
+- **process** — [L-001](LEARNINGS.md) · [live-notes](research/live-notes.md)
+- **docs** — [ADR-001](adr/ADR-001-line-endings.md)
+- **tooling** — [L-002](LEARNINGS.md) · [ADR-001](adr/ADR-001-line-endings.md) · [live-notes](research/live-notes.md)
+- **edit-safety** — [L-001](LEARNINGS.md) · [past-notes (archived)](research/archive/past-notes.md)
+- **sprint-model** — [past-notes (archived)](research/archive/past-notes.md)
+- **doc-standard** — [ADR-001](adr/ADR-001-line-endings.md)
+- **governance** — [past-notes (archived)](research/archive/past-notes.md)
+- **knowledge** — [live-notes](research/live-notes.md)

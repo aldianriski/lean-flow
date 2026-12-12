@@ -46,6 +46,7 @@ entries=$(mktemp)  # rows: <src>\t<id>\t<link>\t<space-tags>\t<domain>
 # Everything a heading line needs (id, tags) is extractable with the string ops awk already has, in
 # one pass over the file. Measured: 15s (this loop's own share) -> well under a second.
 awk '
+  { sub(/\r$/, "") }  # CRLF is a line ending; preserve any internal CR.
   /^## L-[0-9]+ \[tags:/ {
     id = $0; sub(/^## /, "", id); sub(/ .*/, "", id)
     tg = $0; sub(/.*\[tags: /, "", tg); sub(/\].*/, "", tg)
@@ -96,6 +97,7 @@ IFS='
 for f in $gi_files; do
   IFS=$_gi_ifs
   row=$(awk '
+    { sub(/\r$/, "") }  # Match metadata against the logical line on LF and CRLF hosts.
     NR==1 && $0!="---"{exit}
     NR==1{next}
     $0=="---"{exit}

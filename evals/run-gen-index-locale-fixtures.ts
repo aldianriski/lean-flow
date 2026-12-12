@@ -1,5 +1,6 @@
 // evals/run-gen-index-locale-fixtures.ts -- retained proof that scripts/gen-index.sh's ADR/research
-// enumeration order is byte-order (C), regardless of the CALLER's locale (TASK-389, SPRINT-108 T2).
+// enumeration order is byte-order (C), regardless of the CALLER's locale (TASK-389, SPRINT-108 T2),
+// and metadata survives LF, CRLF and mixed line endings (TASK-577, SPRINT-157 T1).
 // Run by Bun: `bun evals/run-gen-index-locale-fixtures.ts`
 //
 // THE BUG THIS GUARDS. gen-index.sh's `for f in "$ROOT"/docs/adr/ADR-*.md "$ROOT"/docs/research/*.md
@@ -45,7 +46,7 @@
 // Fixture seed content lives under evals/fixtures/gen-index-locale/ (TASK-389).
 
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -91,18 +92,88 @@ function sh(args: string[], opts: { cwd: string; env?: NodeJS.ProcessEnv }, shel
 // Builds one throwaway repo: `git init` (no commit -- see header comment) + the fixture's docs
 // tree + a fresh copy of the gen-index.sh UNDER TEST (never the fixture's own stale copy, so an
 // edit to the real script is always what gets exercised).
-function buildTempRepo(): string {
+type LineEndings = "lf" | "crlf" | "mixed";
+
+function setLineEndings(dir: string, endings: LineEndings) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      setLineEndings(path, endings);
+    } else {
+      const lines = readFileSync(path, "utf8").replace(/\r\n/g, "\n").split("\n");
+      writeFileSync(path, lines.map((line, i) => {
+        if (i === lines.length - 1) return line;
+        const crlf = endings === "crlf" || (endings === "mixed" && i % 2 === 1);
+        return line + (crlf ? "\r\n" : "\n");
+      }).join(""));
+    }
+  }
+}
+
+function buildTempRepo(endings?: LineEndings): string {
   const dir = mkdtempSync(join(tmpdir(), "gen-index-locale-"));
   execFileSync("git", ["init", "-q"], { cwd: dir });
-  cpSync(join(FIXTURE_ROOT, "research"), join(dir, "docs", "research"), { recursive: true });
+  if (endings) {
+    cpSync(join(FIXTURE_ROOT, "metadata"), join(dir, "docs"), { recursive: true });
+  } else {
+    cpSync(join(FIXTURE_ROOT, "research"), join(dir, "docs", "research"), { recursive: true });
+    cpSync(join(FIXTURE_ROOT, "LEARNINGS-template.md"), join(dir, "docs", "LEARNINGS.md"));
+  }
+  // Explicit bytes keep both the LF control and the locale seed independent of git autocrlf.
+  setLineEndings(join(dir, "docs"), endings ?? "lf");
   cpSync(join(FIXTURE_ROOT, "knowledge-index-template.md"), join(dir, "docs", "knowledge-index.md"));
-  cpSync(join(FIXTURE_ROOT, "LEARNINGS-template.md"), join(dir, "docs", "LEARNINGS.md"));
   cpSync(GEN_INDEX_SCRIPT, join(dir, "scripts", "gen-index.sh"));
   return dir;
 }
 
 function localeEnv(lc: string): NodeJS.ProcessEnv {
   return { ...process.env, LC_ALL: lc, LANG: lc };
+}
+
+function metadataGenerator(dir: string, binary: boolean, args: string[] = []) {
+  const opts = { cwd: dir, env: localeEnv("C") };
+  // Git-for-Windows awk otherwise removes CR in its text input layer, hiding the POSIX failure.
+  // BINMODE keeps the fixture's actual bytes visible; the function exists only in this subprocess.
+  return binary
+    ? sh(["-c", 'awk() { command awk -v BINMODE=3 "$@"; }; . scripts/gen-index.sh', "metadata-fixture", ...args], opts)
+    : sh(["scripts/gen-index.sh", ...args], opts);
+}
+
+// Literal complete rows, not expectations derived from the generator or only relative equality:
+// three equally empty outputs must fail. Include the archive label/path and each tag/domain row.
+for (const binary of process.platform === "win32" ? [false, true] : [false]) {
+  for (const endings of ["lf", "crlf", "mixed"] as const) {
+    const dir = buildTempRepo(endings);
+    try {
+      const run = metadataGenerator(dir, binary);
+      const actual = readFileSync(join(dir, "docs", "knowledge-index.md"), "utf8")
+        .split("\n").filter((line) => line.startsWith("- **")).join("\n");
+      const expected = readFileSync(join(FIXTURE_ROOT, "metadata-expected-entries.md"), "utf8")
+        .replace(/\r\n/g, "\n").trimEnd();
+      const current = metadataGenerator(dir, binary, ["--check"]);
+      report(`metadata-${binary ? "binary" : "native"}-${endings}`, run.code === 0 && actual === expected && current.code === 0,
+        actual === expected
+          ? `complete learning/ADR/live/archive tag and domain rows match; generate exit ${run.code}, --check exit ${current.code}`
+          : `complete entry mismatch: expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+}
+
+// TASK-717 negative: only a TRAILING CR is a line ending. A CR inside an LF line is content and
+// must survive into the index; a strip-every-CR fix (gsub) would turn this case red.
+for (const binary of process.platform === "win32" ? [false, true] : [false]) {
+  const dir = buildTempRepo("lf");
+  try {
+    writeFileSync(join(dir, "docs", "research", "inner-cr.md"), "---\nid: inner\rcr\ntags: [process]\ndomain: knowledge\n---\n");
+    const run = metadataGenerator(dir, binary);
+    const index = readFileSync(join(dir, "docs", "knowledge-index.md"), "utf8");
+    report(`metadata-${binary ? "binary" : "native"}-inner-cr`, run.code === 0 && index.includes("[inner\rcr](research/inner-cr.md)"),
+      "a CR inside an LF line is kept in the indexed id, not stripped");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 // --- case (i): CONTROL -- bash's OWN glob order for docs/research/*.md differs between locales ---
