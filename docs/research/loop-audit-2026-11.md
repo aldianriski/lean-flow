@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-11-21
+last_updated: 2026-12-12
 update_trigger: Question revisited, or a ranked finding is fixed or disproved
 status: current
 id: loop-audit-2026-11
@@ -40,8 +40,8 @@ Every source was read at `plan_commit` 9478dec4 (the working tree matched it for
 - Mid-run owner questions (about 8 popups across SPRINT-181 to 184 beyond G1/G2) → **covered by TASK-696** (pre-run sweep) and **TASK-698** (park, continue, ask at end).
 - Promote and mode offers at hand-offs; init stopping before migrate → **covered by TASK-695** and **TASK-694** (owner notes; no log friction in the window).
 - Intake draft check reached in two hops and improvised (about 318k Codex tokens for 3 rounds) → **covered by TD-321**.
-- Lane token cost and its two cost interventions → **covered by TASK-668** (re-measure on the next real multi-lane run). TASK-668 does not judge id booking or the CLI route (see Not ranked).
-- Boundary behaviour between stage skills → **covered by TASK-523** (waits for a recorded violation).
+- Lane token cost and its two cost interventions → **covered by TASK-668** (re-measure on the next real multi-lane run). TASK-668 does not judge id booking or the CLI route (see Not ranked). *(2026-12-12: TASK-668 cancelled, confounded by SPRINT-186; unmeasured, not disproved → [`.out-of-scope/lane-cost-re-measure-after-workflow-change.md`](../../.out-of-scope/lane-cost-re-measure-after-workflow-change.md).)*
+- Boundary behaviour between stage skills → **covered by TASK-523** (waits for a recorded violation). *(2026-12-12: TASK-523 cancelled; its re-file condition → [`.out-of-scope/stage-skill-boundary-cases.md`](../../.out-of-scope/stage-skill-boundary-cases.md).)*
 - A cancelled member trips `check-review-depth.sh` and the two layers checks → already filed as **TD-320**; it is the cheapest checker fix on the list.
 - CONTEXT.md at 150 of 150, so durable rules land in `LEARNINGS.md` § Durable rules, which no stage reads by default (L-327 shape) → already filed as **TD-312**.
 - `/handoff` step 2's resume path has no run → already filed as **TD-300**.

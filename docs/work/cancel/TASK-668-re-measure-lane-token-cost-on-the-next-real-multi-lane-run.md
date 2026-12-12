@@ -33,6 +33,12 @@ The memory note lane-token-cost-is-session-length; CONTEXT and CHANGELOG only if
 
 - **blocked-by:** the next real multi-lane run after TASK-666 and TASK-667 ship.
 
+## Amended 2026-12-12
+
+Cancelled at /triage as confounded (owner ruling, Codex review CLEAR). SPRINT-186 changed the lane workflow after TASK-666/667
+shipped, so the next run would measure three changes against the old baseline. Unmeasured, not disproved.
+→ `.out-of-scope/lane-cost-re-measure-after-workflow-change.md`
+
 ## Tracker
 
 Owner intent 2026-11-16; memory note lane-token-cost-is-session-length.

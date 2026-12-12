@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-11-02
+last_updated: 2026-12-12
 update_trigger: A candidate is measured, upstream changes the mechanism, or EPIC-023 rules on the remaining failures
 status: current
 id: plugin-reference-delta
@@ -95,7 +95,7 @@ budget](https://github.com/affaan-m/ecc/blob/b38be6a7f6350964d59328b52f0624e1d1d
 
 **Eval scope must stay honest.** ECC distinguishes first-attempt capability from repeated-run stability; pstack separates
 candidate prompts from judge rubrics. Use these to check our existing experiments. They do not justify another framework.
-[TASK-523](../work/backlog/TASK-523-behaviour-test-cases-for-stage-skill-boundaries.md) remains needs-info pending evidence of a
+[TASK-523](../work/cancel/TASK-523-behaviour-test-cases-for-stage-skill-boundaries.md) (cancelled 2026-12-12; re-file condition in [`.out-of-scope/stage-skill-boundary-cases.md`](../../.out-of-scope/stage-skill-boundary-cases.md)) waits for evidence of a
 stage skill crossing its Do-not-use boundary. ECC's current eval framework also explicitly disables candidate execution pending
 containment, so it cannot replace our runner as it stands. Sources: [ECC
 evals](https://github.com/affaan-m/ecc/blob/b38be6a7f6350964d59328b52f0624e1d1d552d1/skills/eval-harness/SKILL.md), [pstack

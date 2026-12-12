@@ -31,5 +31,10 @@ machinery under ADR-053 and none of its five reasons is on record yet. Source:
 ## Assumes
 - **blocked-by:** a recorded sighting of a stage skill crossing its own Do-not-use boundary.
 
+## Amended 2026-12-12
+
+Cancelled at /triage (owner ruling, Codex review CLEAR). No boundary sighting in 47 days, and a sighting does not accumulate
+by waiting; the design stays in research finding (4). → `.out-of-scope/stage-skill-boundary-cases.md`
+
 ## Tracker
 Research `codex-run-project-pipeline`, Findings row (4).
