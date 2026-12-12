@@ -79,3 +79,8 @@ The gate on fa6f57cc failed 1 of 652 tests ("an executable file keeps its mode")
 consequence · T4 · behaviour:low · governance:low
 review · T4 · self-review · behaviour:low · governance:low
 ### 2026-12-12 | park | T5 (TASK-714) waits on the owner's push (J2): refs/heads/dist (b09712f8, 2.29.1), then main
+
+### 2026-12-12 | progress | T5 (TASK-714) done: the GitHub install measures 100 files / 798,366 bytes
+The owner pushed dist (b09712f8), then main (6ec05c82); ls-remote confirmed both. INSTALL.md's commands into a scratch config: 100 files, 798,366 bytes, 16 skills, no node_modules/evals/docs/scripts. The owner's install updated 2.29.0 → 2.29.1 (owner popup "Update my install (Recommended)"); smoke runs 91cb6b28 · 24e8860e · bd48c649 from that cache pass (1.13 USD). Box 3 not needed (T2 met C2). Evidence: docs/work/evidence/TASK-714/github-install.md; commit 5a6b8dd3.
+consequence · T5 · behaviour:low · governance:low
+review · T5 · self-review · behaviour:low · governance:low
