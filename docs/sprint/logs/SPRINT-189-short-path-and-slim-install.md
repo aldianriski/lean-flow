@@ -2,8 +2,8 @@
 sprint: 189
 slug: short-path-and-slim-install
 owner: Maintainer
-last_updated: 2026-12-02
-status: active
+last_updated: 2026-12-12
+status: closed
 update_trigger: an Execution Log entry is appended
 ---
 
@@ -87,3 +87,6 @@ review · T5 · self-review · behaviour:low · governance:low
 
 ### 2026-12-12 | progress | system-verify on 117b1cb1: QA-CHECK 244/1, layers completeness (T4 Done when implies spec/STANDARD.md)
 Caused by the coordinator's own box-5 tick note, which named the path in backticks; reworded in prose (T4 commit), no Done-when text changed. The local leg passes; off-host rerun follows.
+
+### 2026-12-12 | close | SPRINT-189 closed: 5 of 5 members done, 29 of 29 boxes; Retro in the sprint file
+System verify green on cc247e52 (bun test 652/0, QA-CHECK 245/0); check-sprint-by-reference --close 12/0. EPIC-027 conditions 2 and 3 ticked; condition 4 stays next slice: outside trials. Filed: L-335; L-261 sighting (count 8). No handoff entry in this Log to reconcile.

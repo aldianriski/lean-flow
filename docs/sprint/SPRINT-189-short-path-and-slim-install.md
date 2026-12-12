@@ -3,8 +3,8 @@ sprint: 189
 slug: short-path-and-slim-install
 epic: EPIC-027
 owner: Maintainer
-last_updated: 2026-12-02
-status: active
+last_updated: 2026-12-12
+status: closed
 plan_commit: 7ef3dd62
 gates_signed: G1,G2 @ 6031c8f6
 update_trigger: sprint execute/close events
@@ -101,8 +101,48 @@ Both conditions are proved on a real GitHub install, which exists only after the
 
 | File | Task | Change (WHY) | Risk | Test |
 |------|------|--------------|------|------|
-| — | — | filled during execution | — | — |
+| `README.md` · `GUIDE.md` | T1 | the Quickstart is one short path; the conducted and step-by-step blocks moved to GUIDE | Med | Codex · fresh reader |
+| `skills/task-decomposer/SKILL.md` · `skills/orchestrator/references/mode-choice.md` | T1 | a named `quick` intake is offered Build it now | Low | Codex |
+| `docs/work/evidence/TASK-710/` | T1 | fresh-reader answer | Low | — |
+| `docs/work/evidence/TASK-711/` · `TECH-DEBT.md` | T2 | the timed run, 4 min 54 s; TD-328 | Low | transcript clock |
+| `docs/research/slim-plugin-install.md` | T3 | the spike recommends a release branch; the owner picked it | Low | seven real installs |
+| `scripts/build-release-branch.ts` · `evals/build-release-branch.test.ts` · `evals/run-emitter-column-fixtures.ts` | T4 | builds the plugin-only `dist` branch | Med | 9 fixtures, Windows and Linux |
+| `.claude-plugin/` · `.codex-plugin/` · `.kimi-plugin/` · `CHANGELOG.md` · `INSTALL.md` · `README.md` · `GUIDE.md` | T4 | v2.29.1; the marketplace installs from `dist`; update steps | Med | lockstep · upgrade run |
+| `docs/deployment/deployment-guide.md` · `docs/deployment/rollback-guide.md` · `docs/architecture/overview.md` | T4 | push order (`dist`, then `main`); rollback; the file map's scripts line | Low | Codex R2 CLEAR |
+| `docs/work/evidence/TASK-713/` | T4 | the slim-install proof and the gate result | Low | off-host gate 652/0 · 245/0 |
+| `docs/work/evidence/TASK-714/` | T5 | the GitHub install, 100 files; smoke runs | Low | three headless runs |
 
 ## Retro
 
-Written at close.
+**Retrieval check** — yes. L-261, a promoted rule at count 7, says a path-shaped token in tick evidence is a claim
+the guard will check. The coordinator's box-5 tick note on TASK-713 still put the standard's path in backticks.
+System verify failed layers completeness on it, and the note was reworded in prose (8th sighting).
+
+**Cost** — one session on 2026-12-02 and one on 2026-12-12. The coordinator worked inline, with one Sonnet worker (the T3
+spike) and builder-check readers; Codex reviewed T1 and T4. Paid headless runs: 2.66 USD (T2 0.25, T4 smoke 1.28,
+T5 smoke 1.13). Off-host gate: unreachable on 12-02, then four runs on 12-12 (two red, two green). Session token
+totals are not available. Delivered: 5 members, 29 of 29 boxes, EPIC-027 conditions 2 and 3.
+
+**Worked**
+- The `dist` branch took an install from 3,024 files / 57 MB to 100 files / 0.8 MB, the same count from a local
+  `file://` install and from GitHub.
+- GitHub was checked with `git ls-remote` before T5. The push had not landed after either of the owner's first two
+  reports, so measuring then would have installed the old `main`.
+- Updating the owner's own install was also the real 2.29.0 → 2.29.1 upgrade, and it fixed the stale copy.
+- Reproducing the Linux failure by hand on the VPS before touching code (L-189) showed that the fixture was wrong,
+  not the builder.
+
+**Friction**
+- The VPS was unreachable on 12-02, so T4 relied on a local Windows gate. A fixture that passes only with
+  `core.fileMode=false` sat unnoticed until system verify ran on Linux → L-335.
+- System verify went red on the coordinator's own tick note (above).
+
+**Pattern candidate**
+- L-335 (new, count 1): a fixture written and run on Windows can pass there and fail on Linux. If a task's fixtures
+  touch file modes, line endings or case, tick it only after the off-host gate.
+- L-261 reaches count 8 as a promoted rule: the rule exists, and the writer missed it while ticking. The next
+  promote's question is placement.
+
+**Filed** — Shipped: v2.29.1 (its CHANGELOG block came from T4; the owner pushed it on 2026-12-12); nothing goes to
+`[Unreleased]`, because the later changes are a test fixture and evidence. Tech debt: none new. Follow-ups: none;
+EPIC-027's last condition stays `next slice: outside trials`. Learnings: L-335 filed; L-261 sighting added.
