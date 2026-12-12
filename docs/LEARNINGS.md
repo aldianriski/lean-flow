@@ -186,7 +186,8 @@ SPRINT-186's proof had a 15 USD cap, "tracked as we go". The headless runs wrote
 ## L-332 [tags: edit-safety] [status: active]: **Staging a whole folder sweeps a sibling task's writes into this task's commit, even in one session with no other stream.**
 SPRINT-186's coordinator ticked T2's and T3's boxes, then committed T2 with `git add -A` over the work store. T3's ticks rode in T2's commit, and the gate's layers-observed leg failed on a file T2 does not declare. It was fixed with a scope-change and a Layers correction, not a history rewrite. Edit-safety (a) names another stream's WIP, but a sibling task's finished edits are the same hazard, and the coordinator makes them itself. Stage the exact paths the commit's task owns, then read `git diff --cached --stat` before committing.
 - seen: 2026-11-30 (SPRINT-186 T2 done commit 78983f55)
-- count: 1
+- seen: 2026-12-12 (SPRINT-191 T4: record-line move had staged T3's TASK-719 rename, and T4's commit swept it in; layers-observed caught it and the commit was amended)
+- count: 2
 - promoted: no
 - related: edit-safety (a) · L-238 (a commit subject is the attribution record) · L-168 (`git add -A` while another writer is live)
 
@@ -1890,6 +1891,7 @@ SPRINT-172 made the error both ways. T3's first draft judged 9 must-FAIL fixture
 ## L-108 [tags: tooling] [status: promoted]: a contract is a line in a known shape, never a word appearing somewhere — a substring standing in for a structural claim fails *green*, and the corpus it searches contains its own documentation.
 - **L-108 → promoted: `.claude/CONTEXT.md` § Gates ("A guard is matched by shape, not by substring")** — the durable rule is the record now (§11 collapse, SPRINT-061 promote). Body: git; three sightings in SPRINT-059, two of them **green**, which is the whole danger — a rollup-state grep over `CONTEXT.md` matching `in-stalled` inside "installed"; the night-run reaper reading an earlier Execution Log entry that *documented* the rollup format as this run's own output, silently dropping T5; a park assertion whose must-FAIL fixture passed because the fixture's slug was `unrevisited`. Placed by §10's test: the flows that can hit it are checker authoring and the reaper (`/orchestrator`), close-time log sweeps (`/lean-doc-generator`), fixture naming and symptom greps (`/tdd` · `/diagnose`) — four skills, so no skill red-flag reaches them all, while `CLAUDE.md` sits at 80/80. § Gates already carries L-105, whose spatial sibling this is. seen Sprint-059, count 3.
   (no disposition at promotion)
+- seen: 2026-12-12 (SPRINT-191 T2: the census selector matched `[status: promoted]` as a substring and counted two active entries that quote it; the anchored second selector disagreed and caught it) · held
 - related: L-058 (must-FAIL fixtures — what caught two of the three) · L-091 (re-derive before building on a stated cure) · L-109 (its sibling trap in the same assertion) · L-105 (the temporal sibling it now sits beside) · L-099 (a rule its reader does not read — the fourth sighting's shape) · L-113 (the placement diagnosis this widening acts on) · L-130 · L-136 (the authoring-time sibling promoted alongside this sighting)
 
 ---
