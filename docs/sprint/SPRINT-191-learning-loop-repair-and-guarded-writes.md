@@ -4,6 +4,7 @@ slug: learning-loop-repair-and-guarded-writes
 owner: Maintainer
 last_updated: 2026-12-12
 status: active
+plan_commit: ceaea789
 update_trigger: sprint execute/close events
 ---
 
