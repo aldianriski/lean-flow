@@ -78,3 +78,13 @@ Round 9 is appended to the research log, and the C3 row is marked missed. Round 
 commit-subject selectors agree on all 10 sprints. 6 of the 7 first-run reds were coordinator writes or Layers declarations,
 written after any merge-back, so the merge-back check could not catch them; that is the cause T5 targets. Follow-up TASK-724
 (blocked on TASK-722) is filed. Self-review only (consequence low/low); 4 of 4 boxes ticked, each tick's checkers green.
+consequence · T2 · behaviour:low · governance:high
+review · T2 · scoped-reviewer · behaviour:low · governance:high
+
+### 2026-12-12 | progress | T2 done: the 98 falsely promoted learnings are restored as active
+All 98 entries carrying the pasted pointer were active with promoted: no before c52496fd (0 copies before it, 98 at it). Each is
+restored to its own lines at c52496fd^ with status active, per the owner's class ruling. Carried by hand: L-170's later Sprint-101
+sighting (count 3, so it becomes a promotion candidate) and L-098/L-093's moved research path. Census: 236 to 138 promoted of 315
+headers (two anchored selectors; an unanchored one reads 140 because L-114 and L-155 quote the status token in their text). A
+dated note sits after F1 in the research doc. Scoped review: CLEAR. The script ran from the scratchpad and is not kept. 5 of 5
+boxes ticked.

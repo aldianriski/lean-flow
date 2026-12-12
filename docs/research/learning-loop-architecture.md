@@ -53,6 +53,7 @@ promotion fires and added "every rule gets a matcher" (S10.MATCHER): that proves
 
 - **F1 Inventory** [C1]. 225 headers = 11 active + 213 promoted + 1 superseded (status token in position; a substring
   count gives 13 active). Not the break. *R1.*
+  > *Dated note, 2026-12-12 (SPRINT-191 T2, TASK-718):* the 213 counted 98 entries that commit `c52496fd` had falsely marked promoted; all 98 were active with `promoted: no` before it. They are restored as active. On 2026-12-12 the ledger holds 138 promoted of 315 headers (two anchored selectors agree; 236 before the repair). The figures above are left as measured on 2026-10-24.
 - **F2 Cohort** [C1 C2]. 18 of 213 promoted entries (a lower bound) logged a sighting after promotion. Counting units differ:
   L-224 ×9 = events, 7 after promotion = 6 failures + 1 hold; L-108 ×18 = numbered sightings, 15 after promotion in 11
   sprints; L-218 1 in 21 proxy sprints; L-229 3 runs in S118, none of its shape after automation; L-238 0 (control).
