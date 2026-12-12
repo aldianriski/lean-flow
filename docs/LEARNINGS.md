@@ -149,6 +149,22 @@ A worker's nested `claude -p` can be refused by the host's classifier (SPRINT-16
 
 ---
 
+## L-338 [tags: tooling] [status: active]: **A must-FAIL fixture that asserts only the exit code can be passed by a crash, so assert the verdict line the tool prints as well.** SPRINT-191 T4 left the FAIL message naming a variable the multi-box change had removed. On any checker FAIL the script then threw a ReferenceError and exited 1, which is exactly the exit code the must-FAIL fixture asserted, so the fixture stayed green over a broken message. The typecheck caught it, not the fixture. Both FAIL fixtures now also assert the closing "stays ticked" line.
+- seen: 2026-12-12 (SPRINT-191 T4: tick-box's FAIL path crashed with exit 1; tsc found it)
+- count: 1
+- promoted: no
+- related: L-215 (a missing verdict line is INVALID, not a result) · L-120 (read the verdict the gate prints) · L-262 (the typecheck leg)
+
+---
+
+## L-337 [tags: edit-safety] [status: active]: **An exploratory shell loop must stay read-only: a state-changing git command left inside it runs once per item and changes the tree you are inspecting.** In SPRINT-191 a prose-density probe loop carried a stray `git stash -q`, which stashed T3's uncommitted edits on its first pass (the later passes had nothing to stash). It was popped back at once, with all seven files verified by content and an empty stash list. Had it been a `git checkout --` or `git clean`, the edits would have been lost.
+- seen: 2026-12-12 (SPRINT-191 T3: a stray stash inside a density-check loop)
+- count: 1
+- promoted: no
+- related: edit-safety (a) · L-332 (staging sweeps a sibling's writes) · L-168 (`git add -A` while another writer is live)
+
+---
+
 ## L-336 [tags: process] [status: active]: **A hazard measured with a shell command is not a defect of an agent-run skill until it is reproduced through the skill.** The icm-architect scan measured a plain shell write replacing a lowercase context file on Windows and filed K1 as a keeper on that measurement. SPRINT-190's baseline-first box then ran three attended runs on the unfixed skill. The model found every case variant itself: migrate planned visible case-only renames, and init skipped the target and said why. Claude Code's Write tool also refuses a blind write over a variant. The skill never takes the path the shell measurement covered. When research measures a hazard to justify a skill change, measure it through the skill (or the agent's own tools) on the host before filing a keeper; a measurement of a lower layer is a hypothesis about the upper one.
 - seen: 2026-12-12 (SPRINT-190 T1: TASK-715 cancelled on three baselines, sessions ff6a6d2a · 8aa4c2a7 · 118f1446)
 - count: 1
@@ -849,7 +865,8 @@ SPRINT-172 made the error both ways. T3's first draft judged 9 must-FAIL fixture
 
 ## L-251 [tags: process] [status: promoted]: **A static review cannot run the harnesses that read a shipped file, so search `evals/` for the touched path and run those before ticking.** SPRINT-140 T2 put "vague TODOs" into `review-scoping.md`'s new code-slop box. Two Codex rounds, a builder check and the per-task gates passed it. Only system verify at close ran `run-orchestrator-store-fixtures.ts`, whose text contract allows `TODO` in that file solely in the retired-layout rule: 326/1, one owner ruling and a second QA_FULL run. The reviewer-runs-the-pinning-tests rule covers a sub-agent reviewer; a static Codex pass reads text and runs nothing.
 - seen: 2026-10-25 (SPRINT-140 close, system verify 326/1 → 327/0) · 2026-10-26 (SPRINT-143 T1: a qa-check leg, prose-density, not under `evals/`; an ad-hoc awk stood in for it and two dense lines reached a commit) · 2026-11-03 (SPRINT-160 close: two one-line rewrites of `skills/orchestrator/SKILL.md` passed `check-doc-caps` at 140/140 but crossed 400 characters; prose-density FAILed only at system verify) · 2026-12-01 (SPRINT-188 T2: README content moved to GUIDE.md; its readers were censused from `qa-check.sh` alone, `scripts/lib/check-count-claims.sh` also read it, and system verify failed tmpl-core/tmpl-total)
-- count: 4
+- seen: 2026-12-12 (SPRINT-191 T5: a gate leg moved into a module without a search of evals/ for qa-check.sh; the locale harness lifts that leg as text, and the gate re-run caught it) · failed
+- count: 5
 - **L-251 → promoted: `docs/LEARNINGS.md` § Durable rules › edit-safety** · disposition: move-to-reference — run every check that reads a touched shipped file, `evals/` harnesses and gate legs alike, each as itself before ticking
 - related: L-182 (verify against what was built, not the tooling's report) · L-117 (find what reads a block before changing it)
 

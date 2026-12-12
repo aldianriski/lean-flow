@@ -1868,3 +1868,18 @@ status: current
   - Mitigation: let the check skip a member that sits in `docs/work/cancel/`, or keep the not-built line as the documented record. A hypothesis, not a plan.
   - Evidence: SPRINT-190 Log, system verify on 2b629b12 (QA-CHECK 241/3)
   - Merged 2026-12-12 (triage, Codex audit): the same cancelled-member gap as TD-320. Its sighting was moved there.
+
+- **TD-330** severity: low | status: open | created: Sprint-191 (close retro)
+  - Summary: **`check-prose-density.ts .` reports 8 FAILs on files the gate passes.** Run on the repo root it fails five research
+    notes and three skills (flow, prime, task-decomposer) that SPRINT-191's gate runs reported green. The gate reaches the checker
+    through check-doc-caps' import rather than a repo-root run, so the two invocations judge different populations, and nobody has
+    said which is authoritative or whether the eight are real.
+  - Mitigation: name the gate's invocation as the authority, and either fix the eight or record why the root mode differs. A hypothesis.
+  - Evidence: SPRINT-191 T3 prose-density checks (Execution Log, T3 progress)
+
+- **TD-331** severity: low | status: open | created: Sprint-191 (close retro)
+  - Summary: **`record-line precheck` and `check-corpus-refs.ts` carry accepted review Lows.** No fixture covers the sibling-sprint
+    skip; the module parses CRLF corpus docs and splits refs on Unicode spaces where the old shell leg skipped them; the glob
+    fallback orders flat docs before topic folders. Each can only add findings or reorder a message, never hide one.
+  - Mitigation: a sibling-skip fixture, and a CRLF corpus case in the locale harness. A hypothesis.
+  - Evidence: SPRINT-191 T5 scoped review and re-review (Execution Log, T5 progress)

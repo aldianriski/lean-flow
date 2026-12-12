@@ -3,7 +3,7 @@ sprint: 191
 slug: learning-loop-repair-and-guarded-writes
 owner: Maintainer
 last_updated: 2026-12-12
-status: active
+status: closed
 update_trigger: an Execution Log entry is appended
 ---
 
@@ -133,3 +133,9 @@ Fixtures: record-line 106/0, locale 13/0; tsc clean. 3 of 3 boxes ticked in one 
 `gate-remote.ts` on the VPS: `bun test: 652 pass, 0 fail (rc 0)` · `qa-check: QA-CHECK: 244 pass, 0 fail (rc 0)`, 122 s.
 Close preconditions: check-sprint-by-reference --close 12 pass, 0 fail; layers observed PASS; every member in done/.
 run · 23 of 23 DoD ticked · terminal state PLAN_EXHAUSTED · 5 of 5 members done · non-green: none.
+
+### 2026-12-12 | close | SPRINT-191 closed: 5 of 5 delivered, 23 of 23 DoD, PLAN_EXHAUSTED; Retro and buckets in the sprint file
+Every member is in done/ (close check 12 pass, 0 fail). System verify off-host at b188cdaf: 652/0 and 244/0. No handoff entry was
+taken, so none needs reconciling. Buckets: CHANGELOG Unreleased (T3 Added; T2, T4 and T5 under maintainer tooling); TD-330 and
+TD-331; follow-ups TASK-723 and TASK-724, already filed; learnings L-337 and L-338 new, L-251 seen (failed), with L-108 and L-332
+recorded during the sprint. Retro → the sprint file.

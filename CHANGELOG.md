@@ -21,6 +21,13 @@ status: current
   looked at again: a recurrence went unrecorded or was filed as a new id. Now `/insights` adds it to the promoted entry's
   `seen` as `held` (the rule caught it) or `failed` (it recurred anyway), and promote's checklist lists every promoted entry
   seen since its last review, plus every open `disposition re-check:` line, for a keep or re-check ruling. Spec 0.22.0 (§10).
+
+### Changed (maintainer tooling)
+- **A task's boxes tick in one call** (SPRINT-191 T4, TASK-721). `record-line tick` takes several box and evidence pairs and runs
+  the gate's checkers once, so five boxes take about as long as one; a FAIL still prints and exits 1.
+- **A coordinator write gets the gate's finding before it is committed** (SPRINT-191 T5, TASK-722). `record-line precheck`
+  runs the gate's own checks on a staged write. The dangling-ref check moved out of `qa-check.sh` into `check-corpus-refs.ts`.
+- **98 learnings a pasted pointer had marked promoted are active again** (SPRINT-191 T2, TASK-718): 138 promoted of 315.
 - **migrate asks who outside the repo points at a path before it moves it** (SPRINT-190 T2, TASK-716). Its grep fixes
   links inside the repo, but another repo, CI configured elsewhere or a scheduled job broke silently when a path moved.
   The plan popup now asks once which items have such a consumer; a named item is held unless you approve its move, and

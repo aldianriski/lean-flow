@@ -3,7 +3,7 @@ sprint: 191
 slug: learning-loop-repair-and-guarded-writes
 owner: Maintainer
 last_updated: 2026-12-12
-status: active
+status: closed
 plan_commit: ceaea789
 gates_signed: G1,G2 @ 2983ce5e
 update_trigger: sprint execute/close events
@@ -101,18 +101,33 @@ Coordinator writes still redden gates (3 of the last 6 sprints). It reuses the g
 
 | File | Task | Change (WHY) | Risk | Test |
 |------|------|--------------|------|------|
+| `docs/research/logs/learning-loop-architecture.md` · `docs/research/learning-loop-architecture.md` | T1 | Round 9: C3 missed (7 of 10, 1.9 runs) | Low | two selectors agree on all 10 sprints |
+| `docs/LEARNINGS.md` · `docs/research/learning-loop-architecture.md` | T2 | 98 falsely promoted entries restored as active | Med | two selectors; scoped review CLEAR |
+| `skills/insights/` · `skills/lean-doc-generator/` · `spec/STANDARD.md` · `spec/CHANGELOG.md` · `README.md` · `CHANGELOG.md` | T3 | a promoted rule's recurrence is re-checked at promote; spec 0.22.0 | Med | real L-108 sighting; Codex CLEAR |
+| `scripts/lib/tick-box.ts` · `scripts/lib/record-line.ts` · `evals/run-record-line-fixtures.ts` · `docs/LEARNINGS.md` | T4 | several boxes per tick call, checkers once | Med | fixtures 99/0 then 106/0; timed 10.01 s for 5 boxes |
+| `scripts/lib/record-line.ts` · `scripts/lib/check-corpus-refs.ts` · `scripts/qa-check.sh` · `evals/` (two harnesses) · `skills/orchestrator/references/coordinator.md` | T5 | precheck a coordinator write; corpus refs moved out of the gate | Med | must-FAIL per class; baseline gate diff; review CLEAR after one retry |
 
 ## Retro
 
-**Retrieval check** — [at close]
+**Retrieval check** — yes, four rules were met again. L-108 held: the census selector matched a status token by substring,
+and the second selector caught it. L-251 failed: the gate leg moved without a search of `evals/` for its text readers, and the
+gate re-run caught it. L-332 recurred: T4's commit swept T3's staged move. L-338 is new but sits beside L-215 (a missing verdict
+line). Each is recorded on its entry, the first under T3's new held/failed rule.
 
-**Cost** — [at close]
+**Cost** — inline in one coordinator session. Dispatches: one Sonnet builder check (~66k tokens), three Sonnet scoped reviews
+(T2 ~64k, T4 ~59k, T5 ~87k plus a ~10k re-review), and one Codex review (T3). Gates: three bare local runs (380-435 s) and one
+off-host full run (122 s). Session token totals were not read.
 
 **Worked**
-- [at close]
+- Two selectors caught two real errors before they shipped: the census read 140 for 138, and the restored path was stale.
+- The baseline gate diff found the extraction regression on its first re-run; the typecheck found T4's crash-masked FAIL path.
+- The new precheck replays the sprint's own T4 slip with the gate's exact finding; the multi-box tick ticked T3, T4 and T5 in one
+  call each.
 
 **Friction**
-- [at close]
+- Three coordinator slips, all commit or staging shaped: an incomplete T1 commit, T4's sweep of a sibling move, and a stray stash.
+  That is the class T5 now prechecks.
+- Each local bare gate run took six to seven minutes, three times.
 
 **Pattern candidate**
-- [at close]
+- Run the precheck before every coordinator commit; L-332 is now at count 2 and comes up at the next promote.
