@@ -31,7 +31,7 @@ update_trigger: sprint execute/close events
 ### T1 — Stop /lean-doc-generator writing over or beside a file whose name differs only in case `[size: M · risk: med · class: execution · HITL · J2]`
 Layers: `skills/lean-doc-generator/SKILL.md` · `skills/lean-doc-generator/references/init.md` · `skills/lean-doc-generator/references/migration-map.md` · `CHANGELOG.md` · `docs/work/evidence/TASK-715/`
 Depends-on: none
-Cites: TASK-715 · `docs/research/icm-architect-adaptation.md`
+Cites: TASK-715 · `docs/research/icm-architect-adaptation.md` · `context.md`
 init promises it never overwrites a pre-existing file, and on a case-insensitive host that promise breaks for a case-only variant. The baseline run on the unfixed pin comes first; if the loss does not reproduce through the skill, the task is re-scoped at G2 before any edit. The skill's entry file sits at 138 lines, so G2 places the rule.
 
 **Acceptance:** a seeded scratch repo run through init and migrate keeps every case-variant adopter file intact and lists each hit, while a truly absent target is still created.
