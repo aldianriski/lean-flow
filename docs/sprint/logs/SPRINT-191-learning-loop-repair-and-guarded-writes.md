@@ -128,3 +128,8 @@ then-owed review line differed). Scoped review: NOT CLEAR on two Mediums (traile
 Both were fixed in one retry and re-reviewed CLEAR. Accepted Lows: the sibling skip has no fixture (it only skips more); CRLF
 corpus docs and Unicode spaces parse in the module where the old leg skipped them; the fallback order differs only outside git.
 Fixtures: record-line 106/0, locale 13/0; tsc clean. 3 of 3 boxes ticked in one call.
+
+### 2026-12-12 | system-verify | the integrated tree passes both declared stages off-host, at b188cdaf
+`gate-remote.ts` on the VPS: `bun test: 652 pass, 0 fail (rc 0)` · `qa-check: QA-CHECK: 244 pass, 0 fail (rc 0)`, 122 s.
+Close preconditions: check-sprint-by-reference --close 12 pass, 0 fail; layers observed PASS; every member in done/.
+run · 23 of 23 DoD ticked · terminal state PLAN_EXHAUSTED · 5 of 5 members done · non-green: none.
