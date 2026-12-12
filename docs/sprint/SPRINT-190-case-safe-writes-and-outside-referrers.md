@@ -3,7 +3,7 @@ sprint: 190
 slug: case-safe-writes-and-outside-referrers
 owner: Maintainer
 last_updated: 2026-12-12
-status: active
+status: closed
 plan_commit: f186ebde
 gates_signed: G1,G2 @ f1ae0898
 update_trigger: sprint execute/close events
@@ -46,7 +46,7 @@ An in-repo grep cannot see another repo, CI configured elsewhere or a scheduled 
 
 ## Owner-action checklist
 
-- [ ] Run the attended init and migrate legs of T1 and the attended migrate run of T2 on scratch repo copies (an approve and popups only a person can answer).
+- [x] Run the attended init and migrate legs of T1 and the attended migrate run of T2 on scratch repo copies (an approve and popups only a person can answer). ✓ three T1 baselines and two T2 runs, all attended by the owner; T1's fixed-version legs were never needed after the cancel.
 
 ## Decisions (pre-locked)
 
@@ -69,8 +69,40 @@ An in-repo grep cannot see another repo, CI configured elsewhere or a scheduled 
 
 | File | Task | Change (WHY) | Risk | Test |
 |------|------|--------------|------|------|
-| — | — | filled during execution | — | — |
+| `skills/lean-doc-generator/references/migration-map.md` | T2 | Plan step 2 asks once about outside consumers; hold by default; never "none" from the grep; an unnamed item counts as none | Med | four runs (two attended) · Codex R1 → R2 CLEAR → re-review CLEAR |
+| `CHANGELOG.md` | T2 | `[Unreleased]` Added line | Low | read-through |
+| `docs/work/evidence/TASK-716/` | T2 | proof of the four runs | Low | — |
+| `docs/work/evidence/TASK-715/` | T1 | the three baselines behind the cancel | Low | — |
 
 ## Retro
 
-Written at close.
+**Retrieval check** — yes. L-261 (promoted; its placement was retained at this sprint's promote) was missed again the
+same day: the T1 cancel entry backticked a file name init had quoted, and system verify failed on it (9th sighting).
+
+**Cost** — one session, inline. Intake check: Fable reviewer ~126k tokens and Codex, two rounds; builder check, Sonnet
+~95k tokens. Codex: T2 three rounds, plus the pre-close sprint review. Paid headless runs: 1.85 USD (1.01 and 0.84). Five
+attended owner runs (three T1 baselines, two T2), not metered. Off-host gate: two runs (one red, one green). Delivered:
+1 of 2 members shipped and 1 cancelled with evidence; 4 of 10 boxes (the other 6 belong to the cancelled task).
+
+**Worked**
+- Box 1's baseline-first clause stopped a fix for a defect that does not reproduce. Three short attended runs on the
+  unfixed skill replaced a rule nobody needed.
+- The attended proof runs caught two defects in T2's wording that reading alone missed: a "none" recommendation drawn
+  from the in-repo grep (seen in the headless run, flagged by Codex) and an extra popup for the unnamed item.
+- The builder check showed, before any build, that the frozen seed could not reach the headline symptom.
+
+**Friction**
+- The research measured the hazard with a plain shell write and filed it as a keeper; the skill never writes that
+  way → L-336.
+- In proof runs the owner sometimes took the recommended option instead of the scripted one (migrate instead of
+  continue; hold instead of move), which cost two extra runs.
+- System verify went red on the coordinator's own Log wording (L-261), and on a G2 consequence line left with no
+  review line after the cancel → TD-329.
+
+**Pattern candidate**
+- L-336 (new, count 1): measure a hazard through the skill before filing it as a keeper.
+- L-261 reaches count 9; its placement was retained at count 8 on the morning of this sprint.
+
+**Filed** — Shipped: TASK-716, under CHANGELOG `[Unreleased]` › Added; TASK-715 cancelled, no entry. Tech debt: TD-329.
+Follow-ups: none. Learnings: L-336; L-261 sighting (count 9). The research note's K1/K2 update follows the close,
+outside the sprint's range.

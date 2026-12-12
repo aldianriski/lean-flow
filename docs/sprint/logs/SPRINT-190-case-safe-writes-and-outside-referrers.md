@@ -3,7 +3,7 @@ sprint: 190
 slug: case-safe-writes-and-outside-referrers
 owner: Maintainer
 last_updated: 2026-12-12
-status: active
+status: closed
 update_trigger: an Execution Log entry is appended
 ---
 
@@ -60,3 +60,5 @@ review · T2 · scoped-reviewer · behaviour:material · governance:high
 What broke: system verify on 2b629b12 (QA-CHECK 241/3). The T1 cancel entry quoted init's own report, which put the lowercase context file name in backticks, and the scope-change check reads it as a path T1 claims (L-261, 9th sighting). The log is append-only, so T1's `Cites:` line names that token instead, following SPRINT-184 T9's precedent for a cancelled task. Impact: Plan meta only; no Done-when change; nothing built.
 - T1 was cancelled before any skill edit, so no change exists to review: the line below records that no review happened (SPRINT-184 T9 precedent). Its consequence line stays as written at G2.
 review · T1 · not-built · behaviour:material · governance:high
+### 2026-12-12 | close | SPRINT-190 closed: T2 done (4 of 4), T1 cancelled with evidence; Retro in the sprint file
+System verify green on 48e95748 (bun test 652/0, QA-CHECK 243/0); check-sprint-by-reference --close 6/0. Codex pre-close review of the whole sprint (plan_commit..48e95748): CLEAR, with one Medium (the research note still states K1 as a measured keeper; updated right after this close, outside the sprint's range) and two Lows (close bookkeeping; seed and clone cleanup, owner ruled delete). Filed: TD-329, L-336, L-261 sighting (count 9). No handoff entry in this Log to reconcile.

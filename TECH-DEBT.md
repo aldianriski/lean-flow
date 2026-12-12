@@ -1849,3 +1849,7 @@ status: current
   - Summary: **On a repo with no lean-flow docs, `/orchestrator quick` built untracked instead of running intake first.** v2.29.0's session offered "Untracked quick one-off" vs "/task-decomposer first" inside its G1 popup and recorded G1 in the commit message; the skill's intake routing says an untracked task goes to `/task-decomposer` first, and the README (TASK-710) documents that path (approve, a TASK file, Build it now). Doc and behaviour can diverge.
   - Mitigation: owner ruling at T4's G2: document the untracked one-off for a repo with no docs/work, or keep intake and tighten the routing wording. A hypothesis, not a plan.
   - Evidence: docs/work/evidence/TASK-711/run-1.md F1
+- **TD-329** severity: low | status: open | created: Sprint-190 (close retro)
+  - Summary: **`check-review-depth.sh` has no cancelled-member exemption.** A task cancelled before any build keeps the `consequence ·` line it got at G2, so system verify fails `review-depth-*-absent` until a hand-written `review · Tn · not-built` line is appended. Seen twice: SPRINT-184 T9 and SPRINT-190 T1.
+  - Mitigation: let the check skip a member that sits in `docs/work/cancel/`, or keep the not-built line as the documented record. A hypothesis, not a plan.
+  - Evidence: SPRINT-190 Log, system verify on 2b629b12 (QA-CHECK 241/3)
