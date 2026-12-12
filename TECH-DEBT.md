@@ -391,14 +391,16 @@ status: current
 > sprint checkers — which glob `docs/sprint/SPRINT-*.md` non-recursively — were still schema-checking
 > two closed sprints as active Plans. Both archived with their logs at this promote.
 
-- **TD-287** severity: low | status: open | created: Sprint-158 (close)
+- **TD-287** severity: low | status: resolved → accepted (no task) | created: Sprint-158 (close)
   - Summary: **Trial isolation dirs made for judges stay in the work root until the next driver start.** `cleanupIsolation` removes
     a trial's own dir after its row is appended, but the judges' dirs are left for `sweepStale`, which only runs when a driver
     starts; with `owner.json` naming a live driver they are kept for the whole run. At two workers 94 piled up during A4b (about
     5 MB each).
   - Mitigation (hypothesis, re-derive first): clean each judge's isolation when the judge returns, as the trial's own is cleaned.
   - Evidence: Sprint-158
-- **TD-283** severity: medium | status: open | created: Sprint-152 (close retro, S0 report)
+  - Accepted 2026-12-12 (triage, Codex audit): its target is gone. The A/B trial driver and its judges' isolation dirs were deleted
+    with the A/B system on 2026-11-11 (`53c91a3e`). **Re-file fresh if** a trial driver is ever reintroduced.
+- **TD-283** severity: medium | status: resolved → accepted (no task) | created: Sprint-152 (close retro, S0 report)
   - Summary: **`analyze.ts` prints R-b's verdicts but no section 4 verdict (holds, inconclusive or regressed) and no per-symptom
     regression line.** The pre-registration leaves the +0.10 and -0.05 thresholds to the reader, so the report shows the rates and
     leaves the comparison undone. In S0 the three regressions against A0 surfaced only when the coordinator applied section 4 by hand (L-274).
@@ -408,6 +410,8 @@ status: current
     keeping the thresholds as frozen constants pinned by a selftest; a pre-registration amendment for later arms only.
   - Progress (SPRINT-154): the report now prints each arm's symptom difference against A1 (`b4fc8c4b`, selftest S69), which
     is Amendment 6's comparator. Still open: the section 4 verdict line, and differences against a comparator other than A1.
+  - Accepted 2026-12-12 (triage, Codex audit): its target is gone. `analyze.ts` was deleted with the A/B measurement system on
+    2026-11-11 (`53c91a3e`). **Re-file fresh if** an A/B analysis report is ever reintroduced.
 - **TD-282** severity: trivial | status: open | created: Sprint-148 (close-time scoped review of T3/T4, PLAUSIBLE, owner kept the rule)
   - Summary: **Reading the LAST `QA-CHECK:` line (TD-268's fix) can trust a nested line when the run's own verdict never prints.**
     A qa-check run that exits rc 0 after nested fixture output printed `QA-CHECK: 5 pass, 0 fail`, but dies before its own verdict
@@ -422,11 +426,12 @@ status: current
   - Evidence: Sprint-147
   - Evidence: the SPRINT-147 promote-check FAILed until T2's `Cites:` carried the bare token; `evaluateMemberLayers` in `scripts/lib/check-layers-completeness.ts` applies its basename branch to `Layers:` paths only.
 
-- **TD-277** severity: low | status: open | created: Sprint-143 (T3 Codex R1, out of scope)
+- **TD-277** severity: low | status: resolved → TASK-552 | created: Sprint-143 (T3 Codex R1, out of scope)
   - Summary: **`product-requirements.md.template`'s header comment names lean-flow's `ADR-012`.** The comment is copied into
     every adopter's `docs/product/requirements.md`, where `ADR-012` points at nothing.
   - Fix direction: reword the comment without the lean-flow id, and check the other templates for the same leak.
   - Evidence: Sprint-143
+  - Resolved 2026-12-12 (triage, Codex audit): SPRINT-153 T1 (`98a8f15c`) dropped ADR-012 from the templates; none cites it now.
 
 - **TD-276** severity: low | status: open | created: Sprint-143 (T3 Codex R1, out of scope)
   - Summary: **`init.md` step 2 scaffolds base-tier files before step 3's popup decides a headless park.** The headless rule
@@ -556,7 +561,7 @@ status: current
     inline (owner ruling) and the log removed.
   - Fix direction: teach the checker to read the log when the epic points to one, or amend ADR-030 to keep the rows inline.
     Decide before an epic nears its 200-line cap, which is the case ADR-030 was written for.
-  - Evidence: Sprint-132
+  - Evidence: Sprint-132 · TD-094 (Sprint-085, merged here 2026-12-12): ADR-030's epic-log split has never been executed
 - **TD-260** severity: low | status: open | created: Sprint-131 (close; found by the T2 inline replay)
   - Summary: **The whole-suite rule is still stated twice.** SPRINT-129's owner ruling put the per-slice whole-suite rule in one
     place (`/tdd`), and `test-standard.md` now points to it. But `skills/orchestrator/references/review-scoping.md:241` (§ QA
@@ -751,12 +756,14 @@ status: current
   - Mitigation (hypothesis): make `_adr_canonical` use ONEFILE's stricter glob, so the other three see no canonical ADR there.
   - Evidence: Sprint-116
 
-- **TD-227** severity: low | status: open | created: Sprint-116 (close, T3)
+- **TD-227** severity: low | status: resolved → accepted (no task) | created: Sprint-116 (close, T3)
   - Summary: **Leg 10b (archive-predicate singularity) has no retained must-FAIL fixture.** The leg is inline in `scripts/qa-check.sh`;
     SPRINT-116 T3 proved it by extracting its lines and re-seeding a raw `*/archive/*` site once, a proof that is not retained. A grep of
     `evals/` for `archive-predicate` returns 0.
   - Mitigation (hypothesis): extract the leg into `scripts/lib/` (TypeScript) taking a root, with a seeded-site fixture and a clean control.
   - Evidence: Sprint-116
+  - Accepted 2026-12-12 (triage, Codex audit): its target is gone. Leg 10b is no longer in `scripts/qa-check.sh` (TASK-651, `8fe2123a`), so a fixture for it has nothing to pin.
+    **Re-file fresh if** an archive-predicate leg is reintroduced.
 
 - **TD-226** severity: low | status: open | created: Sprint-115 (close retro, T4)
   - Summary: **`dod-delta`'s EXEMPT line is visible in the checker's own output but not in the gate summary.** `check-dod-delta.ts` prints
@@ -912,7 +919,7 @@ status: current
   - Evidence: Sprint-107
   - **Re-file fresh if** subjects move wholly onto the `Task:` trailer.
 
-- **TD-180** severity: low | status: open | created: Sprint-107
+- **TD-180** severity: low | status: resolved → TASK-689 | created: Sprint-107
   - Summary: **`run-spec-reader-fixtures.sh` case `s13-rows-intact` is locale-dependent.** It matches the
     em dash in `S13.NOINFER — implementation-directed` with a single `.`, and an em dash is three bytes
     in UTF-8. Under a POSIX/C locale (`LANG` unset, the cloud container SPRINT-107 closed in) the case
@@ -923,6 +930,7 @@ status: current
     discipline applies to the fixture itself.
   - Evidence: Sprint-107
   - **Re-file fresh if** the gate starts pinning a UTF-8 locale for every harness.
+  - Resolved 2026-12-12 (triage, Codex audit): the same locale-dependent match was re-filed as TD-318 and fixed by TASK-689, which now matches the em dash by its exact UTF-8 bytes.
 - **TD-171** severity: medium | status: open | created: Sprint-103
   - Summary: **`evals/run-conformance-engine-fixtures.sh`'s fixture construction is portable and
     unported** — roughly **56 s of its measured ~106 s**. SPRINT-103 T4 ruled the target *split*:
@@ -1211,7 +1219,7 @@ status: current
     Windows/MSYS host's (forks, paging), not the gate's. It stays open for that host; the off-host route is the working mitigation.
   - **Round 26 (SPRINT-175 close, 2026-11-14):** after TASK-661 halved the conformance harness, the Windows default gate still truncated twice with other Claude sessions open (552 s and 662 s, 1.65 and 2.83 GB free). One run also FAILed `run-doc-caps-fixtures.sh` with no output; it passed alone straight after. Load still decides the verdict on this host.
 
-- **TD-134** severity: medium | status: open | created: Sprint-094
+- **TD-134** severity: medium | status: resolved → accepted (no task) | created: Sprint-094
   - Summary: **`check-handoff-state.sh` is forward-looking only: it cannot see roughly half the archived
     sprints, including the one its own commit cites as its motivating case.** Ruled acceptable by the
     owner at SPRINT-094 T2's review — filed so the limit is stated rather than discovered.
@@ -1242,6 +1250,8 @@ status: current
     (TD-087/TD-097's lesson).
   - **Re-file fresh if** the archive gains a retroactive log backfill, or a sprint is ever expected to
     carry a handoff record without a paired log.
+  - Accepted 2026-12-12 (triage, Codex audit): its target is gone. `check-handoff-state.sh` was removed (TASK-651, `8fe2123a`), so its coverage gap no longer exists.
+    **Re-file fresh if** a handoff-state check is reintroduced.
 
 - **TD-136** severity: minor | status: open | created: Sprint-094
   - Summary: **`evals/fixtures/compat/rule-ids-v0.10.0.txt` — ADR-034's frozen semantic-compatibility
@@ -1268,7 +1278,7 @@ status: current
   - **Re-file fresh if** `--mode` becomes mandatory — the defect dissolves the moment the weak signal
     stops being load-bearing.
 
-- **TD-094** severity: trivial | status: open | created: Sprint-085
+- **TD-094** severity: trivial | status: resolved → merged into TD-261 | created: Sprint-085
   - Summary: **ADR-030's epic-log split has never been executed.** Contribution rows are supposed to
     live in `docs/epic/logs/EPIC-NNN-<slug>.md`, created lazily at the first member sprint's close;
     that directory does not exist and both member rows sit in `EPIC-014`'s own table.
@@ -1277,6 +1287,7 @@ status: current
     approval rather than drifted into.
   - Evidence: Sprint-085
   - **Re-file fresh if** `EPIC-014` passes ~180 lines — the headroom argument expires there.
+  - Merged 2026-12-12 (triage, Codex audit): EPIC-014, the epic this split was asked for, is retired. The surviving question, where ADR-030 puts member-sprint rows compared with what the checker reads, is TD-261.
 
 - **TD-088** severity: minor | status: open | created: Sprint-084
   - Summary: **SPRINT-082's execution-architecture freeze is unreachable by the consumer that must obey
@@ -1819,7 +1830,7 @@ status: current
 - **TD-320** severity: low | status: open | created: Sprint-184 (close retro)
   - Summary: **The sprint checks disagree on a member cancelled before any build.** `check-review-depth.sh` asks a review line of every Plan task with no exemption for a `cancel/` member, so SPRINT-184 recorded `review · T9 · not-built` to satisfy it. `check-layers-observed.ts` flags the cancelled task's never-created evidence folder as a token that matches nothing, while `check-layers-completeness.ts` still reads the frozen Done-when naming files in it; the only route that passed both moved them to `Cites:`.
   - Mitigation: have both checks skip, or read alike, a member in `cancel/` with no commit attributed to its task. A hypothesis, not a plan; re-derive before building on it. A defect fix of existing checkers, unfrozen under ADR-053.
-  - Evidence: Sprint-184 · 3aacd3eb
+  - Evidence: Sprint-184 · 3aacd3eb · SPRINT-190 (was TD-329): system verify on 2b629b12 failed `review-depth-*-absent` for a task cancelled before any build
 - **TD-321** severity: minor | status: open | created: 2026-11-21 (intake, no sprint)
   - Summary: **The intake draft check for TASK-694..698 ran as an improvised Codex debate, not the shipped cross-model route.** The coordinator wrote its own `AGREE / DISAGREE` brief with no altitude line, no `--model`, no read/not-read statements, ran it in the background, and went to round 3 on the owner's "discuss until each other agree". Rounds 2 and 3 again found issues in the coordinator's own fixes (8 → 6 → 4 findings, about 318k Codex tokens for 3 rounds), the pattern the two-round stop rule exists to stop. The owner flagged it ("why still amateur with this", citing claudex-loop).
   - Mitigation: the route is reachable only in two hops (decomposer step 6 → `review-scoping.md` § Draft reviews → `cross-model-route.md`), and no line says what to do when the owner asks for more rounds than the cap. Candidate: name `cross-model-route.md` § The review brief directly at the intake draft check, and state that "until agree" means agreement inside the stop rule, with the conflict surfaced to the owner. A hypothesis, not a plan; re-derive before building on it. Skill prose, unfrozen under ADR-053. TASK-697's audit may mark this "covered by".
@@ -1852,7 +1863,8 @@ status: current
   - Summary: **On a repo with no lean-flow docs, `/orchestrator quick` built untracked instead of running intake first.** v2.29.0's session offered "Untracked quick one-off" vs "/task-decomposer first" inside its G1 popup and recorded G1 in the commit message; the skill's intake routing says an untracked task goes to `/task-decomposer` first, and the README (TASK-710) documents that path (approve, a TASK file, Build it now). Doc and behaviour can diverge.
   - Mitigation: owner ruling at T4's G2: document the untracked one-off for a repo with no docs/work, or keep intake and tighten the routing wording. A hypothesis, not a plan.
   - Evidence: docs/work/evidence/TASK-711/run-1.md F1
-- **TD-329** severity: low | status: open | created: Sprint-190 (close retro)
+- **TD-329** severity: low | status: resolved → merged into TD-320 | created: Sprint-190 (close retro)
   - Summary: **`check-review-depth.sh` has no cancelled-member exemption.** A task cancelled before any build keeps the `consequence ·` line it got at G2, so system verify fails `review-depth-*-absent` until a hand-written `review · Tn · not-built` line is appended. Seen twice: SPRINT-184 T9 and SPRINT-190 T1.
   - Mitigation: let the check skip a member that sits in `docs/work/cancel/`, or keep the not-built line as the documented record. A hypothesis, not a plan.
   - Evidence: SPRINT-190 Log, system verify on 2b629b12 (QA-CHECK 241/3)
+  - Merged 2026-12-12 (triage, Codex audit): the same cancelled-member gap as TD-320. Its sighting was moved there.

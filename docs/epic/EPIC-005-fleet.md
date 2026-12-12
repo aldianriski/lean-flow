@@ -16,9 +16,7 @@ update_trigger: a member sprint closes, or a decision lands that changes the out
 ## Why this, why now
 
 This is the stated north star: lean-flow as a delivery standard adopted at organisation scale, with
-agentic delegation under provable HITL quality. Everything in the repo today assumes one checkout and
-one human — there are zero occurrences of multi-repo, monorepo, org-level or cross-repo across
-`skills/`, `.claude/` and `README.md`, and the standard's own team≥2 gate has never fired
+agentic delegation under provable HITL quality. The standard's own team≥2 gate has never fired
 (`docs/research/platform-readiness-audit.md` F6).
 
 It is the **last foundation epic before the ADLC platform layers**, and depends on EPIC-003 + EPIC-004.

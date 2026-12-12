@@ -7,8 +7,9 @@ status: current
 
 # lean-flow — Epic Index
 
-One line per epic (newest first). Active epics live here; closed ones move to
-[`archive/`](archive/) once every member sprint has closed and been archived (§11).
+One line per epic (newest first). Active epics live here. A closed epic moves to [`archive/`](archive/) only when every
+member sprint has closed **and** every Closed-when condition is `[x]` (STANDARD §11). One closed with conditions unmet, such as one
+superseded or merged, stays here as "closed in place".
 
 **What a row may hold** (TD-163). A live row, one whose epic file is in `docs/epic/` and not `archive/`, holds the epic's
 status (e.g. proposed · parked · closed in place) and a pointer to its file. It never holds a member-sprint pointer or a
