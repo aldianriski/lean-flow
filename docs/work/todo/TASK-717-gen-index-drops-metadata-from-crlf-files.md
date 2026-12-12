@@ -9,6 +9,7 @@ autonomy: HITL
 class: execution
 tier: G
 authority: J1
+sprint: SPRINT-192
 origin: triage-bug
 state: ready
 depends-on: []

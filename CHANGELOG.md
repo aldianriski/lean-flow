@@ -16,6 +16,10 @@ status: current
 
 ## [Unreleased]
 
+### Fixed
+- **L-170 is promoted again** (SPRINT-192 promote). v2.30.0's learnings repair reset all 98 entries carrying one pasted pointer, but
+  that pointer was L-170's own genuine promotion; the other 97 were the false copies. The repair's count is 139 of 315, not 138.
+
 ## v2.30.0 — a promoted rule that fails again comes back for review (2026-12-12)
 
 **MINOR** — no new skill; the roster stays at 16, and the standard is spec 0.22.0 (§10, a MINOR under §15). Restart the
