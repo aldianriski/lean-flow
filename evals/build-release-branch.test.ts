@@ -3,7 +3,7 @@
 // and its refs are never touched. Expected file lists are literals from the allowlist.
 import { afterEach, describe, expect, setDefaultTimeout, test } from "bun:test";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { buildRelease } from "../scripts/build-release-branch.ts";
@@ -147,6 +147,9 @@ describe("build-release-branch", () => {
 
   test("an executable file keeps its mode", () => {
     const root = fixture({ "skills/a/run.sh": "#!/bin/sh\n" });
+    // Set the bit on disk as well as in the index: with core.fileMode=true (Linux) an index-only
+    // change leaves the tree dirty, and the builder rightly refuses a dirty tree.
+    chmodSync(join(root, "skills/a/run.sh"), 0o755);
     git(root, "update-index", "--chmod=+x", "skills/a/run.sh");
     git(root, "commit", "-q", "-m", "exec bit");
     expect(buildRelease(root).ok).toBe(true);
