@@ -69,7 +69,7 @@ A recurring defect (L-326 ×3). The fix runs each checker once per call and keep
 **Acceptance:** ticking a 5-box task in one call finishes under 120 s here, and a checker FAIL still exits non-zero.
 
 ### T5 — Catch a coordinator's guarded write before commit `[size: M · risk: med · class: execution · HITL · J1]`
-Layers: `scripts/lib/record-line.ts` · `evals/run-record-line-fixtures.ts` · `evals/fixtures/record-line/` · `skills/orchestrator/references/coordinator.md`
+Layers: `scripts/lib/record-line.ts` · `evals/run-record-line-fixtures.ts` · `evals/fixtures/record-line/` · `skills/orchestrator/references/coordinator.md` · `scripts/qa-check.sh` · `scripts/lib/check-corpus-refs.ts`
 Depends-on: T4
 Cites: TASK-722 · research loop-audit-2026-11 #1 · L-261 · L-332
 Coordinator writes still redden gates (3 of the last 6 sprints). It reuses the gate's own checkers, with no new one (ADR-053).
@@ -90,7 +90,7 @@ Coordinator writes still redden gates (3 of the last 6 sprints). It reuses the g
 
 - **A1** — C3's three figures can be counted from the S139–S148 Execution Logs by the baseline's rules. *Confirm: T1; any figure
   the logs cannot establish is recorded as inconclusive.*
-- **A2** — The gate already has a checker for each of T5's four classes. *Confirm: T5's G2, before any build.*
+- **A2** — The gate already has a checker for each of T5's four classes. *Settled at G2 (2026-12-12): (a)–(c) are standalone checkers; (d) is an inline gate leg, moved unchanged into its own module by owner ruling.*
 
 ## Execution Log
 

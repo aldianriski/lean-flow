@@ -48,3 +48,26 @@ denominator that does not depend on recorded sightings.
 Before the freeze, promote-check read every Layers token as prose (unbackticked) and T1's WHY as depending on T3. The tokens are
 now backticked and T1's WHY names the recurrence work in words. promote-check: 16 pass, 0 fail.
 G1 and G2 are not yet signed; `gates_signed` is omitted from the frontmatter until both are signed.
+### 2026-12-12 | scope-change | T2/TASK-718 box 1 reads own home as promoted: no
+What broke: box 1 assumes the 98 entries were promoted to a wrong home. The G2 probe shows all 98 were active with promoted: no before the paste (c52496fd: 0 copies before, 98 at it), so they have no promotion home. Impact: box text unchanged; for these entries "its own home" reads as "promoted: no", and the restored lines (with any later sighting carried by hand) count as the restored body under the Negative box. Owner ruling (G2 popup): "Restore as active (Recommended)" for the whole class. G2 re-confirmed.
+
+### 2026-12-12 | scope-change | T3/TASK-719 exercise box evidence is a read-only promote scan
+What broke: the box asks for a recurrence that "shows up at the next promote", and the next real promote comes after this sprint closes. Impact: box text unchanged; it is ticked by a real recurrence of a promoted rule during this sprint, recorded through /insights and listed by running promote's governance scan read-only. If none recurs, T3 parks at this box. Owner ruling (G2 popup): "Accept that reading (Recommended)". G2 re-confirmed.
+
+### 2026-12-12 | scope-change | T5/TASK-722 Layers gain scripts/qa-check.sh and scripts/lib/check-corpus-refs.ts
+What broke: class (d) reuses the gate's corpus related-ref check, which is an inline leg of the gate script, so the precheck can call it only after it moves unchanged into its own module. Impact: T5's Layers gain the gate script and the new module; proof is leg-by-leg identical gate output before and after the move. No new checker (ADR-053: repeated failure, L-261, L-332). Owner ruling (G2 popup): "Allow the move (Recommended)". G2 re-confirmed.
+
+### 2026-12-12 | progress | G1 signed; G2 designs approved for T1 to T5, pending the G2 sign-off
+Owner rulings, verbatim (G2 popup): T2 "Restore as active (Recommended)"; T3 "Accept that reading (Recommended)"; T5 "Allow the move (Recommended)"; G1 "Scope unchanged, G1 ok (Recommended)".
+Designs (full records in the G2 packet; summarised here):
+- T1: rerun Round 4's selector unchanged on S139–S148 (gate headings and bodies, `system verify FAIL` commit subjects; Cost line only where it agrees), written as Round 9. Any missed figure → the coordinator files one backlog task citing C3 (a coordinator write, outside T1's Layers). The Cost-line ruling is cited from TASK-720's Why and this log's promote entry.
+- T2: a scratchpad script restores each of the 98 entries to its lines at c52496fd^ with status active; post-paste additions on L-170, L-098, L-093, L-135, L-129 and L-043 are carried by hand and named in the reviewed diff. Two selectors (pasted-line count 0; per-entry equality with c52496fd^) plus a whole-ledger diff census; the knowledge index is regenerated in the same commit.
+- T3: insights step 3 appends a held/failed sighting to a matched promoted entry; one replaced line in the promote checklist lists recurrences since the last disposition review, asks for a ruling, and lists open re-check lines (format defined by T3; none exist today); a §10 clause; spec 0.21.0 → 0.22.0 (MINOR by §15: a rule added, no checker, no verdict moves). Host-neutral text; Codex review.
+- T4: `record-line tick` takes several box/evidence pairs; tick-box writes all, then runs each checker once and prints every FAIL. Single-pair output unchanged. Timed on this Windows host with load recorded; the fixture asserts each checker's verdict line prints once.
+- T5: `record-line precheck --task TASK-N` runs the gate's existing checkers over the staged tree for classes (a)–(d); (d)'s inline leg moves unchanged into its own module, proven by leg-by-leg identical gate output. Tier G, other (maintainer-only).
+Ownership map (D2) unchanged, plus T5's new Layers tokens, which no other task declares.
+builder-check · T1 · 1 contradictions · 3 questions · settled by coordinator: the miss task is a coordinator write; any missed figure files it; ruling cited from TASK-720 Why
+builder-check · T2 · 2 contradictions · 3 questions · settled: owner ruling restore as active; the six later edits are carried as restored body (scope-change); c52496fd confirmed as the paste (0 then 98)
+builder-check · T3 · 1 contradictions · 3 questions · settled: one replaced checklist line or a citation of the new clause; spec MINOR by §15; owner ruling on the exercise reading (scope-change)
+builder-check · T4 · 1 contradictions · 2 questions · settled: this Windows host with load recorded; fixture asserts one verdict line per checker
+builder-check · T5 · 2 contradictions · 3 questions · settled: precheck takes --task; leg-by-leg gate comparison; owner ruling allows the move (scope-change); tier G other
