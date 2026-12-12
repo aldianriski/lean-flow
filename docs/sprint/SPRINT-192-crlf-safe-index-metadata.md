@@ -4,6 +4,7 @@ slug: crlf-safe-index-metadata
 owner: Maintainer
 last_updated: 2026-12-12
 status: active
+plan_commit: d63dcf58
 update_trigger: sprint execute/close events
 ---
 
