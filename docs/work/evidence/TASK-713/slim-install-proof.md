@@ -54,3 +54,10 @@ Not run on either agent (out of EPIC-027 scope beyond install text).
 
 Codex R1 NOT CLEAR (2 blocking: rollback reused the bad version; T2 Layers lacked TECH-DEBT.md; 4 should-fix in the script),
 all fixed in `ba3561b1`; R2 CLEAR.
+
+## Off-host gate (2026-12-12)
+
+`gate-remote.ts` on `fa6f57cc`: bun test 651 pass, 1 fail ("an executable file keeps its mode"). On Linux
+(`core.fileMode=true`) the fixture's index-only chmod left the tree dirty, so the builder refused it as it should.
+The fixture now sets the bit on disk too (`6e283534`); the script is unchanged. Rerun on `6e283534`:
+**bun test 652 pass, 0 fail · QA-CHECK: 245 pass, 0 fail**, exit 0.
