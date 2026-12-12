@@ -14,7 +14,10 @@ status: current
 
 ---
 
-## [Unreleased]
+## v2.30.1 — the knowledge index keeps metadata from CRLF files (2026-12-12)
+
+**PATCH**: no new skill; the roster stays at 16, and the standard stays spec 0.22.0. Nothing changes for consumers: both
+fixes are in maintainer-only files. SPRINT-192, released on a Codex review of the shipped diff and the off-host gate.
 
 ### Fixed
 - **The knowledge index keeps tags and domains from CRLF files** (SPRINT-192, TASK-717 bug). Root cause: `gen-index.sh` matched
