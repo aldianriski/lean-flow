@@ -1,0 +1,39 @@
+---
+sprint: 190
+slug: case-safe-writes-and-outside-referrers
+owner: Maintainer
+last_updated: 2026-12-12
+status: active
+update_trigger: an Execution Log entry is appended
+---
+
+# SPRINT-190 — Execution Log
+
+> Append-only companion to [`../SPRINT-190-case-safe-writes-and-outside-referrers.md`](../SPRINT-190-case-safe-writes-and-outside-referrers.md). Uncapped by design:
+> this file grows with the work done, which is exactly why it is not inside the Plan's 400-line
+> budget (STANDARD §9). **Never edit a past entry** — correct it with a new one.
+>
+> Rendered at promote, in the same commit as `plan locked`; its first entry is the `promote` entry
+> carrying the signed governance checklist.
+>
+> The Plan is frozen at promote. A mid-sprint pivot that shifts scope is logged here as a
+> `scope-change` entry — what broke · impact · re-confirm G2 — **before** § Plan is edited.
+> Its heading names every `Tn` it changes, and every path the entry names sits in one of those tasks' `Layers:` or `Cites:`.
+
+
+### 2026-12-12 | promote | plan locked, 2 members: TASK-715, TASK-716 (2 plan steps), no epic
+Owner rulings, verbatim. After close: "Commit + promote". Governance: "Retain + row (Recommended)" for the slim-install note; "Retain placement (Recommended)" for L-261; checklist "Sign (Recommended)".
+Promote ran inline in the coordinator session, from the 2.29.1 cache, which matches the repo's 2.29.1.
+Promote governance checklist, signed by the owner by popup:
+- ☑ L-promotion: one candidate with count >= 2 and `promoted: no` (L-255; awk entry parse, a status-active cross-parse agrees). L-255 → retain, no new sighting (pointer line extended: again at SPRINT-190). L-261, promoted, reached count 8 at SPRINT-189's close → placement retained by owner ruling (pointer line records it).
+- ☑ TD aging: 125 open rows (row-header parse; an id-and-status pair parse agrees; 79 low · 25 minor · 13 medium · 8 trivial), none `severity: high`, nothing escalates. Every row but TD-328 (filed at SPRINT-189) is aged and held.
+- ☑ doc-aging, §11 and §2 caps: `check-doc-caps.ts` showed one soft over-cap, the slim-install research note at 164 of 130, cited by CHANGELOG, GUIDE.md and the release builder → a `.cap-dispositions` retain row. Rerun after the governance edits: 110 PASS, no FAIL or WARN, token budget ~10978 of 11021. No TD row is `status: resolved`; CHANGELOG rotation not due.
+- ☑ epic rollup currency: EPIC-025 and EPIC-027 current (`check-epic-archive.ts`).
+- ☑ epic coverage: 2 open conditions (EPIC-025 1, EPIC-027 1), both covered by `next slice:`, 0 uncovered. This sprint advances no epic.
+- ☑ roadmap coverage: none (no roadmap file).
+- ☑ handoff ledger: none live (the 2026-11-16 `live` stub has a `spent` entry with the same path).
+Sprint number: 190, the maximum in use plus one (newest SPRINT-189, archived; filename and `sprint:` frontmatter parses agree).
+Composition: 2 members, no epic, no stream. W1 T1 (TASK-715); T2 (TASK-716) follows T1 on the shared files (D1). Both `state: ready`; sizes M and S, nothing to split. Intake: `/task-decomposer` with the blind decision-tier and Codex draft check (R1 both NOT CLEAR, R2 Codex CLEAR), owner `approve`; filed in ac501678.
+G2 notes: (1) T1: baseline on the unfixed pin first; the mechanism stays inside the skill's tools (`Bash(git *)` only); the plain move without git is checked. (2) T2: whether a hold persists across a re-run.
+Before the freeze, promote-check (layers completeness) read the scratch-repo and adopter paths in both members' Done-when as files this repo touches: TASK-715's seed files and TASK-716's v1 TODO file. They are now labelled as another repo's files (scratch:, adopter:); the wording is otherwise unchanged. T1's WHY names the skill's entry file in words. promote-check: 7 pass, 0 fail.
+G1 and G2 are not yet signed; `gates_signed` is omitted from the frontmatter until both are signed.

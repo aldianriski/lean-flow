@@ -760,7 +760,7 @@ SPRINT-172 made the error both ways. T3's first draft judged 9 must-FAIL fixture
 - seen: 2026-11-16 (SPRINT-180 system verify on `78612591`: a sentence glued after the `governance:low` token of a `consequence ·` line failed `review-depth-consequence-vocab`; split in place in `d6e1568e`, gate then 233/0)
 - seen: 2026-12-12 (SPRINT-189 system verify on `117b1cb1`: the coordinator's box-5 tick note on TASK-713 put the standard's path in backticks; layers completeness 244/1; reworded in prose in `731d16e3`, then 245/0)
 - count: 8
-- **L-261 → promoted: `docs/LEARNINGS.md` § Durable rules › edit-safety** · disposition: merge — into L-257's scope-change line, widened from a scope-change body to every governed field a guard parses (tick evidence, log paths, Plan lines) (SPRINT-149 promote)
+- **L-261 → promoted: `docs/LEARNINGS.md` § Durable rules › edit-safety** · disposition: merge — into L-257's scope-change line, widened from a scope-change body to every governed field a guard parses (tick evidence, log paths, Plan lines) (SPRINT-149 promote) · placement retained at count 8 (owner ruling, SPRINT-190 promote): the miss was a coordinator tick note, and the rule already sits where edit-safety routes
 - related: L-108 (the guard's side) · L-176 (structured fields in a narrative file) · L-251 (run every check that reads a touched file)
 
 ---
@@ -809,7 +809,7 @@ SPRINT-172 made the error both ways. T3's first draft judged 9 must-FAIL fixture
 - seen: 2026-10-25 (SPRINT-142 T2: pre-fix 0 of 3 on each sample version; owner rulings R1 and R2)
 - seen: 2026-11-16 (SPRINT-180 T1 baseline round 2: run 2 fixed code freeze, final sync and TLS termination through the existing infra rule, leaving 5 of 8 unfixed against a pin of 6; the sample was strengthened with seeds the old rule cannot reach, and round 3 left 8 of 8 unfixed)
 - count: 2
-- promoted: no — **retained** (SPRINT-185 promote; again at SPRINT-187, SPRINT-188 and SPRINT-189) · disposition: retain — covered by L-246, L-007 and CLAUDE.md's must-FAIL rule, and no sighting since SPRINT-180; re-open the promotion on a third sighting.
+- promoted: no — **retained** (SPRINT-185 promote; again at SPRINT-187, SPRINT-188, SPRINT-189 and SPRINT-190) · disposition: retain — covered by L-246, L-007 and CLAUDE.md's must-FAIL rule, and no sighting since SPRINT-180; re-open the promotion on a third sighting.
 - related: L-252 (judge a model-driven pass over several runs) · L-246 (a RED that proves nothing about the old code)
 
 ---

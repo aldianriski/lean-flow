@@ -10,6 +10,7 @@ class: execution
 tier: P
 authority: J2
 origin: decomposer
+sprint: SPRINT-190
 state: ready
 depends-on: []
 ---
@@ -37,9 +38,9 @@ docs/research/icm-architect-adaptation.md (Findings, K1 row) · measured 2026-12
 ## Done when
 - [ ] Baseline first: the seeded init run below, on the unfixed pin, is recorded. If it does not lose or twin the file, the task is re-scoped at G2 before any skill edit.
 - [ ] One shared rule covers every mode that creates or relocates a file in an adopter repo, on every host. A target with a case-only variant present counts as existing, and that mode's own existing-file rule applies. init skips the file and lists it under "skipped (pre-existing)". The profile pass adds only missing sections. A relocation is held and listed. The approval popup, plan or report names each hit, so the owner can rule on a case-only rename.
-- [ ] Shown in attended owner runs through a pinned clone (L-284) on this Windows host. The scratch repo is seeded with substantive adopter text in `.claude/context.md`, a root `CONTEXT.md` (a relocation collision with it) and `docs/Product/requirements.md`. init runs the 1d "continue" branch; migrate runs through Apply. Each run lists its reachable hits, and in the same run a truly absent target is still created (control).
+- [ ] Shown in attended owner runs through a pinned clone (L-284) on this Windows host. The scratch repo is seeded with substantive adopter text in `scratch:.claude/context.md`, a root `scratch:CONTEXT.md` (a relocation collision with it) and `scratch:docs/Product/requirements.md`. init runs the 1d "continue" branch; migrate runs through Apply. Each run lists its reachable hits, and in the same run a truly absent target is still created (control).
 - [ ] A headless pinned-clone run of migrate lists the hits in the plan it parks, and writes nothing.
-- [ ] Negative: after all runs, `.claude/context.md` is byte-identical (init leg) and every pre-existing line of the substantive text is present in order (profile-pass leg). No case-only twin of any seeded file exists, and no run reports success having replaced a file.
+- [ ] Negative: after all runs, `scratch:.claude/context.md` is byte-identical (init leg) and every pre-existing line of the substantive text is present in order (profile-pass leg). No case-only twin of any seeded file exists, and no run reports success having replaced a file.
 - [ ] CHANGELOG `[Unreleased]` names the fix.
 
 ## Touches

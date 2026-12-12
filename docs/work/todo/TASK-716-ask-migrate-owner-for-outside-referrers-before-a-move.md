@@ -10,6 +10,7 @@ class: execution
 tier: P
 authority: J2
 origin: decomposer
+sprint: SPRINT-190
 state: ready
 depends-on: []
 ---
@@ -20,7 +21,7 @@ depends-on: []
 migrate greps the old path across the repo after each relocate (`migration-map.md` § Procedure 3). Consumers outside the repo stay invisible to that search: another repo, CI configured elsewhere, a scheduled job, an agent config with a hardcoded path. They break whenever an old path stops resolving (research K2).
 
 ## Done when
-- [ ] migrate's plan asks the owner once per run which consumers outside the repo point at the paths of its plan items. That covers every item after which an old path no longer resolves: relocate, archive, consolidate, split, retire, `TODO.md` removal, evidence-folder moves. An item the owner names is held in place unless the owner approves its move, and an approved move adds an owner-action line to the report naming each outside consumer to update.
+- [ ] migrate's plan asks the owner once per run which consumers outside the repo point at the paths of its plan items. That covers every item after which an old path no longer resolves: relocate, archive, consolidate, split, retire, `adopter:TODO.md` removal, evidence-folder moves. An item the owner names is held in place unless the owner approves its move, and an approved move adds an owner-action line to the report naming each outside consumer to update.
 - [ ] Shown in one attended owner run through a pinned clone (L-284), on a scratch repo copy with two seeded items whose outside consumer the owner names. One stays held, and the other is approved and moves with its owner-action line present.
 - [ ] Negative: items with no named outside consumer relocate exactly as before, with no extra per-item popup. A headless pinned-clone migrate run records the question in its handoff plan with the unblock condition and never assumes "none".
 - [ ] CHANGELOG `[Unreleased]` names the change.
