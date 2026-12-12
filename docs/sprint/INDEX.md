@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-01
+last_updated: 2026-12-12
 update_trigger: A sprint is closed and archived (DOCS_Guide §11)
 status: current
 ---
@@ -204,3 +204,4 @@ One line per archived sprint (newest first); files live in [`archive/`](archive/
 - SPRINT-188 — Front Door: One Pitch, a Short README and a Tagged Release — closed 2026-12-01 · `09f0155d` · 3 members, 13 of 13 DoD · EPIC-027 condition 1: one benefit sentence in the README, manifests and GitHub About; README 592 → 167 lines with GUIDE.md; v2.29.0 the first tagged release
 - SPRINT-189 — Short Path and Slim Install — closed 2026-12-12 · `2ef51e12` · 5 members, 29 of 29 DoD · EPIC-027 conditions 2 and 3: the Quickstart is one short path (4 min 54 s on a code-only repo); a GitHub install is 100 files and 0.8 MB through the `dist` branch, released as v2.29.1
 - SPRINT-190 — Case-Safe Writes and Outside Referrers — closed 2026-12-12 · `d529d68d` · 2 members, 4 of 10 DoD (TASK-715 cancelled on three baselines: the unfixed skill already handled case variants) · migrate asks once which outside consumers point at a path before a move, holding a named item by default
+- SPRINT-191 — Learning-Loop Repair and Guarded Writes — closed 2026-12-12 · `6bcb6308` · 5 members, 23 of 23 DoD · C3 measured as missed (7 of 10 first-run reds), 98 falsely promoted learnings restored, a promoted rule's recurrence re-checked at promote (spec 0.22.0), one-call multi-box ticks, and a pre-commit check of coordinator writes
