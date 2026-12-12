@@ -17,6 +17,10 @@ status: current
 ## [Unreleased]
 
 ### Fixed
+- **The knowledge index keeps tags and domains from CRLF files** (SPRINT-192, TASK-717 bug). Root cause: `gen-index.sh` matched
+  learning headings and `---` frontmatter delimiters against whole lines, so a trailing `\r` hid a CRLF file's metadata, and in a
+  mixed-ending file a body field could overwrite a frontmatter one. Each awk pass now drops one trailing `\r` and keeps any CR
+  inside a line. Maintainer-only script; no consumer runs it.
 - **L-170 is promoted again** (SPRINT-192 promote). v2.30.0's learnings repair reset all 98 entries carrying one pasted pointer, but
   that pointer was L-170's own genuine promotion; the other 97 were the false copies. The repair's count is 139 of 315, not 138.
 

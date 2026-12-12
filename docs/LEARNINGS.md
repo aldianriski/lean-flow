@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-01
+last_updated: 2026-12-12
 update_trigger: A learning confirmed at Sprint Close, or a learning promoted to a durable rule
 status: current
 ---
@@ -146,6 +146,14 @@ A re-test whose key check already scores full marks cannot discriminate on corre
 - **headless-proof-launcher → moved: `docs/LEARNINGS.md` § Durable rules › headless-proof-launcher** · disposition: move-to-reference — no `.claude/CLAUDE.md` or CONTEXT line (both at their caps); flow that hits it: `/orchestrator` G2 of any task whose DoD has a headless consumer proof · learnings: L-293
 
 A worker's nested `claude -p` can be refused by the host's classifier (SPRINT-165 T1: "Create Unsafe Agents", the box left open), and a child's default permissions can block its `Skill` call (SPRINT-180 T1, SPRINT-184 T8). The builder stages the proof only. At G2 name who launches it and how the child gets its tools, and take the owner's approval for each launch. Both are decisions, because no one route holds across hosts: SPRINT-180's classifier refused `--allowedTools` on the child and the owner ruled instead that the prompt name the export's skill folder; SPRINT-184's coordinator ran `--allowedTools Skill Read Glob Grep` with each launch owner-approved in manual mode. A before-run whose `Skill` call was blocked is void, since the model then works by hand (SPRINT-184: the first four before-runs); read the transcript for the call before trusting the run.
+
+---
+
+## L-339 [tags: edit-safety] [status: active]: **One stale path in a `git add` list aborts the whole add, and a precheck run next passes over the partial stage, so read the precheck's staged-file count against the files you meant to commit.** At SPRINT-192 T1's done commit, `record-line move` had already staged the task's rename, so its old `todo/` path no longer existed. A `git add` listing that path with three others failed on `pathspec did not match` and staged none of them. The `precheck` run next printed PASS over "2 staged file(s)", the two left from earlier, while four were meant. The count gave it away; the PASS alone did not.
+- seen: 2026-12-12 (SPRINT-192 T1 coordinator commit; restaged and prechecked again over 4 files before a9ed2a8e)
+- count: 1
+- promoted: no
+- related: edit-safety (c) (read what a command produced, not its status) · L-332 (staging sweeps a sibling's writes) · L-338 (a passing check that saw the wrong input)
 
 ---
 

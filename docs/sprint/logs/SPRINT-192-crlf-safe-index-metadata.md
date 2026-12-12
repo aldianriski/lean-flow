@@ -55,3 +55,7 @@ binary-awk CRLF and mixed (native Windows awk masks it); the LF controls stayed 
 fix: 21 / 0 on Windows; VPS gate at 68c788e8 qa-check 238/0 (the harness PASS read from its log) and bun test 652/0. A new
 inner-CR case covers the Negative box: seeded as `gsub(/\r/)`, exactly its 2 cases reddened; restored hash matched. Self-review
 only (consequence low/low); 3 of 3 boxes ticked, each tick's checkers green.
+
+### 2026-12-12 | close | SPRINT-192 closed: 1 of 1 delivered, 3 of 3 DoD, PLAN_EXHAUSTED; Retro and buckets in the sprint file
+Buckets: Shipped → CHANGELOG [Unreleased] Fixed (TASK-717 with its root cause) · Tech debt → none · Follow-ups → none ·
+Learnings → L-339 (count 1). No handoff entries to reconcile; no epic to roll up.

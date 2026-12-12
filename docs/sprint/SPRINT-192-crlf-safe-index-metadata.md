@@ -3,7 +3,7 @@ sprint: 192
 slug: crlf-safe-index-metadata
 owner: Maintainer
 last_updated: 2026-12-12
-status: active
+status: closed
 plan_commit: d63dcf58
 update_trigger: sprint execute/close events
 ---
@@ -55,15 +55,23 @@ byte-identical.
 
 ## Retro
 
-**Retrieval check** — [at close]
+**Retrieval check** — yes. D1's reproduce-first rule found the bug was real on main (19 / 2) before any fix went in. The
+seeded wrong design (L-007 and the consequential-G seed rule) showed the new inner-CR case can fail, where its first two runs
+had only passed. The memory note to ship seed edits as a script file was followed: a scratchpad TS seed with a match count of 2.
+Edit-safety (c) caught L-339: the precheck's file count, not its PASS, showed the partial stage.
 
-**Cost** — [at close]
+**Cost** — inline in one session, no dispatches. Four local fixture runs (about 1 min each) and one off-host full gate (about 2
+min). Session token totals were not read.
 
 **Worked**
-- [at close]
+- Keeping the dead branch's commit as a patch under `docs/work/evidence/` made the re-file cheap: two of three hunks applied
+  as they stood, and the third conflicted on one import line.
+- T1's binary-awk mode on Windows reproduced a bug this host's native awk hides, so "pass on Windows" meant something.
 
 **Friction**
-- [at close]
+- A `git add` with one renamed-away path staged nothing, and the precheck then passed over 2 of 4 files (L-339).
+- The installed plugin (2.29.1) was behind the repo (2.30.0). The skills used here matched the repo apart from line endings, so
+  nothing changed, but each one needed a diff to know that.
 
 **Pattern candidate**
-- [at close]
+- Read a precheck's staged-file count against the intended set before committing (L-339, count 1).
