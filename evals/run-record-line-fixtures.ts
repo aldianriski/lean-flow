@@ -161,6 +161,53 @@ try {
     check("multi tick: each checker's verdict line printed exactly once", once(r, /^check-sprint-by-reference: \d+ pass, 0 fail$/) && once(r, /^check-layers-completeness: \d+ pass, 0 fail$/), r);
   });
 
+  // TASK-722: `precheck` gives a coordinator write the gate's own finding before it is committed. One must-FAIL per
+  // class, each naming the checker's finding text, and one clean write that passes with exit 0 and no FAIL line.
+  scenario("precheck", () => {
+    const pre = (root: string, subject: string) => writer(root, ["precheck", "TASK-901", "--subject", subject]);
+    const clean = fixture("precheck-clean", true);
+    put(clean, MEMBER, readFileSync(join(clean, MEMBER), "utf8").replace("- [ ] first box", "- [x] first box ✓ checked"));
+    git(clean, "add", MEMBER);
+    const ok = pre(clean, "sprint(901) T1: tick the first box");
+    check("precheck clean: a correct write passes, exit 0, no FAIL", ok.code === 0 && !/^FAIL/m.test(ok.out) && /^record-line precheck: PASS -- TASK-901 as T1/m.test(ok.out), ok.out);
+
+    const a = fixture("precheck-a", true);
+    put(a, MEMBER, readFileSync(join(a, MEMBER), "utf8").replace("- [ ] second box", "- [x] second box ✓ checked `undeclared.md`"));
+    git(a, "add", MEMBER);
+    const ra = pre(a, "sprint(901): tick note");
+    check("precheck (a) record line: a tick note naming an undeclared path gets member-layers-incomplete", ra.code === 1 && /^FAIL  member-layers-incomplete/m.test(ra.out), ra.out);
+
+    const b = fixture("precheck-b", true);
+    put(b, "src/a.ts", "export {};\n");
+    git(b, "add", "src/a.ts");
+    const rb = pre(b, "fix: a change with no sprint subject");
+    check("precheck (b) subject: an unattributed subject gets the gate's attribution finding", rb.code === 1 && /^FAIL  docs\/sprint\/SPRINT-901-fixture\.md layers observed: commit attributable to no task and not coordinator bookkeeping: \(pending\):src\/a\.ts$/m.test(rb.out), rb.out);
+
+    const c = fixture("precheck-c", true);
+    put(c, "src/a.ts", "export {};\n");
+    git(c, "add", "src/a.ts");
+    const rc = pre(c, "sprint(901) T1: touch a file T1 never declared");
+    check("precheck (c) staged file: a file outside the task's Layers gets the gate's layers finding", rc.code === 1 && /^FAIL  docs\/sprint\/SPRINT-901-fixture\.md layers observed: changed by a task that never declared it: T1:src\/a\.ts$/m.test(rc.out), rc.out);
+
+    const d = fixture("precheck-d", true);
+    put(d, "docs/research/note.md", "---\nid: note\ndomain: x\nstatus: current\ntags: [process]\nrelated: [TASK-1]\n---\n# note\n");
+    git(d, "add", "docs/research/note.md");
+    const rd = pre(d, "sprint(901): file a research note");
+    check("precheck (d) corpus ref: a related: id outside the corpus gets the gate's dangling-ref finding", rd.code === 1 && /^FAIL  corpus dangling refs: note\.md:TASK-1$/m.test(rd.out), rd.out);
+
+    // The gate reads a member `Task:` trailer before the subject; precheck mirrors it (review finding, TASK-722).
+    const t = fixture("precheck-trailer", true);
+    put(t, "src/a.ts", "export {};\n");
+    git(t, "add", "src/a.ts");
+    const rt = writer(t, ["precheck", "TASK-901", "--subject", "wip: no sprint subject", "--trailer", "TASK-901"]);
+    check("precheck trailer: a member trailer is checked against its governing Tn's Layers", rt.code === 1 && /^FAIL  docs\/sprint\/SPRINT-901-fixture\.md layers observed: member-out-of-layers: changed by a member outside its governing Tn's Layers: TASK-901\(T1\):src\/a\.ts$/m.test(rt.out), rt.out);
+    const tc = fixture("precheck-trailer-clean", true);
+    put(tc, MEMBER, readFileSync(join(tc, MEMBER), "utf8").replace("- [ ] first box", "- [x] first box ✓ checked"));
+    git(tc, "add", MEMBER);
+    const rtc = writer(tc, ["precheck", "TASK-901", "--subject", "wip: no sprint subject", "--trailer", "TASK-901"]);
+    check("precheck trailer clean: the member's own file under its trailer passes, not UNATTRIBUTED", rtc.code === 0 && !/^FAIL/m.test(rtc.out), rtc.out);
+  });
+
   // Must-FAIL: a multi-box tick whose second box breaks layers completeness exits 1 and prints the FAIL.
   scenario("multi-box tick FAIL stays visible", () => {
     const root = fixture("tick-multi-fail", true);

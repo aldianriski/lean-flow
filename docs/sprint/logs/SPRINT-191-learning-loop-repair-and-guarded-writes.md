@@ -108,3 +108,23 @@ L-108's recurrence from T2's census selector was recorded through the new step (
 it with candidates L-170, L-255 and L-332. Codex review CLEAR, no findings. 7 of 7 boxes ticked in one call.
 Coordinator slip, recorded: while checking prose density, a stray stash command in a shell loop stashed T3's uncommitted edits.
 It was popped back at once; all seven changed files were verified by content, and the stash list is empty.
+### 2026-12-12 | scope-change | T5/TASK-722 Layers gain evals/run-gen-index-locale-fixtures.ts
+What broke: the gate re-run after the move turned one harness red. That fixture lifts the gate's corpus leg as text into a temp repo
+and runs it there; the leg now calls the moved module, which the temp repo does not have, so the leg reports no verdict. Impact:
+the fixture must supply the module the leg calls, which is a file outside T5's declared Layers. Box text unchanged; the gate's
+verdict must still match the baseline once fixed. G2 re-confirmed: same design, one more Layers token.
+
+consequence · T5 · behaviour:material · governance:high
+review · T5 · scoped-reviewer · behaviour:material · governance:high
+
+### 2026-12-12 | progress | T5 done: a coordinator write gets the gate's finding before it is committed
+`record-line precheck TASK-N --subject "<s>" [--trailer TASK-N]` runs the gate's own checks on the staged write: record lines
+(layers-completeness, review-depth), attribution and staged Layers (check-layers-observed's exports, in its path-1 order, trailer
+and sibling skip included), and corpus refs through the new check-corpus-refs.ts, the dangling-ref part of the gate's leg 4 moved
+out unchanged (identical output to the old leg on a seeded corpus). Replayed on today's T4 slip it prints the gate's own finding.
+The gate re-run first caught a regression in this move: the locale harness runs the extracted leg in a temp repo without the
+module. It was fixed under the Layers scope-change above, and the re-run then matched the baseline leg by leg (only T5's
+then-owed review line differed). Scoped review: NOT CLEAR on two Mediums (trailer path not mirrored; no fail-closed fixture).
+Both were fixed in one retry and re-reviewed CLEAR. Accepted Lows: the sibling skip has no fixture (it only skips more); CRLF
+corpus docs and Unicode spaces parse in the module where the old leg skipped them; the fallback order differs only outside git.
+Fixtures: record-line 106/0, locale 13/0; tsc clean. 3 of 3 boxes ticked in one call.

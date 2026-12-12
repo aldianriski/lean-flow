@@ -5,6 +5,7 @@
 // scope-change --log <existing path> --date YYYY-MM-DD --summary "Tn/TASK-N ..."
 // builder-check --log <existing path> --tn Tn --contradictions <count> --questions <count> --settled "..."
 // tick TASK-N <box#> "<evidence>" [<box#> "<evidence>" ...] | move TASK-N <status-folder>
+// precheck TASK-N --subject "<commit subject>" [--trailer TASK-N] (the gate's checks on a coordinator write, before it is committed)
 // Several tick pairs write in one call and run the gate checkers once (TASK-721, L-326).
 // Depth vocabulary: night-run.md Part 4. Line schemas: check-review-depth.sh and
 // check-sprint-by-reference.ts. Exit 2 refuses before writing; tick-box exit 1 means
@@ -13,7 +14,9 @@ import { spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmdirSync, statSync } from "node:fs";
 import { basename, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { FOLDERS, scanBlocks } from "./sprint-members.ts";
+import { FOLDERS, parsePlan, resolveMembersChecked, scanBlocks, sprintNumber } from "./sprint-members.ts";
+import { attribute, commitSprint, covers, isExcludedCommitted, isGovernanceCommit } from "./check-layers-observed.ts";
+import { corpusRefs } from "./check-corpus-refs.ts";
 
 function refuse(field: string, message: string): never {
   throw new Error(`${field}: ${message}`);
@@ -71,14 +74,89 @@ function task(root: string, id: string): string {
   if (!basename(canonical).startsWith(`${id}-`)) refuse("task", `${id} resolves to ${basename(canonical)}`);
   return canonical;
 }
+// precheck TASK-N --subject "<commit subject>": before a coordinator commit lands, run the checks the gate would run on
+// it, with the gate's own rules (TASK-722, L-261, L-332): (a) the sprint's record lines -- check-layers-completeness and
+// check-review-depth.sh, as the gate runs them; (b) the pending subject's attribution and (c) every staged file against
+// the attributed task's Layers -- check-layers-observed's own attribute()/covers()/exclusions; (d) dangling corpus refs --
+// check-corpus-refs.ts, which qa-check.sh also calls. No new rule: each finding is the gate's text. Exit 0 PASS, 1 findings.
+function precheck(root: string, id: string, subject: string, trailer: string): number {
+  const member = task(root, id);
+  const mtext = readFileSync(member, "utf8").replace(/\r\n/g, "\n");
+  const fm = /^sprint:\s*(?:SPRINT-)?0*(\d+)\s*$/m.exec(mtext.split(/^---\s*$/m)[1] ?? "");
+  if (!fm) refuse("task", "member carries no sprint: stamp -- nothing to precheck against");
+  const sprintDir = join(root, "docs", "sprint");
+  const cands = existsSync(sprintDir) ? readdirSync(sprintDir).filter((f) => new RegExp(`^SPRINT-0*${fm[1]}-.*\\.md$`).test(f)) : [];
+  if (cands.length !== 1) refuse("task", `SPRINT-${fm[1]} resolves to ${cands.length} top-level sprint file(s)`);
+  const rel = `docs/sprint/${cands[0]}`;
+  const logRel = `docs/sprint/logs/${cands[0]}`;
+  const findings: string[] = [];
+  const lib = (f: string) => fileURLToPath(new URL(`./${f}`, import.meta.url));
+  const runs: [string, string, string[]][] = [["layers-completeness", process.execPath, ["--no-env-file", lib("check-layers-completeness.ts"), rel]]];
+  if (existsSync(join(root, logRel))) runs.push(["review-depth", "sh", [lib("check-review-depth.sh"), logRel]]);
+  for (const [name, cmd, args] of runs) {
+    const r = spawnSync(cmd, args, { cwd: root, encoding: "utf8" });
+    const fails = `${r.stdout ?? ""}`.split(/\r?\n/).filter((l) => /^FAIL/.test(l));
+    if (r.status !== 0 || r.error) findings.push(...(fails.length > 0 ? fails : [`FAIL  ${name}: exit ${r.status} ${r.error ?? ""}`.trimEnd()]));
+  }
+  const g = spawnSync("git", ["diff", "--cached", "--name-only", "--no-renames"], { cwd: root, encoding: "utf8" }); // both paths of a move, as the gate reads a commit
+  if (g.status !== 0) refuse("staged", "git diff --cached failed");
+  const staged = g.stdout.split(/\r?\n/).filter(Boolean);
+  const plan = parsePlan(readFileSync(join(root, rel), "utf8").replace(/\r\n/g, "\n"));
+  const decls = new Map<string, string[]>();
+  const cites = new Map<string, string[]>();
+  for (const b of plan.blocks) {
+    if (b.carry !== "") decls.set(b.carry, [...(decls.get(b.carry) ?? []), ...b.layers]);
+    if (b.tid !== "" && b.cites.lead.length > 0) cites.set(b.tid, [...(cites.get(b.tid) ?? []), ...b.cites.lead]);
+  }
+  const memberIds = new Set(resolveMembersChecked(root, join(root, rel)).members.map((m) => m.id));
+  const ownsTaskFile = (f: string, ids: readonly string[]) => {
+    const tid = /^docs\/work\/[^/]+\/(TASK-[0-9]+)-[^/]+\.md$/.exec(f)?.[1];
+    return tid !== undefined && memberIds.has(tid) && ids.includes(tid);
+  };
+  // Path 1 of check-layers-observed, in its order: a sibling sprint's subject is skipped; a member `Task:` trailer is
+  // checked against its governing Tn blocks' Layers union; otherwise attribute() decides (trailer passed through).
+  const siblings = new Set<string>();
+  for (const dir of [sprintDir, join(sprintDir, "archive")]) {
+    if (!existsSync(dir)) continue;
+    for (const n of readdirSync(dir)) {
+      const m = /^SPRINT-0*([0-9]+)-.*\.md$/.exec(n);
+      if (m && Number(m[1]) !== Number(fm[1])) siblings.add(String(Number(m[1])));
+    }
+  }
+  const cSprint = commitSprint(subject);
+  const files = staged.filter((f) => !isExcludedCommitted(f));
+  const who = cSprint !== "" && siblings.has(String(Number(cSprint))) ? "SIBLING"
+    : memberIds.has(trailer) ? "TRAILER"
+    : attribute(subject, trailer, () => isGovernanceCommit(staged), sprintNumber(fm[1]!));
+  if (who === "TRAILER") {
+    const gov = [...cites].filter(([, ids]) => ids.includes(trailer)).map(([t]) => t);
+    const toks = gov.flatMap((t) => decls.get(t) ?? []).join(" ");
+    const miss = gov.length === 0 ? [] : files.filter((f) => !covers(toks, f) && !ownsTaskFile(f, [trailer]));
+    if (miss.length > 0) findings.push(`FAIL  ${rel} layers observed: member-out-of-layers: changed by a member outside its governing Tn's Layers:${miss.map((f) => ` ${trailer}(${gov.join("+")}):${f}`).join("")}`);
+  } else if (who === "UNATTRIBUTED" && files.length > 0) {
+    findings.push(`FAIL  ${rel} layers observed: commit attributable to no task and not coordinator bookkeeping:${files.map((f) => ` (pending):${f}`).join("")}`);
+  } else if (who !== "UNATTRIBUTED" && who !== "COORD" && who !== "GOVERNANCE" && who !== "SIBLING") {
+    const toks = (decls.get(who) ?? []).join(" ");
+    const miss = files.filter((f) => !covers(toks, f) && !ownsTaskFile(f, cites.get(who) ?? []));
+    if (miss.length > 0) findings.push(`FAIL  ${rel} layers observed: changed by a task that never declared it:${miss.map((f) => ` ${who}:${f}`).join("")}`);
+  }
+  const refs = corpusRefs(root);
+  if (refs.learnings !== "") findings.push(`FAIL  learnings dangling refs:${refs.learnings}`);
+  if (refs.corpus !== "") findings.push(`FAIL  corpus dangling refs:${refs.corpus}`);
+  for (const f of findings) console.log(f);
+  console.log(findings.length === 0
+    ? `record-line precheck: PASS -- ${id} as ${who}, ${staged.length} staged file(s); record lines, attribution, Layers and corpus refs clean`
+    : `record-line precheck: ${findings.length} finding(s) -- the gate would FAIL this commit; fix before committing`);
+  return findings.length === 0 ? 0 : 1;
+}
 function main(argv: string[]): number {
-  const command = choice("command", argv.shift(), ["consequence", "review", "scope-change", "builder-check", "tick", "move"]);
+  const command = choice("command", argv.shift(), ["consequence", "review", "scope-change", "builder-check", "tick", "move", "precheck"]);
   const fields: Record<string, string[]> = {
     consequence: ["log", "tn", "behaviour", "governance"],
     review: ["log", "tn", "behaviour", "governance", "depth"],
     "scope-change": ["log", "date", "summary"],
     "builder-check": ["log", "tn", "contradictions", "questions", "settled"],
-    tick: [], move: [],
+    tick: [], move: [], precheck: ["subject", "trailer"],
   };
   const options = new Map<string, string>();
   const positional: string[] = [];
@@ -94,6 +172,12 @@ function main(argv: string[]): number {
   }
   const root = real("root", resolve(options.get("root") ?? process.cwd()));
   if (!statSync(root).isDirectory()) refuse("root", "expected a directory");
+  if (command === "precheck") {
+    if (positional.length !== 1 || !/^TASK-\d+$/.test(positional[0]!)) refuse("task", "expected one TASK-N id");
+    const trailer = options.has("trailer") ? value("trailer", options.get("trailer")) : "";
+    if (trailer !== "" && !/^(TASK|T)-?[0-9]+$/.test(trailer)) refuse("trailer", "expected the commit's Task: trailer value (TASK-N)");
+    return precheck(root, positional[0]!, value("subject", options.get("subject")), trailer);
+  }
   if (command === "tick" || command === "move") {
     if (command === "tick" ? positional.length > 3 && positional.length % 2 === 0 : positional.length > 2) refuse("arguments", "unexpected positional input");
     const id = value("task", positional[0]);

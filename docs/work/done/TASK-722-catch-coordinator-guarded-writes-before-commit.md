@@ -24,12 +24,12 @@ gate, S189, S190). Depends on TASK-721, which changes the same writer and tick p
 
 ## Done when
 
-- [ ] Each class below gets the same finding the gate would give, before the commit lands, from the gate's existing checker. No new
+- [x] Each class below gets the same finding the gate would give, before the commit lands, from the gate's existing checker. No new ✓ record-line precheck runs the gate's own checkers before commit: (a) layers-completeness and review-depth, (b) attribution and (c) staged Layers via check-layers-observed's exports (trailer path and sibling skip mirrored), (d) corpus refs via check-corpus-refs.ts, moved out of the gate leg; no new checker
       checker. (a) Record lines the coordinator writes, including tick notes and Log entries that carry path-shaped tokens (L-261).
       (b) A commit subject that sprint attribution would read as UNATTRIBUTED. (c) A staged file outside the task's `Layers:` (the
       S186 staging slip, L-332). (d) A corpus `related:` value the gate's corpus check would reject (the SPRINT-181 Retro failure).
-- [ ] One retained must-FAIL fixture per class reddens with the checker's named finding; one run on a real sprint artifact.
-- [ ] Negative: a correct coordinator write passes with no extra prompt, and the gate's own verdict is unchanged.
+- [x] One retained must-FAIL fixture per class reddens with the checker's named finding; one run on a real sprint artifact. ✓ one retained must-FAIL per class with the gate's exact text, plus trailer cases (record-line fixtures 106/0); real run on SPRINT-191 replays the T4 slip as the gate's own finding
+- [x] Negative: a correct coordinator write passes with no extra prompt, and the gate's own verdict is unchanged. ✓ clean write passes with exit 0 and one PASS line; gate re-run matches the baseline leg by leg (only T5's then-owed review line differed); module and old leg identical on a seeded corpus; fail-closed fixture
 
 ## Touches
 

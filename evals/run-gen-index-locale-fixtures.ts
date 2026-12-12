@@ -286,6 +286,9 @@ for (const tracked of [true, false]) {
     const start = qa.indexOf("corpus_files=$(");
     const end = qa.indexOf("# --- 5.", start);
     if (start < 0 || end < 0) throw new Error("QA corpus boundaries missing");
+    // The leg's dangling-ref check runs scripts/lib/check-corpus-refs.ts (moved out of the leg, SPRINT-191 T5): supply it.
+    mkdirSync(join(dir, "scripts/lib"), { recursive: true });
+    cpSync(fileURLToPath(new URL("../scripts/lib/check-corpus-refs.ts", import.meta.url)), join(dir, "scripts/lib/check-corpus-refs.ts"));
     writeFileSync(join(dir, "corpus.sh"), 'ok() { echo "PASS $*"; }; bad() { echo "FAIL $*"; };\n' + qa.slice(start, end));
     const run = sh(["corpus.sh"], { cwd: dir });
     const mode = tracked ? "tracked" : "fallback";
@@ -294,6 +297,11 @@ for (const tracked of [true, false]) {
       "topic metadata and dangling refs checked; topic id resolves from flat consumer");
     report(`topic-corpus-exclusions-${mode}`, run.code === 0 &&
       !/storm\.md|logs\.md|archive\.md/.test(run.stdout), "logs, archive and id-less skill excluded");
+    // Fail closed (TASK-722): with the module absent the leg must FAIL with no verdict, never read as a PASS.
+    rmSync(join(dir, "scripts/lib/check-corpus-refs.ts"));
+    const gone = sh(["corpus.sh"], { cwd: dir });
+    report(`corpus-refs-fail-closed-${mode}`, /^FAIL corpus refs: check-corpus-refs\.ts gave no verdict/m.test(gone.stdout) &&
+      !/^PASS corpus refs resolve/m.test(gone.stdout), "a missing module is a FAIL, never a silent PASS");
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

@@ -624,10 +624,9 @@ corpus_files=$(git ls-files -- docs/adr docs/research 2>/dev/null | grep -E '^do
 [ -n "$corpus_files" ] || corpus_files=$(ls docs/adr/ADR-*.md docs/research/*.md docs/research/*/*.md 2>/dev/null | grep -Ev '^docs/research/(logs|archive)/')
 
 # ONE awk read per corpus file (id/domain/status/tags/reftoks together, not one `fmv` call each) into
-# a tab-separated cache; the resids used to build the id universe fall out of the SAME pass instead of
-# a second walk. reftoks bracket-parsing (`related: [L-042, L-100]` -> "L-042 L-100") is done inside
+# a tab-separated cache for the metadata check (the id universe and dangling refs moved to
+# scripts/lib/check-corpus-refs.ts, SPRINT-191 T5). reftoks bracket-parsing (`related: [L-042, L-100]` -> "L-042 L-100") is done inside
 # awk rather than piped through `grep -oE | tr | tr`, for the same reason.
-resids=""
 corpus_cache=""
 for f in $corpus_files; do
   [ -f "$f" ] || continue
@@ -657,27 +656,24 @@ EOF
   # Direct topic docs carry an id; copied skill folders (e.g. storm/) are not research.
   # Inspect the raw first field: read's whitespace IFS would collapse an empty id column.
   case "$f" in docs/research/*/*.md) [ -n "${row%%	*}" ] || continue ;; esac
-  case "$f" in */research/*) [ -n "$c_id" ] && resids="$resids
-$c_id" ;; esac
   corpus_cache="$corpus_cache$b	$c_id	$c_dom	$c_st	$c_tg	$c_reftoks
 "
 done
 
-# id universe (everything a related/supersedes ref may point at)
-lids=$(grep -oE '^## L-[0-9]+' docs/LEARNINGS.md 2>/dev/null | grep -oE 'L-[0-9]+' | sort -u)
-adrids=$(printf '%s\n' $corpus_files | grep '/adr/' | grep -oE 'ADR-[0-9]+' | sort -u)
-resids=$(printf '%s\n' "$resids" | sort -u)
-allids=$(printf '%s\n%s\n%s\n' "$lids" "$adrids" "$resids" | sort -u | grep -v '^$')
+# Dangling related/supersedes refs (learnings + ADR/research corpus): scripts/lib/check-corpus-refs.ts, moved
+# unchanged out of this leg (SPRINT-191 T5, TASK-722) so `record-line precheck` can run the same check before a
+# commit. A crash or a missing verdict line is a FAIL, never a silent PASS.
+cr_out=$(bun --no-env-file scripts/lib/check-corpus-refs.ts . 2>&1); cr_code=$?
+cr_learnings=$(printf '%s\n' "$cr_out" | sed -n 's/^learnings	//p')
+cr_corpus=$(printf '%s\n' "$cr_out" | sed -n 's/^corpus	//p')
+cr_ok=1
+{ [ "$cr_code" -eq 0 ] && printf '%s\n' "$cr_out" | grep -q '^learnings	' && printf '%s\n' "$cr_out" | grep -q '^corpus	'; } || cr_ok=0
 
 # 4a. LEARNINGS in-file refs + metadata shape (unchanged rules; one awk pass each, not one spawn/id)
 if [ -f docs/LEARNINGS.md ]; then
-  refs=$(grep -iE '^- (related|supersedes|superseded-by):' docs/LEARNINGS.md | grep -oE '(L|ADR)-[0-9]+' | sort -u)
-  dangling=$(printf '%s\n' "$refs" | awk -v allids="$allids" '
-    BEGIN{n=split(allids,a,"\n"); for(i=1;i<=n;i++) if(a[i]!="") idset[a[i]]=1}
-    $0!="" && !($0 in idset) {printf " %s", $0}
-  ')
-  if [ -z "$dangling" ]; then ok "learnings refs resolve (no dangling related/supersedes)"
-  else bad "learnings dangling refs:$dangling"; fi
+  if [ "$cr_ok" -eq 0 ]; then bad "learnings refs: check-corpus-refs.ts gave no verdict (exit $cr_code)"
+  elif [ -z "$cr_learnings" ]; then ok "learnings refs resolve (no dangling related/supersedes)"
+  else bad "learnings dangling refs:$cr_learnings"; fi
 
   KNOWN=$(grep -E '^TAGS=' scripts/gen-index.sh 2>/dev/null | sed -E 's/^TAGS="?([^"]*)"?/\1/')
   badmeta=$(awk -v known="$KNOWN" '
@@ -715,9 +711,8 @@ fi
 KNOWN_TAGS=$(grep -E '^TAGS=' scripts/gen-index.sh 2>/dev/null | sed -E 's/^TAGS="?([^"]*)"?/\1/')
 KNOWN_DOMAINS=$(grep -E '^DOMAINS=' scripts/gen-index.sh 2>/dev/null | sed -E 's/^DOMAINS="?([^"]*)"?/\1/')
 KNOWN_STATUS="accepted current superseded deprecated"
-c4b_result=$(printf '%s' "$corpus_cache" | awk -F'\t' -v allids="$allids" -v ktags="$KNOWN_TAGS" -v kdoms="$KNOWN_DOMAINS" -v kstat="$KNOWN_STATUS" '
+c4b_result=$(printf '%s' "$corpus_cache" | awk -F'\t' -v ktags="$KNOWN_TAGS" -v kdoms="$KNOWN_DOMAINS" -v kstat="$KNOWN_STATUS" '
   BEGIN{
-    n=split(allids,a,"\n"); for(i=1;i<=n;i++) if(a[i]!="") idset[a[i]]=1
     n=split(ktags,ta," ");  for(i=1;i<=n;i++) if(ta[i]!="") tagset[ta[i]]=1
     n=split(kdoms,da," ");  for(i=1;i<=n;i++) if(da[i]!="") domset[da[i]]=1
     n=split(kstat,sa," ");  for(i=1;i<=n;i++) if(sa[i]!="") statset[sa[i]]=1
@@ -725,8 +720,6 @@ c4b_result=$(printf '%s' "$corpus_cache" | awk -F'\t' -v allids="$allids" -v kta
   NF==0 {next}
   {
     b=$1; id=$2; dom=$3; st=$4; tgraw=$5; reftoks=$6
-    m=split(reftoks, rt, " ")
-    for(i=1;i<=m;i++){ r=rt[i]; if(r!="" && !(r in idset)) print "DANG\t" b ":" r }
     if (id=="")  print "META\t" b "(id)"
     if (dom=="") print "META\t" b "(domain)"
     if (st=="")  print "META\t" b "(status)"
@@ -738,7 +731,7 @@ c4b_result=$(printf '%s' "$corpus_cache" | awk -F'\t' -v allids="$allids" -v kta
     if (st!=""  && !(st  in statset)) print "META\t" b "(status:" st ")"
   }
 ')
-cdang=""; cmeta=""
+cmeta=""
 saved_ifs7=$IFS
 IFS='
 '
@@ -747,15 +740,15 @@ for rline in $c4b_result; do
   [ -n "$rline" ] || { IFS='
 '; continue; }
   case "$rline" in
-    DANG*) cdang="$cdang ${rline#DANG	}" ;;
     META*) cmeta="$cmeta ${rline#META	}" ;;
   esac
   IFS='
 '
 done
 IFS=$saved_ifs7
-if [ -z "$cdang" ]; then ok "corpus refs resolve (ADR/research related/supersedes)"
-else bad "corpus dangling refs:$cdang"; fi
+if [ "$cr_ok" -eq 0 ]; then bad "corpus refs: check-corpus-refs.ts gave no verdict (exit $cr_code)"
+elif [ -z "$cr_corpus" ]; then ok "corpus refs resolve (ADR/research related/supersedes)"
+else bad "corpus dangling refs:$cr_corpus"; fi
 if [ -z "$cmeta" ]; then ok "corpus metadata complete (id+tags+domain+status, known vocab)"
 else bad "corpus metadata:$cmeta"; fi
 

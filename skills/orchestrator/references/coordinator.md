@@ -81,6 +81,8 @@ The coordinator owns each named shared file, so a lane never edits one on its ow
 - The lane sends all of one task's shared-file hunks or a diff in one message to the coordinator and does not stage them yet.
 - The coordinator answers with one approval message per task batch, optionally after a review subagent reads the diff first.
 - The lane then stages per hunk (`git add -p`) and reads `git diff --cached` before it commits.
+- Before committing its own write (a record line, a status move, a Log entry), the coordinator runs the host's pre-commit
+  check where provided (lean-flow's own: `record-line.ts precheck TASK-N --subject "<subject>"`), so the gate's finding comes first.
 - A cherry-pick that turns out to be a whole-branch merge is backed out and logged in the coordinator's active sprint
   Execution Log.
 

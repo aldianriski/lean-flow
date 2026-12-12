@@ -70,7 +70,7 @@ A recurring defect (L-326 ×3). The fix runs each checker once per call and keep
 **Acceptance:** ticking a 5-box task in one call finishes under 120 s here, and a checker FAIL still exits non-zero.
 
 ### T5 — Catch a coordinator's guarded write before commit `[size: M · risk: med · class: execution · HITL · J1]`
-Layers: `scripts/lib/record-line.ts` · `evals/run-record-line-fixtures.ts` · `evals/fixtures/record-line/` · `skills/orchestrator/references/coordinator.md` · `scripts/qa-check.sh` · `scripts/lib/check-corpus-refs.ts`
+Layers: `scripts/lib/record-line.ts` · `evals/run-record-line-fixtures.ts` · `evals/fixtures/record-line/` · `skills/orchestrator/references/coordinator.md` · `scripts/qa-check.sh` · `scripts/lib/check-corpus-refs.ts` · `evals/run-gen-index-locale-fixtures.ts`
 Depends-on: T4
 Cites: TASK-722 · research loop-audit-2026-11 #1 · L-261 · L-332
 Coordinator writes still redden gates (3 of the last 6 sprints). It reuses the gate's own checkers, with no new one (ADR-053).
