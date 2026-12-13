@@ -20,6 +20,11 @@ status: current
 - **L-255 is promoted** (SPRINT-193 promote): a retained fixture or sample is first run red on the unchanged code, and its tick
   shows that run. It had sat unpromoted at count 2 through eight promotes under `disposition: retain`, which names where a
   promoted rule stays, not a deferral. Maintainer-only (`.claude/CLAUDE.md`); TASK-736 fixes the promote review that let it slip.
+- **`/release-patch` says "prepared, not published"** (SPRINT-193 T5, TASK-729). With a deployment runbook, its push gate now
+  points to the runbook's release section in its order and names its Verify section, both by the runbook's own headings, instead of printing one
+  single-branch push. Without a runbook the push command is the same, plus a status line saying publishing is your step. Its
+  CHANGELOG entry no longer calls the prepared version released. lean-flow's 2.30.0 and 2.30.1 reached `main` while the
+  `dist` branch installs read stayed at 2.29.1, because the old gate's one push line was followed and the runbook was not.
 
 ## v2.30.1 — the knowledge index keeps metadata from CRLF files (2026-12-12)
 

@@ -42,18 +42,20 @@ First match wins. Priority: plugin > npm > python > cargo > go > flat.
 2. **Mode detect** — run the cascade; save the mode + manifest path(s). No manifest → **changelog-only mode** (below); do not exit.
 3. **PATCH bump** — increment the patch digit per mode. Plugin: derive the lockstep set, verify every file agrees, then bump all together. Single-manifest modes: read → bump → write. Go: prompt for the tag string.
 3b. **Sibling references** — `git grep -nF '<old>'` (tracked text files); list the hits and bump every one that states the **current** version and that the project lints or displays (README footer/badge, a sibling manifest). Never CHANGELOG history, never another project's version. Report each in `[siblings]`.
-4. **CHANGELOG entry** — detect root `CHANGELOG.md` (canonical placement, STANDARD §2, ADR-012), else legacy `docs/CHANGELOG.md` / `CHANGES.md` / `HISTORY.md` (default root `CHANGELOG.md`). Prepend a new block matching the file's existing entry shape; if empty/missing, use Keep-a-Changelog format.
+4. **CHANGELOG entry** — detect root `CHANGELOG.md` (canonical placement, STANDARD §2, ADR-012), else legacy `docs/CHANGELOG.md` / `CHANGES.md` / `HISTORY.md` (default root `CHANGELOG.md`). Prepend a new block matching the file's existing entry shape; if empty/missing, use Keep-a-Changelog format. The entry describes the version as prepared and never says "released": it is published only when the push gate's steps are done.
    **Then pass the entry's prose through `/humanizer` embedded mode** (humanizer skill's `references/embedded.md`; format `markdown`; voice sample = the file's latest existing entry)
    — never changed: version strings and lines, headings, `[bump]` / version-label lines, the entry's structure. A failed pass writes the original entry plus the contract's one-line notice; it never blocks the release.
 5. **Stale-doc clear** — any doc with `last_updated:` frontmatter that appears in the diff → bump it to today (`yyyy-MM-dd`).
-6. **HARD STOP — push gate** — emit the message below and exit (if `docs/deployment/deployment-guide.md` exists — legacy `docs/DEPLOY.md` still matched — point to it for the push / deploy / verify / rollback steps). **This skill never invokes `git push`.**
+6. **HARD STOP — push gate** — emit the message below and exit. **This skill never invokes `git push`.** The version is prepared, not published. When a deployment runbook exists (`docs/deployment/deployment-guide.md`; legacy `docs/DEPLOY.md` still matched), the manual step is the runbook's release section, never a single-branch push: its order can differ (a release branch before `main`, then a tag). The gate names that section and the `## Verify…` section by the runbook's own headings (the bundled template's release section is `## Deploy flow`). With no runbook the push command stays as below and publishing is the owner's step.
 
 ```
 === READY TO PUSH ===
+Status:  prepared, not published
 Mode:    <plugin|npm|python|cargo|go|flat>
 Version: <old> → <new>
-Run manually: git push origin <branch>
-Deploy steps: docs/deployment/deployment-guide.md (push · verify; rollback → docs/deployment/rollback-guide.md — owned there, if present)
+Run manually: <runbook> § <its release-section heading>, in its order (with a runbook) · git push origin <branch> (without one)
+Verify:  <runbook> § <its ## Verify… heading> (with a runbook) · publishing and its check are your step (without one)
+Rollback: docs/deployment/rollback-guide.md (if present)
 =====================
 ```
 
@@ -67,7 +69,7 @@ Deploy steps: docs/deployment/deployment-guide.md (push · verify; rollback → 
 [siblings]  <file:line bumped, or none>
 [changelog] entry prepended for v2.3.1
 [stale]     <N> docs touched; last_updated bumped
-[push]      HARD STOP — manual git push required
+[push]      HARD STOP — prepared, not published; publish per the push gate
 ======================
 ```
 
