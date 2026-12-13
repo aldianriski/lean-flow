@@ -119,9 +119,12 @@ check("not-run: engine output with no PASS/FAIL row", render(fnReal, "usage: som
 // ---------- the line is not a verdict and the verdict stays last ----------
 const L = render(fnReal, seed(3));
 check("line matches neither VERDICT_RE nor TRUNCATED_RE", !VERDICT_RE.test(L) && !TRUNCATED_RE.test(L) && !TRUNCATED_RE.test(NOT_RUN), L);
+// TASK-728: the verdict is now followed by its run-id print (qa-verdict binds the verdict to the run through it), and by
+// nothing else before the exit, so no other output can land between the run's own verdict and its binding.
 const tail = REAL.trimEnd().split("\n");
-const pv = tail[tail.length - 2] ?? "";
-check("verdict print is the last statement but the exit", pv.startsWith("printf 'QA-CHECK: %s pass, %s fail") && pv.includes('"$pass" "$fail"'), tail.slice(-2).join(" | "));
+const pv = tail[tail.length - 3] ?? "";
+const rl = tail[tail.length - 2] ?? "";
+check("verdict print is followed only by its run-id print and the exit", pv.startsWith("printf 'QA-CHECK: %s pass, %s fail") && pv.includes('"$pass" "$fail"') && rl === `[ -z "$qa_run_id" ] || printf 'QA-CHECK-RUN: %s\\n' "$qa_run_id"`, tail.slice(-3).join(" | "));
 
 console.log(`\nconformance-line fixtures: ${pass} pass, ${fail} fail`);
 process.exit(fail === 0 ? 0 : 1);

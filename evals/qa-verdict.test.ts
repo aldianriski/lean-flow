@@ -70,7 +70,7 @@ describe("judgeOutput -- per-run binding (TASK-728)", () => {
       ["PASS x\n", "no QA-CHECK line"],
       ["QA-CHECK: 5 pass, 1 fail\n", "ordinary red gate"],
       ["QA-CHECK: TRUNCATED at leg 2 after 9s against a 5s budget -- 2 item(s) UNRUN\nQA-CHECK: 5 pass, 1 fail\n", "2 check(s) NEVER RAN"],
-    ]) {
+    ] as [string, string][]) {
       const r = await runAndJudge("sh", ["-c", `printf '${sample}'; ${RUN_LINE}; exit 1`]);
       expect(r.ok).toBe(false);
       expect(r.reason).toContain(reason);
