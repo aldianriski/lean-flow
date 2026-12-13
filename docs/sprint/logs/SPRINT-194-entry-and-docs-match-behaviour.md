@@ -46,3 +46,31 @@ decomposer`, intake reviewed with Sprint A's batch, so G1 takes the fast-path co
 G2 notes: (1) D1's shared-file order; (2) T2 and T6 add no net line to a SKILL.md at its cap (A1); (3) T6's census is
 taken at execution and cross-checked by a second selector; (4) T3's 54afb06d exercise reads that commit's tree.
 G1 and G2 are not yet signed; `gates_signed` is omitted from the frontmatter until both are signed.
+### 2026-12-13 | progress | G1 and G2 signed for T1 to T6; built inline, Codex reviews T2 to T6
+Owner rulings, verbatim (popups): T5 "Hold it (Recommended)"; build route "Inline + Codex review (Recommended)"; gates
+"Sign and build (Recommended)". G1 took the fast path: all six members are origin decomposer and their scope is unchanged
+since the intake approval.
+Designs (full records in the G2 packet; summarised here):
+- T1: the maintainer prerequisites list git, POSIX sh, Bun at the engines version, and `bun install --frozen-lockfile`
+  (TypeScript 7's native type checker, so no Node); validate adds `bun run gate` and `bun test`; SECURITY.md's dependency
+  pair is rewritten whole. Box 2 runs on a fresh clone on the off-host gate machine.
+- T2: orchestrator's no-tracked-task line names its one exception by pointer, no net line; mode-choice.md gains the rule:
+  only under a named quick, attended, on a repo with neither docs/work nor TODO.md, one low-risk S task the owner picks in
+  a popup that states size and risk; G1 only, recorded in the commit body; README narrowed to match; TD-328 resolved.
+- T3: prime's Next follows one precedence, first rung fires; the all-blocked rung emits one line in the frozen form and
+  never names /triage; prime reads the declared state and never re-derives it.
+- T4: a blocked task joins only when a predecessor task joins, every other open predecessor joins, and no blocked-by
+  condition stays open (open while the task reads `state: blocked`); a cancelled predecessor is re-assessed.
+- T5: one batch question; an unanswered or unknown path is reported unknown and held, like a critical one, until the owner
+  confirms it clear; a critical reader holds its path until a confirmed transition; a v1 conversion pauses on an
+  unresolved critical TODO.md reader; an all-clear answer still takes one question.
+- T6: census at execution after T2 (78 open low rows expected), a scripted rewrite with a match count, word-diff proof;
+  the close line names the vocabulary, on a shorter existing line if the density ratchet trips.
+Shared files (D1): CHANGELOG.md T2 to T6 in order; TECH-DEBT.md T2 before T6. Consequence lines are written at each task's
+review.
+builder-check · T1 · 1 contradictions · 1 questions · by coordinator: SECURITY.md pair rewritten whole; no-Node is a judgment from the native tsc
+builder-check · T2 · 0 contradictions · 2 questions · by coordinator: offered only under a named quick, popup states size and risk; no other text offers it
+builder-check · T3 · 2 contradictions · 1 questions · by coordinator: one line in the frozen form; rung 1 needs an open member; declared state only
+builder-check · T4 · 1 contradictions · 1 questions · by coordinator: blocked-by open while state blocked; a fixture isolates (c)
+builder-check · T5 · 1 contradictions · 0 questions · owner ruling: an unknown path is held
+builder-check · T6 · 0 contradictions · 2 questions · by coordinator: census after T2, 78 open low rows; resolved rows untouched
