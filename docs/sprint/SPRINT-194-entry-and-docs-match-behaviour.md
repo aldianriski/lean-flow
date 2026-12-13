@@ -56,7 +56,7 @@ The orchestrator SKILL.md is at its cap, so the rule's detail lives in mode-choi
 untracked one-off with G1 in its commit message; any other repo or request is never offered it.
 
 ### T3 — Make prime say "no ready work" for groomed, blocked backlogs `[size: S · risk: low · class: execution · HITL · J1]`
-Layers: `skills/prime/SKILL.md` · `CHANGELOG.md` · `skills/flow/SKILL.md`
+Layers: `skills/prime/SKILL.md` · `CHANGELOG.md` · `skills/flow/SKILL.md` · `skills/orchestrator/references/night-run.md`
 Depends-on: none
 Cites: TASK-732
 Prime answered /triage right after a triage pass because "nothing ready" did not separate ungroomed from blocked work.

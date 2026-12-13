@@ -153,3 +153,8 @@ What broke: Codex R1 found `skills/lean-doc-generator/SKILL.md`'s lifecycle row 
 blocker joins" and `skills/triage/SKILL.md` treating a cancelled dependency as satisfied. Impact: the row points to the
 reference's rule, and triage re-assesses a cancelled dependency; no criterion changes. T4 edits the generator skill after
 T6's committed edit. Owner ruling above; G2 re-confirmed.
+### 2026-12-13 | scope-change | T3/TASK-732 Layers gain the night-run reference
+What broke: the Codex re-check of the sibling fixes cleared T2 and T4 and found `skills/orchestrator/references/night-run.md`'s
+entry table sending a backlog with nothing ready to /triage, so a night run on a groomed, all-blocked backlog re-grooms it.
+A census of every routing line that sends unready work to /triage finds no other. Owner ruling (popup): "Fix under
+scope-change (Recommended)". Impact: one table row; no criterion changes. G2 re-confirmed.
