@@ -79,7 +79,8 @@ drifts from `priority:`. The backlog's order is computed each time:
 2. **Topological over `depends-on:`** — a task never precedes a blocker still in the backlog. A
    lower-priority blocker is pulled forward: it sorts at the highest priority of anything waiting on
    it, directly or transitively (its own `priority:` is not rewritten). A dependency in
-   `done/` or `cancel/` is satisfied; one in `todo/`–`review/` is in flight (the task stays `blocked`).
+   `done/` is satisfied; one in `cancel/` is re-assessed, never assumed delivered (the task stays `blocked` until you rule
+   whether it still needs that work); one in `todo/`–`review/` is in flight (the task stays `blocked`).
 3. **Task id** — numeric, as the final tie-break (`TASK-99` before `TASK-100`).
 
 A `depends-on` cycle is a finding — report its ids; never break it silently.
