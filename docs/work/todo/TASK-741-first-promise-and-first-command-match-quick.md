@@ -34,7 +34,8 @@ owner's to change.
       and INSTALL's per-host notes describe the README examples correctly.
 - [ ] The opening says small fixes get scope approval, the proving check and a local commit, and larger ones a design
       approval and a task record; nothing promises a design gate on quick.
-- [ ] Negative: a census of the old line finds zero copies outside CHANGELOG and archives, and TASK-740's TODO.md note
+- [ ] Negative: a census of the old line finds zero copies outside CHANGELOG and archives (`docs/work/done/` and
+      `docs/work/evidence/` count as archives, owner ruling G2 2026-12-13), and TASK-740's TODO.md note
       survives the rewrite.
 
 ## Touches

@@ -40,7 +40,7 @@ disagrees) · docs/work/evidence/TASK-739/ · CHANGELOG.md
 
 ## Assumes
 
-- prime SKILL.md (132 lines) stays within its ~140 cap together with TASK-740, which edits it next.
+- **settled (G2 2026-12-13):** `wc -l` = 132 at G2; T3 adds at most 2 net lines, leaving T4 room. prime SKILL.md (132 lines) stays within its ~140 cap together with TASK-740, which edits it next.
 
 ## Tracker
 

@@ -45,7 +45,7 @@ examples/second-session/TRY-IT.md · CHANGELOG.md
 
 ## Assumes
 
-- DeepSeek Harness's skills folder (`~/.agents/skills` or `~/.dsh/skills`) comes from unofficial sources and is confirmed
+- **settled (G2 2026-12-13):** INSTALL names both candidates marked unconfirmed; TASK-744's observed run decides and fixes the line. The manifest path stays `.antigravity-plugin/plugin.json` until this task's build reads Antigravity's docs (unreachable at G2) and cites them; a different path is logged as a scope-change first. DeepSeek Harness's skills folder (`~/.agents/skills` or `~/.dsh/skills`) comes from unofficial sources and is confirmed
   in TASK-744's run; if DeepSeek documents a plugin manifest by G2, G2 may add one.
 - Fact: the dist build ships only `.claude-plugin/plugin.json` today (`SHIP_FILES`), so each host's install branch is
   stated, not assumed.

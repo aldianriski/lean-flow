@@ -43,3 +43,48 @@ G1 and G2 are not yet signed; `gates_signed` is omitted from the frontmatter unt
 ### 2026-12-13 | handoff | start SPRINT-195: batch G1/G2 sweep, then T1 onward
 handoff-status: live
 handoff-path: C:\Users\HYPE AMD\AppData\Local\Temp\handoff-sprint-195-start.md
+### 2026-12-13 | scope-change | T2/TASK-738 census exclusions and Layers: what broke: the frozen Kimi census also hits historical records outside its exclusion list (ADR-018, docs/changelog/CHANGELOG-1.29.0/1.30.0/2.0.0, EPIC-028, docs/product/governance-roadmap-2026-2027.md, LEARNINGS L-180, TASK-738's own file) and one live durable rule (docs/LEARNINGS.md:116, 'All FOUR versioned manifests ... .kimi-plugin'). Impact: DoD 1 cannot pass as written. Owner ruling (G2 popup 2026-12-13): historical records join the exclusion list; T2 rewrites LEARNINGS:116 to drop Kimi and point at the grep derivation, so docs/LEARNINGS.md joins T2's Layers. G2 re-confirmed in this sweep.
+### 2026-12-13 | scope-change | T5/TASK-741 old-line census exclusions: what broke: the old pitch line also survives in docs/work/done/TASK-707 and docs/work/evidence/TASK-708, historical records outside 'CHANGELOG and archives'. Impact: the Negative box cannot pass without rewriting history. Owner ruling (G2 popup 2026-12-13, same ruling as T2): docs/work/done/ and docs/work/evidence/ count as archives for this census. G2 re-confirmed in this sweep.
+### 2026-12-13 | scope-change | T6/TASK-742 Layers: what broke: bun test discovers *.test.mjs anywhere (G2 probe on Bun 1.3.14: a stray test runs without [test] pathIgnorePatterns and is skipped with it), so the Negative box needs bunfig.toml; examples/ is a new top-level dir and docs/architecture/overview.md § Directory structure is the only map. Impact: Layers gain bunfig.toml and docs/architecture/overview.md (overview order T2, T6, T7). DoD unchanged. G2 re-confirmed in this sweep.
+
+### 2026-12-13 | progress | G1 and G2 signed for T1 to T8; hybrid build, PATCH release
+Owner rulings, verbatim (popups): G1 "Unchanged, sign G1 (Recommended)"; release kind (D3) "PATCH (Recommended)"; build
+route "Hybrid (Recommended)"; census Done-when "Exclude history, fix live rule (Recommended)"; gates "Sign and build
+(Recommended)". G1 took the fast path: all eight members are origin decomposer and their scope is unchanged since the
+intake approval. Build route: Codex builds T1, T2, T6 and T7 in worktrees and Claude reviews; Claude builds T3, T4 and T5
+inline and Codex reviews T3 and T4 (sprint D2); T8 runs with the owner. Wave 1: T1 and T2 in parallel, T3 inline.
+Capability facts at G2: Codex CLI logged in; `gh` not authenticated (keyring login failed), an owner action before T5's
+About box; antigravity.google unreachable (fetch refused, curl timed out), so T7 re-reads the docs at build; `agy` and
+DeepSeek Harness absent on this host (owner action for T8). Sprint A1: `wc -l` orchestrator 140, prime 132; A2 and A3 at
+T7, T8 and each tick.
+Designs (full records in the G2 packet; summarised here):
+- T1: fixtures first (typo, empty, duplicate), red on the unchanged writer; then the review's patch (applies at HEAD); a
+  well-formed stamp is the key `sprint:` with `SPRINT-NNN` or digits, any other `sprint` key line is refused; a bare-digit
+  resolve fixture if none exists; one real member copy with a malformed stamp refused; native Bun.
+- T2: delete `.kimi-plugin/` and every live mention in Layers; LEARNINGS:116 drops Kimi and points at the grep derivation;
+  fixtures' seeded must-FAIL cases still fail by name; Claude Code and Codex manifests unchanged.
+- T3: one finished definition (every member in done/ or cancel/; elsewhere, even fully ticked, is open); prime gains a
+  first rung naming close, per active sprint; mode-choice worded the same; three scratch-repo shapes in evidence.
+- T4: the canonical classification line stays; on a lone TODO.md each refusal offers both routes, migrate (owner
+  approval) or the standalone skills (diagnose, tdd, prototype, refactor-advisor, diagram, humanizer, council), never
+  reading the file; detail once in mode-choice; orchestrator and lean-doc-generator net 0 lines; four shapes exercised.
+- T5: D2's line in README and all three manifest descriptions; the opening per Done-when 4; the fully qualified first
+  command; About via an owner-approved `gh repo edit`, observed with `gh repo view`.
+- T6: the five bundle files, TRY-IT's Kimi sentence dropped; `[test] pathIgnorePatterns` for examples/; 1/4, 2/4, 4/4 in
+  a disposable copy; dist listing and both test runs show no examples/ path; overview map lists examples/.
+- T7: `.antigravity-plugin/plugin.json` with an explicit `skills` path (red-first fixture on one pointing nowhere),
+  lockstep in the QA leg and dist builder, added to SHIP_FILES; INSTALL sections with invocation forms from each host's
+  docs, unconfirmed ones marked for TASK-744.
+- T8: a per-host run sheet; only observed outcomes recorded; a failed install is an observed failure; Trial B timed and
+  ending 4/4; a default-to-yes is fixed or filed; the install route is the owner's pick.
+Shared files (D1 plus the scope-changes): CHANGELOG.md T1 to T8; README.md and INSTALL.md T2, T4, T5, T6, T7, T8;
+prime, flow and mode-choice T3 then T4; overview T2, T6, T7; lockstep, layout and layers fixtures T2 then T7;
+docs/LEARNINGS.md T2 only; bunfig.toml T6 only. Consequence lines are written at each task's review.
+builder-check · T1 · 1 contradictions · 1 questions · by coordinator: any non-canonical sprint key line is refused; no real task file carries one
+builder-check · T2 · 1 contradictions · 2 questions · owner ruling: history excluded, live LEARNINGS rule fixed; no .claude/ hit
+builder-check · T3 · 0 contradictions · 3 questions · by coordinator: Step 6 already orders reconciliation, Questions, rungs; advice per active sprint
+builder-check · T4 · 1 contradictions · 3 questions · by coordinator: both routes offered, the user picks, the file is never read; standalone skills never name TODO.md
+builder-check · T5 · 0 contradictions · 3 questions · owner ruling: done/ and evidence/ count as archives; About is an owner action
+builder-check · T6 · 1 contradictions · 3 questions · by coordinator: qa-check runs no test discovery, bunfig ignores examples/; overview joins Layers
+builder-check · T7 · 2 contradictions · 2 questions · by coordinator: explicit skills path; invocation forms from host docs, unconfirmed marked for TASK-744
+builder-check · T8 · 2 contradictions · 1 questions · by coordinator: failed install is an observed failure; Trial B and default-to-yes steps added

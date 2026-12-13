@@ -39,7 +39,7 @@ examples/second-session/ · README.md · docs/work/evidence/TASK-742/ · CHANGEL
 
 ## Assumes
 
-- The owner bundle is at `C:\Users\HYPE AMD\Downloads\Lean-Flow-Second-Session-Demo.zip`, reachable by absolute path
+- **settled (G2 2026-12-13):** present (4,026 bytes) and extracted cleanly at G2: the five files named in Done when. The owner bundle is at `C:\Users\HYPE AMD\Downloads\Lean-Flow-Second-Session-Demo.zip`, reachable by absolute path
   from a worktree.
 - TASK-743 adds the new hosts' lines to TRY-IT.
 

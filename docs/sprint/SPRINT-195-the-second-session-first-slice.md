@@ -49,7 +49,7 @@ starting point; Tier G other, so a red-first fixture per case and one run on a r
 stamp still reaches both checks and an unstamped task still ticks standalone.
 
 ### T2 — Remove Kimi Code CLI support `[size: S · risk: low · class: execution · HITL · J1]`
-Layers: `.kimi-plugin/` · `README.md` · `INSTALL.md` · `GUIDE.md` · `docs/architecture/overview.md` · `docs/development/setup.md` · `scripts/lib/check-layers-observed.ts` · `scripts/lib/check-manifest-lockstep.sh` · `scripts/qa-check.sh` · `evals/run-layout-fixtures.ts` · `evals/run-manifest-lockstep-fixtures.sh` · `evals/run-layers-observed-test-fixtures.ts` · `CHANGELOG.md`
+Layers: `.kimi-plugin/` · `README.md` · `INSTALL.md` · `GUIDE.md` · `docs/architecture/overview.md` · `docs/development/setup.md` · `scripts/lib/check-layers-observed.ts` · `scripts/lib/check-manifest-lockstep.sh` · `scripts/qa-check.sh` · `evals/run-layout-fixtures.ts` · `evals/run-manifest-lockstep-fixtures.sh` · `evals/run-layers-observed-test-fixtures.ts` · `docs/LEARNINGS.md` · `CHANGELOG.md`
 Depends-on: none
 Cites: TASK-738 · EPIC-028 D4
 A deletion with no unknowns, run first so the later census of the old pitch never meets the Kimi manifest.
@@ -86,7 +86,7 @@ J2 for the GitHub About, which only the owner changes.
 qualified quick command; the old line survives nowhere outside CHANGELOG and archives.
 
 ### T6 — Ship the second-session demo as an in-repo example `[size: S · risk: low · class: execution · HITL · J1]`
-Layers: `examples/` · `README.md` · `docs/work/evidence/TASK-742/` · `CHANGELOG.md`
+Layers: `examples/` · `README.md` · `bunfig.toml` · `docs/architecture/overview.md` · `docs/work/evidence/TASK-742/` · `CHANGELOG.md`
 Depends-on: T5
 Cites: TASK-742 · `docs/research/second-session-review-prd.md` § Findings Demo
 The orders fixture from the owner's bundle, kept out of the dist payload and out of the repo's own test run.

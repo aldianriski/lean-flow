@@ -44,8 +44,8 @@ CHANGELOG.md
 
 ## Assumes
 
-- skills/orchestrator/SKILL.md is at its 140-line cap: its line gains a pointer only, and the detail goes to mode-choice.
-- prime SKILL.md stays within ~140 after TASK-739's edit.
+- **settled (G2 2026-12-13):** `wc -l` = 140 at G2, so the refusal line is rewritten in place, net 0; lean-doc-generator SKILL.md is at 139, also net 0. skills/orchestrator/SKILL.md is at its 140-line cap: its line gains a pointer only, and the detail goes to mode-choice.
+- **settled (G2 2026-12-13):** rechecked with `wc -l` at this task's build. prime SKILL.md stays within ~140 after TASK-739's edit.
 
 ## Tracker
 
