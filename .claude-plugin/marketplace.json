@@ -10,7 +10,7 @@
     {
       "name": "lean-flow",
       "description": "Stops your coding agent saying 'Done' before it is true: you sign the scope and the design, and a failing test comes before the code.",
-      "version": "2.30.2",
+      "version": "2.30.3",
       "source": {
         "source": "url",
         "url": "https://github.com/aldianriski/lean-flow.git",

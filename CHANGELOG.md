@@ -14,7 +14,11 @@ status: current
 
 ---
 
-## [Unreleased]
+## v2.30.3 — entry points and docs say what the loop does (2026-12-13)
+
+**PATCH**: no new skill; the roster stays at 16, and the standard stays spec 0.22.0. Five shipped skills change what they
+route or record: orchestrator, prime, flow, triage and the generator. SPRINT-194, prepared on a Codex review of the shipped
+diff (CLEAR in round 2, after one prime fix) and the off-host gate.
 
 ### Changed
 - **The maintainer setup lists what the gate needs** (SPRINT-194 T1, TASK-730): git, POSIX sh, Bun at the `engines` version

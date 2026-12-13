@@ -1,6 +1,6 @@
 {
   "name": "lean-flow",
-  "version": "2.30.2",
+  "version": "2.30.3",
   "description": "Stops your coding agent saying 'Done' before it is true: you sign the scope and the design, and a failing test comes before the code.",
   "author": {
     "name": "Aldian Rizki",
