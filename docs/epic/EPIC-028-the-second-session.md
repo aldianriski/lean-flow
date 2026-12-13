@@ -4,7 +4,7 @@ slug: the-second-session
 owner: Maintainer
 last_updated: 2026-12-13
 status: active
-member_sprints: []
+member_sprints: [SPRINT-195]
 update_trigger: a member sprint closes, or a decision lands that changes the outcome
 ---
 
@@ -42,6 +42,7 @@ review's shell probe script (its cases live in the TS fixture harness).
 
 | Sprint | Theme | Status | What it contributed to the outcome |
 |---|---|---|---|
+| [SPRINT-195](../sprint/SPRINT-195-the-second-session-first-slice.md) | The Second Session, first slice | active | — (filled at close) |
 
 ## Decisions
 
