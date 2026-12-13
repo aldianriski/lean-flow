@@ -62,7 +62,7 @@ The box is written before the sprint resolves; zero or two matches skip the chec
 **Acceptance:** zero or two matching sprint files refuse with the task file byte-identical; one match ticks and checks.
 
 ### T4 — Bind the QA verdict to the outer run `[size: M · risk: med · class: execution · HITL · J1]`
-Layers: `scripts/qa-verdict.ts` · `scripts/gate-remote.ts` · `scripts/qa-check.sh` · `evals/qa-verdict.test.ts` · `evals/gate-remote.test.ts` · `TECH-DEBT.md`
+Layers: `scripts/qa-verdict.ts` · `scripts/gate-remote.ts` · `scripts/qa-check.sh` · `evals/qa-verdict.test.ts` · `evals/gate-remote.test.ts` · `evals/run-conformance-line-fixtures.ts` · `TECH-DEBT.md`
 Depends-on: none
 Cites: TASK-728 · TD-282 · TD-143
 A nested green line plus a non-zero exit reads green locally; the rc-0 sibling (TD-282) reads green both locally and remotely.

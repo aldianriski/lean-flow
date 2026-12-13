@@ -113,3 +113,9 @@ merge at plan lock had taken CLAUDE.md's spec-only line to 462 characters; split
 it, TD-330), and CLAUDE.md now sits at its 80-line cap, so the next rule placed there must replace a line.
 consequence · T6 · behaviour:low · governance:high
 review · T6 · scoped-reviewer · behaviour:low · governance:high
+### 2026-12-13 | scope-change | T4/TASK-728 Layers gain the conformance-line fixture harness
+What broke: the real `bun run gate` on T4's commit 25892310 went red, 234 pass and 2 fail. The conformance-line harness pins
+that qa-check's verdict print is the last statement before its exit; T4's binding deliberately prints the run line between
+them, so the guard's contract changes with the design and its harness must follow. The second fail is a typecheck error in
+T4's own new test. Impact: one evals file joins T4's Layers; no criterion changes. The guard is updated to the new contract
+(the verdict print is followed only by its run-id print and the exit), never squeezed onto one line to pass. G2 re-confirmed.
