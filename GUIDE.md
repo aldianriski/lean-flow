@@ -92,7 +92,8 @@ Review applies each entry's checks and exceptions, naming the failed check and i
 A standard named without checks is shown back with one more ask. If none come, it is written as `checks: not decided yet`, and review says it has nothing to check.
 Run `init` on a repo that already has docs and it can hand over to `migrate` in the same session, reusing what it scanned. Where a profile prompt is still open and its options leave room, both offer a suggestion that an independent reviewer checked first; one you accept is cited as `(owner, init; suggested)` or `(owner, migrate; suggested)`, and one you don't is never written.
 
-**Plan-mode approvals** — `quick`/`mvp` record the owner's G1/G2 approval on the task file (`gates_signed:` + `## Approved design`). You MAY set Claude Code's `plansDirectory` setting to a repo folder so plan mode's own plan file is kept; the task's record then cites that file. lean-flow never edits a settings file.
+**Plan-mode approvals** — `quick`/`mvp` record the owner's G1/G2 approval on the task file (`gates_signed:` + `## Approved design`); an untracked quick one-off has no task file, so its signed G1 goes in the commit body.
+You MAY set Claude Code's `plansDirectory` setting to a repo folder so plan mode's own plan file is kept; the task's record then cites that file. lean-flow never edits a settings file.
 
 **Modes** (`/orchestrator <mode>`) — four: `quick` (single small low-risk task, G1 only) · `mvp`
 (feature work, medium+, G1+G2) · `sprint-bulk` (auto-loop the active sprint's member tasks, G1+G2 once) —
