@@ -22,6 +22,10 @@ To install by hand, follow [`INSTALL.md`](INSTALL.md). Claude Code uses `/prime`
 `$lean-flow:prime`. The examples below use Claude Code's spelling. In Claude Code the install holds
 only the plugin, about 100 files.
 
+**Have a `TODO.md`?** A root `TODO.md` with no `docs/work/` reads as an old (v1) lean-flow task list, by its name
+alone. If it is your own checklist, the skills that track tasks say so and offer `/lean-doc-generator migrate` (it runs
+only on your approval) or a standalone skill such as `/diagnose` or `/tdd`, which never reads, edits or moves it.
+
 **2. Make your first change.** Start a new session in your own repo and run:
 
 ```text

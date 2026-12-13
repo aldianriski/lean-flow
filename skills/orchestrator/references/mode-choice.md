@@ -46,8 +46,12 @@ attended; the repo has neither `docs/work/` nor `TODO.md` (existence only); and 
 size S and risk low. Then the intake popup offers `/task-decomposer` first (recommended) and **Untracked quick one-off**,
 stating the restated goal, size and risk in the option. Only the owner's explicit pick runs it: G1 only, no task file,
 and the commit body carries the signed G1 (goal · scope · out of scope) after a `G1:` line. Never offer it on a repo with
-`docs/work/` (normal intake), with `TODO.md` only (a v1 layout: name `/lean-doc-generator migrate`, as today), for a
+`docs/work/` (normal intake), with `TODO.md` only (a v1 layout: § A lone TODO.md), for a
 medium- or high-risk or multi-task request, or headless.
+
+## A lone TODO.md
+
+A root `TODO.md` with no `docs/work/` classifies as v1 by existence alone. Never open, read or list its contents to decide, not even to look around: no skill reads it before the owner approves `migrate`. It may be a lean-flow v1 store or the user's own checklist, and only the user knows which. So the refusal offers both routes and the user picks: `/lean-doc-generator migrate`, which runs only on the owner's approval, or a standalone skill that needs no task store (`/diagnose` · `/tdd` · `/prototype` · `/refactor-advisor` · `/diagram` · `/humanizer` · `/council`) and runs on that layout without reading, editing or moving `TODO.md`. A mixed tree (`TODO.md` and `docs/work/`) keeps the migrate-only refusal.
 
 ## Promoted member
 

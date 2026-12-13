@@ -25,15 +25,15 @@ migrate. Owner ruling (C1, 2026-12-13): keep the existence-only rule, and add an
 
 ## Done when
 
-- [ ] Every surface that refuses on a v1/mixed layout (prime, `/orchestrator` including quick, `/flow`,
+- [x] Every surface that refuses on a v1/mixed layout (prime, `/orchestrator` including quick, `/flow`, ✓ prime, orchestrator (incl. quick), flow, task-decomposer, triage, handoff, lean-doc-generator and mode-choice name the lone-TODO.md reading and offer the standalone skills; migrate on owner approval (Codex R2 Pass)
       `/task-decomposer` and mode-choice) says a lone root TODO.md reads as a lean-flow v1 store and, if it is the
       user's own checklist, offers standalone skills that run on that layout and leave it untouched; migrate still needs
       the owner's approval.
-- [ ] README or INSTALL says this before the first command.
-- [ ] Exercised on four shapes, each meeting its expected route: true v1 and mixed → migrate offered; unrelated
+- [x] README or INSTALL says this before the first command. ✓ README 'Have a TODO.md?' note before step 2's first command
+- [x] Exercised on four shapes, each meeting its expected route: true v1 and mixed → migrate offered; unrelated ✓ evidence/TASK-740: real claude -p dispatch on v1, checklist, mixed, empty met their routes; the offered /tdd ran on the checklist shape, TODO.md byte-identical (owner accepted on evidence after Codex R2)
       checklist → the explanation shown through the documented quick command, one offered standalone skill actually
       run, and TODO.md byte-identical afterwards; empty repo → the normal no-store route.
-- [ ] Negative: the classification rule and its canonical line are unchanged (layout, store-readers, store-writers and
+- [x] Negative: the classification rule and its canonical line are unchanged (layout, store-readers, store-writers and ✓ layout 40/0, store-readers 21/0, store-writers 29/0, orchestrator-store 42/0; canonical classification text unchanged; final real runs opened no repo file on lone-TODO.md shapes
       orchestrator-store fixtures green), and TODO.md is never read, edited or moved without an explicit migrate approval.
 
 ## Touches
