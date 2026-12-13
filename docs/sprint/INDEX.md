@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-12
+last_updated: 2026-12-13
 update_trigger: A sprint is closed and archived (DOCS_Guide §11)
 status: current
 ---
@@ -206,3 +206,4 @@ One line per archived sprint (newest first); files live in [`archive/`](archive/
 - SPRINT-190 — Case-Safe Writes and Outside Referrers — closed 2026-12-12 · `d529d68d` · 2 members, 4 of 10 DoD (TASK-715 cancelled on three baselines: the unfixed skill already handled case variants) · migrate asks once which outside consumers point at a path before a move, holding a named item by default
 - SPRINT-191 — Learning-Loop Repair and Guarded Writes — closed 2026-12-12 · `6bcb6308` · 5 members, 23 of 23 DoD · C3 measured as missed (7 of 10 first-run reds), 98 falsely promoted learnings restored, a promoted rule's recurrence re-checked at promote (spec 0.22.0), one-call multi-box ticks, and a pre-commit check of coordinator writes
 - SPRINT-192 — CRLF-Safe Index Metadata — closed 2026-12-12 · `a8b011d6` · 1 member, 3 of 3 DoD · the knowledge index keeps tags and domains from CRLF and mixed-ending files (reproduced 19/2, fixed 21/0, VPS gate 238/0)
+- SPRINT-193 — Checks Fail When They Should — closed 2026-12-13 · `a4533eb9` · 6 members, 25 of 25 DoD · four maintainer checks now fail what they passed (staged snapshot, review downgrade, ambiguous tick, unbound QA verdict); release-patch says "prepared, not published"; promote never defers a count-2 learning (VPS gate 245/0)

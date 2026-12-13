@@ -6,6 +6,7 @@ last_updated: 2026-12-13
 status: closed
 plan_commit: 77500005
 gates_signed: G1,G2 @ 64306c59
+close_commit: a4533eb9
 update_trigger: sprint execute/close events
 ---
 
