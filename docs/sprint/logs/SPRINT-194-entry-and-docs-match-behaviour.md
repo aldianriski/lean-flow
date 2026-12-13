@@ -91,3 +91,13 @@ and GUIDE.md's "Plan-mode approvals" line says the same thing, outside T2's Laye
 GUIDE.md (fix it under a scope-change, or file it as debt); its boxes stay open, and nothing else waits on it.
 consequence · T2 · behaviour:material · governance:high
 review · T2 · scoped-reviewer · behaviour:material · governance:high
+### 2026-12-13 | progress | T3 built and reviewed twice; parked on one finding outside its Layers
+TASK-732, built inline in 995b525f: prime's Next follows one precedence, and the all-blocked rung emits one line naming
+what each item waits on and the epic's next slice. Exercised by reading: the 54afb06d tree gives the box's expected line,
+and the three fixtures give /triage, the ready rung and /task-decomposer; the other three Next bullets are byte-identical.
+Codex R1 NOT CLEAR, two Meds fixed in 03afb977 (the one bounded retry): slot 5 now reads a blocked item's blocked-by line,
+and the coverage bullet adds no /triage after the all-blocked rung. Codex R2: both hold, and skills/flow/SKILL.md's Feed
+stage still sends an all-blocked backlog to /triage, outside T3's Layers. Parked T3 pending an owner ruling on the flow
+line (fix it under a scope-change, or file it as debt); its boxes stay open, and nothing else waits on it.
+consequence · T3 · behaviour:material · governance:low
+review · T3 · scoped-reviewer · behaviour:material · governance:low
