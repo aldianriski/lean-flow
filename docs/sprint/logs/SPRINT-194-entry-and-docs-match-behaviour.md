@@ -82,3 +82,11 @@ install added 6 packages and the bare gate read QA-CHECK 235 pass, 0 fail. That 
 stays a judgment from TypeScript 7's native type checker. Read-through review, per D2.
 consequence · T1 · behaviour:low · governance:low
 review · T1 · self-review · behaviour:low · governance:low
+### 2026-12-13 | progress | T2 built and reviewed twice; parked on one finding outside its Layers
+TASK-731, built inline in 885bba39: the routing exception, mode-choice.md § Untracked one-off, the README line and
+TD-328 resolved; exercised on three scratch repos plus a med-risk request (offered only on the no-store repo, its commit
+carrying a `G1:` body and no task file). Codex R1 NOT CLEAR: quick's G1 step always wrote G1 into a task file (fixed in
+93a2df48, the one bounded retry); the second R1 item was exercise evidence, recorded at the tick. Codex R2: that fix holds,
+and GUIDE.md's "Plan-mode approvals" line says the same thing, outside T2's Layers. Parked T2 pending an owner ruling on
+GUIDE.md (fix it under a scope-change, or file it as debt); its boxes stay open, and nothing else waits on it.
+consequence · T2 · behaviour:material · governance:high
