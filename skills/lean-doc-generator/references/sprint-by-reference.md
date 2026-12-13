@@ -22,8 +22,11 @@ docs' content**. It is a derived view, never hand-edited (lean-flow itself:
 
 1. Pick the `state: ready` tasks from `docs/work/backlog/` (governance review and size-check first, as
    the lifecycle row says).
-   **A dependent may join with its blockers.** A task still `blocked` may join too, with no state change, when every
-   open blocker in its `depends-on:` (one not yet in `done/` or `cancel/`) is joining this same sprint. Its Plan block's
+   **A dependent may join with its blockers.** A task still `blocked` may join too, with no state change, only when at
+   least one task in its `depends-on:` actually joins this same sprint, every other open one (not yet in `done/`) joins
+   too, and its file carries no open `blocked-by:` condition. A condition is ruled met only by `/triage` or the owner,
+   who then re-states the task; until then it keeps the task out, even when every `depends-on:` task is done. A
+   predecessor in `cancel/` is re-assessed, never assumed delivered: the dependent stays out until it is re-stated. Its Plan block's
    `Depends-on:` names those blockers, which places it in a later **wave** (topological rank, not a runtime barrier):
    a dependent starts once its own blockers are done and merged and ownership predecessors have committed, per `orchestrator/references/sprint-bulk-run.md` § Runtime. A blocker that is open but not joining (still in another sprint's
    `todo/` to `review/`, or left in the backlog) keeps the dependent out. If a blocker fails or is scoped out mid-sprint,

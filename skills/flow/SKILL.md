@@ -30,7 +30,9 @@ Assess the current state first, then run only the stages whose precondition is u
 members are its `## Members` paths ∪ every task file stamped `sprint: SPRINT-NNN`, whatever folder it sits in.
 
 1. **Orient** — context missing/stale → `/prime`. Resuming from a handoff? read it first. After `/prime`, an **unprofiled** repo (prime's test: no CLAUDE/CONTEXT/overview → `/lean-doc-generator init`; docs but no overview `## Stack` → `migrate`) runs that skill before Feed; unattended it parks (both are HITL).
-2. **Feed** — no active sprint and no open work → `/task-decomposer "<intent>"` — **the detailed grill fires here, at intake** (the build gates re-grill only residuals); intent too **foggy to plan** (decisions unknown) → its **fog-mode** (`--fog`) maps decisions before tasks; open work but none `state: ready`, or backlog drifted / noisy → `/triage`.
+2. **Feed** — no active sprint and no open work → `/task-decomposer "<intent>"` — **the detailed grill fires here, at intake** (the build gates re-grill only residuals); intent too **foggy to plan** (decisions unknown) → its **fog-mode** (`--fog`) maps decisions before tasks;
+   open work but none `state: ready` (an item lacking `state:` or `needs-info`), or backlog drifted / noisy → `/triage`;
+   every item `blocked` → `/prime`'s no-ready-work line (the epic's next slice, or `/task-decomposer`), never `/triage`.
    Work is a `docs/product/roadmap.md` row → `/task-decomposer --roadmap <row>` (one row, beside `--epic`; never edits the roadmap).
    A reported bug → `/triage`, which files it as a `type: bug` work item (ADR-056); an item it marks `next: /diagnose` goes to
    `/diagnose` before Plan (a quick one-off or promoted, the owner chooses), never back to `/triage`; one already diagnosed skips it.

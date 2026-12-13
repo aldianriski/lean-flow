@@ -29,7 +29,7 @@ locations second. Adapt the globs to the host project's layout.
 | 2 | `.claude/CONTEXT.md`, `CONTEXT.md` | Read in full: vocabulary · gates · sprint rules · modes, which every stage obeys (if the project uses one) |
 | 3 | `README.md` — *presence-check by default* | Front-door (humans); overlaps 1·2·6 → **full read deferred** (note below) |
 | 4 | MEMORY index (harness-resolved; fallback: `memory/MEMORY.md`, `.claude/memory/MEMORY.md`) | Read the index for sprint state, feedback, references |
-| 5 | `docs/work/`, `TECH-DEBT.md`, `docs/sprint/SPRINT-*.md` | Work-item store (incl. `type:`) + debt ledger — frontmatter + open `- [ ]` items only |
+| 5 | `docs/work/`, `TECH-DEBT.md`, `docs/sprint/SPRINT-*.md` | Work-item store (incl. `type:`) + debt ledger — frontmatter + open `- [ ]` items only, plus a blocked item's `blocked-by:` line |
 | 6 | `docs/architecture/overview.md`, `docs/ARCHITECTURE.md`, `ARCHITECTURE.md` | Presence + narrow `## Stack` heading search only; defer the module map |
 | 7 | active `docs/epic/EPIC-*.md` (not `archive/`) § Closed when · `docs/product/roadmap.md` (or `docs/roadmap.md`) Delivery-sequence rows | Coverage count (below) |
 
@@ -81,11 +81,14 @@ session's call. One row covers every skill (one version-scoped root). Out of sco
 3. Compare the base-dir version against the plugin manifest — or, with no version segment, the live-checkout row (above).
 4. Read the LATEST `handoff` entry (§ Handoff status), resolve its live path and recover questions (§ Questions before mode advice) — report only, never write.
 5. Emit the health report (below) — health check ONLY, no inline file summaries. Its first line — the banner itself — carries the **verdict** (ready · stale · blocked, why in one clause) and the next step, so the reader has both before reading a row.
-6. Emit one `Next:` line: uncertain-write reconciliation first, then any `Questions:` digest (§ above), then the advice below:
+6. Emit one `Next:` line: uncertain-write reconciliation first, then any `Questions:` digest (§ above), then the advice below, where only the first matching rung fires (the coverage and unprofiled bullets add to it). The first rung's "other open work" is a task in `todo/` to `review/` outside any active sprint, never a backlog item:
    - open members in an **active sprint** → name the mode `orchestrator/references/mode-choice.md` recommends from prime's allowed entry facts (member frontmatter + open-DoD counts). Advice only: name unknown facts for intake confirmation; priming never asks or launches. Other open work → `/orchestrator` intake.
    - no open tasks but the backlog has `state: ready` tasks → `/lean-doc-generator` to promote / close
-   - backlog exists but nothing is `state: ready` (blocked/needs-info/ungroomed) → `/triage` to groom
-   - uncovered epic conditions or roadmap rows > 0 → also name `/triage` (it lists them)
+   - a backlog item with no `state:`, or one `needs-info` → `/triage` to groom
+   - every backlog item `blocked` (on a task or a `blocked-by:` condition) → one line, never `/triage` (they are groomed):
+     `no ready work — <ids> wait on <what, from their depends-on: and blocked-by: lines>; next slice: <EPIC-NNN> <name> (owner action)`
+     when an active epic names one, else `; /task-decomposer "<intent>"` for new work. Read the declared `state:`; never re-derive it.
+   - uncovered epic conditions or roadmap rows > 0 → also name `/triage` (it lists them), except after the all-blocked rung, where the `Coverage:` row reports them
    - **unprofiled** (slots already checked, never a new file: none of slots 1·2·6 exists → `/lean-doc-generator init`; else the heading search finds no `## Stack` in slot 6, or no slot-6 file → `migrate`) → with work tracked, also name that command;
      with nothing tracked, it is the `Next:` instead of `/task-decomposer`. Name it, never run it; on a v1/mixed layout skip this bullet and the next (the `Layout:` row's migrate is the `Next:`)
    - nothing tracked yet, profiled → `/task-decomposer "<intent>"`

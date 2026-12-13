@@ -41,13 +41,20 @@ don't hand-reconcile, and you're not lost in your own existing code.
      plan-approval popup, ask **once** which plan items have such a consumer, for every item after which an old path
      no longer resolves (relocate, archive, consolidate, split, retire, `TODO.md` removal, evidence-folder moves).
      The grep cannot show that no outside consumer exists, so never recommend "none" from it: recommend that the
-     owner check each listed path, and record "none" only when the owner says so. That one answer settles every
-     listed item: one it leaves unnamed counts as "none", with no per-item follow-up. Plan approval does not approve a named item's move: only if some are named, a second round asks per item,
-     **hold** (recommended: it stays where it is) or **move**; a move adds an owner-action line to the report naming
-     each consumer to update. A partly named consolidate or split holds as a whole. `TODO.md` removal is never held,
-     because a held one leaves the layout mixed: it proceeds and carries the owner-action line. Headless, the
-     question goes into the `/handoff` plan with its unblock condition, never assumed "none". Nothing persists: a
-     re-run asks again.
+     owner check each listed path. The one question asks the owner to confirm the remaining paths clear, or to name
+     each path with an outside reader (marking which readers are **critical**) and each path they don't know about.
+     A path is "none" only when the owner confirms it clear. One left unanswered, or named as not known, is reported
+     as **unknown**, never as clear, and holds like a critical one. A path with a critical or unknown reader stays at
+     its old location until the owner confirms a coordinated change or a compatible transition (for example a stub
+     left at the old path); an owner-action line alone does not release it. For a path with a named, non-critical
+     reader, plan approval does not approve its move: a second round asks per item, **hold** (recommended: it stays
+     where it is) or **move**, and a move adds an owner-action line to the report naming each consumer to update. A
+     partly held consolidate or split holds as a whole. A critical or unknown reader of `TODO.md` pauses a v1
+     conversion before its first write, because a held removal would leave the layout mixed: the report names the
+     owner action that resumes it. A named, non-critical reader of `TODO.md` does not hold it: the removal proceeds
+     and carries the owner-action line. An owner who confirms every path clear answers this one question and no
+     more. Headless, the question goes into the `/handoff` plan with its unblock condition, never assumed "none".
+     Nothing persists: a re-run asks again.
    - **Profile pass** and **Preserve inventory** (both below) — the plan carries the profile as **apply** items,
      approved with the plan; it adds sections and changes no existing text, so it is never listed DEFERRED. In a run
      that has an inventory, an inventory item may only be **kept**, **relocated** or **archived**, content
@@ -402,7 +409,8 @@ the kill point that has no existing file still gets created.
 
 ### `TODO.md` removal + non-task prose disposition
 
-`migrate` **removes `TODO.md`** only once **every** Backlog row and every Plan `Tn` resolves to a
+A critical or unknown outside reader of `TODO.md` pauses the whole conversion before its first write (§ Outside
+consumers, above). Otherwise `migrate` **removes `TODO.md`** only once **every** Backlog row and every Plan `Tn` resolves to a
 file with no open conflict — written this run, or already present with content the mapping agrees
 with. **An id still sitting at a reported, owner-unresolved conflict blocks the removal entirely**
 — `TODO.md` stays exactly as it was, unpruned, until that last conflict is chosen one of the three

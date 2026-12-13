@@ -207,7 +207,8 @@ interactive sub-agents, not the run):
 | # | If… | Then run | Gate |
 |---|---|---|---|
 | 1 | `<X>` is raw intent / a PRD / a ticket / **a slice of an open epic** | `/task-decomposer` (`--prd <path>` · `--epic <id\|name>` — decompose only the slice named, never the whole epic) → a `TASK-NNN` file in `docs/work/backlog/` | human `approve` |
-| 2 | the files in `docs/work/backlog/` are ungroomed, or none is `state: ready` | `/triage` | human sign-off |
+| 2 | the files in `docs/work/backlog/` are ungroomed (one lacks `state:` or is `needs-info`) and none is `state: ready` | `/triage` | human sign-off |
+| 2a | every file in `docs/work/backlog/` is `state: blocked` | no run: report `/prime`'s no-ready-work line (what each waits on, the epic's next slice), never `/triage` | — |
 | 3 | no active sprint holds the work — no top-level `docs/sprint/SPRINT-*.md` with `status: active` has the task as a member (`## Members` ∪ `sprint:` stamp, `dispatch.md` § Members by reference) | `/lean-doc-generator promote` | governance checklist sign-off |
 | 4 | a sprint exists but G1/G2 are unsigned | `sprint-bulk` steps 1–2 (incl. the sweep), interactively | human G1 + G2 |
 | 4b | G1/G2 are signed but no **approval envelope** is recorded | write `approval_envelope:` into the sprint frontmatter | human approval of all ten dimensions |

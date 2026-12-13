@@ -22,7 +22,7 @@ Before recon/design, read only the affected area's section of `docs/architecture
 | `overnight` | G1+G2 pre-signed | **canonical name** for the unattended headless run of a promoted Plan — `sprint-bulk` under the Part 0 authority contract and the Part 0b continuation contract. **Aliases, all still accepted:** `night-run` · `unattended` · `sprint-bulk unattended` |
 
 **Intake routing — a mode keyword selects the mode, it never bypasses these routing checks.** Run them on every invocation, named mode or not:
-- No tracked task → run `/task-decomposer` first, then consume its hand-off per `references/mode-choice.md`: `stop` ends; `promote` invokes promote once and returns its result here; `<mode>` proceeds as named.
+- No tracked task → run `/task-decomposer` first, then consume its hand-off per `references/mode-choice.md`: `stop` ends; `promote` invokes promote once and returns its result here; `<mode>` proceeds as named. One exception, owner-picked: `references/mode-choice.md` § Untracked one-off.
 - Intent too **foggy to slice** (decisions unknown — no acceptance criteria writable yet) → `/task-decomposer` **fog-mode** (`--fog`): map the decisions before forcing tasks.
 - Task is in an **active sprint** → no mode named: popup per `references/mode-choice.md`, recommended first; a named mode (including one picked at a hand-off) skips it. Named or chosen quick/mvp follows its § Promoted member before dispatch. Headless/unattended mode-less intake → `Next:` only, runs nothing.
 - Task is only in the **Backlog** (not in any active sprint) → **don't silently build**: attended per `references/mode-choice.md` → popup `/lean-doc-generator promote` into a sprint, or explicit `quick` one-off; headless/unattended → `Next:` only, runs nothing (never slide decompose → build unrecorded).
@@ -80,7 +80,7 @@ this changes *when* a run stops, never *who* records it. Full contract → `refe
 
 ### quick
 1. **Parse** — restate the task as a verifiable goal; confirm in one line.
-2. **G1** — run the checklist; BLOCK on any fail. On the owner's approval (plan-mode exit or popup) write the task file's `gates_signed: G1 @ <sha>` (`@ <YYYY-MM-DD>` with no git).
+2. **G1** — run the checklist; BLOCK on any fail. On the owner's approval (plan-mode exit or popup) write the task file's `gates_signed: G1 @ <sha>` (`@ <YYYY-MM-DD>` with no git); an untracked one-off has no task file, so its signed G1 goes in the commit body (`references/mode-choice.md` § Untracked one-off).
 3. **Implement** — execute per Implement routing (new behaviour → `/tdd` by default); flag scope creep the moment it appears.
 4. **Self-review** — run the review checklist (below) as the floor; heavier isolated `/code-review` / `/verify` passes apply to non-trivial diffs and mvp+sprint-bulk, not quick low-risk tasks.
 5. **Commit** — structured message: `type(scope): summary`; pass it through `/humanizer` embedded mode (format `plain`) unless a fixed template (also mvp step 7 and the sprint-bulk Commit) → `${CLAUDE_SKILL_DIR}/references/dispatch.md` § Commit messages.
