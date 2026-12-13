@@ -11,7 +11,7 @@ status: current
 > the "architecture" is how the skills *compose* into a loop. Curated, not copied (ADR-001).
 
 ## Stack
-- A Claude Code plugin: `skills/*/SKILL.md` auto-discovered at root, one manifest per host (`.claude-plugin/` · `.codex-plugin/` · `.kimi-plugin/`) — seen in `.claude-plugin/plugin.json`
+- A Claude Code plugin: `skills/*/SKILL.md` auto-discovered at root, one manifest per host (`.claude-plugin/` · `.codex-plugin/`) — seen in `.claude-plugin/plugin.json`
 - Maintainer tooling is TypeScript on Bun with no build step; the conformance engine stays shell (ADR-051) — seen in `bunfig.toml`, `scripts/lib/conformance-engine.sh`
 - Checks read their figures from the versioned standard at run time — seen in `spec/STANDARD.md`, `scripts/lib/check-doc-caps.ts`
 
@@ -71,7 +71,7 @@ package.json      root manifest. Bun runs TypeScript directly: the manifest has 
                   `sh scripts/qa-check.sh` — REQUIRED, not stylistic: this manifest is the first
                   rung-1 hit in the repo's history and outranks `.gate-command` (rung 4), so a
                   script that skipped the gate would silently re-point System verify (ADR-033).
-                  Carries NO `version` — plugin versions live in the four `*-plugin/*.json`
+                  Carries NO `version` — plugin versions live in the three `.*-plugin/*.json`
                   manifests and a second number here would be a second SSOT (ADR-032)
 tsconfig.base.json  strict: true + noUncheckedIndexedAccess; tsconfig.json extends it
 bunfig.toml       test timeout only — no plugins, no preload, no framework

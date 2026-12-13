@@ -25,15 +25,15 @@ with no unknowns, so it runs before the pitch task's census and the host additio
 
 ## Done when
 
-- [ ] `.kimi-plugin/` is deleted, and a census finds zero `kimi` references outside CHANGELOG, `docs/**/archive/`,
+- [x] `.kimi-plugin/` is deleted, and a census finds zero `kimi` references outside CHANGELOG, `docs/**/archive/`, ✓ .kimi-plugin/ deleted; census with the ruled exclusions leaves only L-180 history in docs/LEARNINGS.md; layout loop, lockstep live-repo case, layers-observed exclusion, lockstep/QA comments and the LEARNINGS durable rule updated
       `docs/sprint/`, `docs/work/{done,cancel,evidence}/`, `docs/research/` history and `docs/strategy/` (the named
       exclusion list), plus the historical records `docs/changelog/`, `docs/adr/`, `docs/epic/`,
       `docs/product/governance-roadmap-2026-2027.md`, the `L-NNN` entries in `docs/LEARNINGS.md` and this task's own
       file (owner ruling, G2 2026-12-13). That includes the layout fixture's runtime-manifest loop, the lockstep fixture's
       live-repo case, the layers-observed exclusion, the lockstep/QA comments and the live manifest-lockstep durable rule
       in `docs/LEARNINGS.md`, which drops Kimi and points at the grep derivation.
-- [ ] CHANGELOG says Kimi support ended and names 2.30.3 as the last version that shipped it.
-- [ ] Negative: the layout and manifest-lockstep fixtures stay green, and their seeded must-FAIL cases still fail with
+- [x] CHANGELOG says Kimi support ended and names 2.30.3 as the last version that shipped it. ✓ CHANGELOG Unreleased: Removed, Kimi Code CLI support; 2.30.3 was the last version that shipped it
+- [x] Negative: the layout and manifest-lockstep fixtures stay green, and their seeded must-FAIL cases still fail with ✓ layout-fixtures 40 pass 0 fail; MANIFEST-LOCKSTEP FIXTURES all green with seeded drift/no-version/one-manifest FAILs named; layers-observed 47 green; git diff .claude-plugin .codex-plugin empty
       their named findings once Kimi's cases are removed; the Claude Code and Codex manifests are unchanged.
 
 ## Touches

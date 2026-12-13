@@ -225,7 +225,6 @@ export function isExcluded(f: string, atClose: boolean): boolean {
   if (f === ".claude-plugin/plugin.json") return true;
   if (f === ".claude-plugin/marketplace.json") return true;
   if (f === ".codex-plugin/plugin.json") return true;
-  if (f === ".kimi-plugin/plugin.json") return true;
   if (f.startsWith(".claude/worktrees/agent-")) return true;
   return false;
 }

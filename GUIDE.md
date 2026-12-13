@@ -247,7 +247,7 @@ topics (Business goal, Main flows, Invariants, Quality attributes, Non-goals). E
 (a file, one of your docs, or your answer) or says *not decided yet*. They ask only what the scan and your
 docs don't settle. Question sets load by detected stack (React/Vite, Vue/Vite, Go/chi and Postgres today).
 
-**Requirements:** Claude Code, Codex or Kimi Code CLI. The skills are Markdown; the optional conformance
+**Requirements:** Claude Code or Codex. The skills are Markdown; the optional conformance
 check needs `sh`, plus [`bun`](https://bun.sh) for a 2.x tree. Your own project's toolchain is your own.
 
 ## Architecture
@@ -261,7 +261,6 @@ Full map — composition rule, the loop, integration points, boundaries →
 ```
 .claude-plugin/   plugin.json · marketplace.json        (lockstep versions)
 .codex-plugin/    plugin.json                           (Codex CLI manifest, lockstep version)
-.kimi-plugin/     plugin.json                           (Kimi Code CLI manifest, lockstep version)
 skills/           16 skills — /flow conductor + 12 stages + /council + /humanizer + /diagram (auto-discovered)
   lean-doc-generator/
     references/   STANDARD.md · migration-map.md · ADR-example.md

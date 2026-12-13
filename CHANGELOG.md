@@ -14,6 +14,11 @@ status: current
 
 ---
 
+## Unreleased
+
+### Removed
+- Kimi Code CLI support; 2.30.3 was the last version that shipped it.
+
 ## v2.30.3 — entry points and docs say what the loop does (2026-12-13)
 
 **PATCH**: no new skill; the roster stays at 16, and the standard stays spec 0.22.0. Five shipped skills change what they

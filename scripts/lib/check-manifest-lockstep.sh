@@ -1,14 +1,13 @@
 #!/usr/bin/env sh
 # check-manifest-lockstep.sh -- every plugin manifest carries the SAME version (SPRINT-056 T5).
 #
-# Four manifests carry the version -- .claude-plugin/plugin.json, .claude-plugin/marketplace.json,
-# .codex-plugin/plugin.json, .kimi-plugin/plugin.json -- and qa-check.sh's leg 6 compared the README
-# FOOTER against the first of them. So no two manifests were ever compared to each other, and
-# .codex-plugin/ and .kimi-plugin/ drifted FIVE releases behind before v1.28.0 caught it by hand.
+# qa-check.sh's leg 6 compared the README FOOTER against the canonical plugin manifest. No two
+# manifests were compared to each other, and .codex-plugin/plugin.json drifted FIVE releases behind
+# before v1.28.0 caught it by hand.
 # The lockstep rule is a DoD line in .claude/CLAUDE.md; it had simply never had a check.
 #
 # The manifest set is DERIVED from the `*-plugin/` directories on disk, never hand-listed: a
-# hardcoded sibling list is stale the moment someone adds a fifth manifest, and neither the author
+# hardcoded sibling list is stale the moment someone adds another manifest, and neither the author
 # nor the reviewer can see it (L-066). Adding a directory enrolls it automatically.
 #
 # Deliberately NOT replacing leg 6: that compares a different pair (README footer vs plugin.json) and
@@ -26,7 +25,7 @@ fail=0
 ver_of() { grep -oE '"version"[ ]*:[ ]*"[0-9]+\.[0-9]+\.[0-9]+"' "$1" 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n1; }
 
 # Both dotted and undotted: every manifest in this repo lives in a DOT directory (.claude-plugin,
-# .codex-plugin, .kimi-plugin) and a shell glob does not match a leading dot, so `*-plugin/*.json`
+# .codex-plugin) and a shell glob does not match a leading dot, so `*-plugin/*.json`
 # alone found nothing. Caught on the checker's first live run -- which is the run that exists to find
 # this (L-102). An undotted pattern is kept too so a consumer laying them out differently is covered.
 manifests=$(cd "$root" 2>/dev/null && ls -d .*-plugin/*.json *-plugin/*.json 2>/dev/null | sort -u)
@@ -48,8 +47,7 @@ for m in $manifests; do
   v=$(ver_of "$root/$m")
   n=$((n + 1))
   if [ -z "$v" ]; then
-    # A manifest with no version is reported, never skipped: silence here is exactly how three of
-    # these drifted unnoticed for five releases.
+    # Report a missing version so the check names every manifest it cannot compare.
     printf 'FAIL  manifest lockstep: %s carries no parseable version\n' "$m"
     fail=1
   elif [ "$v" = "$refver" ]; then

@@ -113,7 +113,7 @@ to the rules in § Project Overview, § Definition of Done and § Behavioral Gui
 
 - **manifest-lockstep → moved: docs/LEARNINGS.md` § Durable rules › manifest-lockstep** · disposition: move-to-reference — one-liner kept in `.claude/CLAUDE.md` § Definition of Done · learnings: L-180 (the v1.61.0 recurrence)
 
-- [ ] **All FOUR versioned manifests** stay equal (lockstep) — `.claude-plugin/plugin.json` · `.claude-plugin/marketplace.json` · `.codex-plugin/plugin.json` · `.kimi-plugin/plugin.json` — **plus the README footer**, which no lockstep check covers. This line read "plugin.json + marketplace.json" for two releases and *both* under-bumped: a DoD that enumerates a subset is read as exhaustive, and the enumeration is the thing people follow (v1.60.0 missed both siblings and the footer; v1.61.0 missed the siblings again while quoting that very sentence). Derive the set with `grep -l '"version"' .*-plugin/*.json`, never from this list.
+- [ ] **Every versioned manifest** stays equal (lockstep) **plus the README footer**, which no lockstep check covers — derive the set with `grep -l '"version"' .*-plugin/*.json`, never from a remembered list. The v1.60.0 and v1.61.0 releases missed sibling manifests because the DoD's list was read as exhaustive (L-180).
 
 ### wiring-check
 

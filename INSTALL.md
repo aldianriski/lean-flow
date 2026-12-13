@@ -52,17 +52,3 @@ $lean-flow:prime Prime this repository.
 You can also enter `/skills` and select any `lean-flow:*` skill. The README's command examples use
 Claude Code's shorter `/skill-name` spelling; in Codex, use the corresponding
 `$lean-flow:skill-name` mention.
-
-## Kimi Code CLI
-
-Install the plugin from GitHub (or from a local checkout), then reload:
-
-```text
-/plugins install https://github.com/aldianriski/lean-flow
-/plugins install /path/to/lean-flow     # local checkout instead
-/reload
-```
-
-Kimi invokes skills with `/skill:` slash commands, so `/prime` becomes `/skill:prime`, `/flow`
-becomes `/skill:flow`, and so on — or just describe the task and let the model auto-invoke the
-skill from its description. Manifest → [`.kimi-plugin/plugin.json`](.kimi-plugin/plugin.json).

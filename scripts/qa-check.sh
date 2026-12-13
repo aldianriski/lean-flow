@@ -775,7 +775,7 @@ fi
 
 # --- 6b. Manifest lockstep (every *-plugin manifest carries the same version) --------------------
 # Leg 6 above compares the README FOOTER against plugin.json, so until now no two MANIFESTS were ever
-# compared to each other -- and .codex-plugin/ + .kimi-plugin/ drifted five releases behind before
+# compared to each other -- and .codex-plugin/plugin.json drifted five releases behind before
 # v1.28.0 caught it by hand. The lockstep rule is a DoD line in .claude/CLAUDE.md and had no check
 # (SPRINT-056 T5). Leg 6 is kept, not replaced: it catches a different drift this cannot see.
 # Delegated to scripts/lib/check-manifest-lockstep.sh, covered by evals/run-manifest-lockstep-fixtures.sh.

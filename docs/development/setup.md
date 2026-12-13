@@ -18,7 +18,7 @@ claude plugin marketplace add https://github.com/aldianriski/lean-flow
 claude plugin install lean-flow@lean-flow
 ```
 
-Per-tool variants (Codex, Kimi Code CLI) → [`INSTALL.md`](../../INSTALL.md).
+Codex installation → [`INSTALL.md`](../../INSTALL.md#codex).
 
 Skills auto-discover from `skills/`. Nothing else is required — there is no build, no runtime, and no
 configuration file to create.

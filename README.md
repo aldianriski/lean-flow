@@ -4,13 +4,13 @@
 
 Stops your coding agent saying 'Done' before it is true: you sign the scope and the design, and a failing test comes before the code.
 
-Use one skill on its own, or let `/flow` run the whole loop. Works in Claude Code, Codex and Kimi Code CLI.
+Use one skill on its own, or let `/flow` run the whole loop. Works in Claude Code and Codex.
 
 </div>
 
 ## Quickstart
 
-**1. Install.** Paste this into Claude Code, Codex or Kimi Code CLI and let your agent install it:
+**1. Install.** Paste this into Claude Code or Codex and let your agent install it:
 
 ```text
 Install the lean-flow plugin from https://github.com/aldianriski/lean-flow by following its
@@ -18,9 +18,9 @@ INSTALL.md for the agent you are. Run the commands you can run yourself, then te
 only I can do, such as starting a new session or choosing the plugin in a menu.
 ```
 
-To install by hand, follow [`INSTALL.md`](INSTALL.md). It covers Claude Code, Codex and Kimi Code CLI,
-and each agent spells skills its own way: `/prime` · `$lean-flow:prime` · `/skill:prime`. The examples
-below use Claude Code's spelling. In Claude Code the install holds only the plugin, about 100 files.
+To install by hand, follow [`INSTALL.md`](INSTALL.md). Claude Code uses `/prime` and Codex uses
+`$lean-flow:prime`. The examples below use Claude Code's spelling. In Claude Code the install holds
+only the plugin, about 100 files.
 
 **2. Make your first change.** Start a new session in your own repo and run:
 
