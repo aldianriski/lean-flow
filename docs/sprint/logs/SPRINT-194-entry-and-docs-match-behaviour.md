@@ -180,3 +180,4 @@ T3 · done · none
 T4 · done · none
 T5 · done · none
 T6 · done · none
+run · cost unavailable · turns unavailable · wall unavailable · 6 of 6 units · coordinator inline + 1 Sonnet builder-check + 9 Codex reviews (about 400k Codex tokens)
