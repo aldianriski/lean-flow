@@ -141,3 +141,14 @@ local commit); TODO.md byte-identical throughout. store-readers failed once on t
 edit or move it". Evidence: docs/work/evidence/TASK-740/four-shapes-exercise.md.
 consequence · T4 · behaviour:material · governance:high
 review · T4 · scoped-reviewer · behaviour:material · governance:high
+
+### 2026-12-14 | progress | T5 done: D2's line on the README, the manifests and the GitHub About; the first command is fully qualified
+Built inline by Claude (Opus 5.5), self-reviewed (low behaviour, low governance). D2's line under the README title and in the
+three manifest descriptions; the opening says what small and larger changes get, with no design gate promised on quick; the
+first example is `/lean-flow:orchestrator quick "Export the CSV header …"`, `/prime` labelled shorthand in README and INSTALL.
+Old-line census outside CHANGELOG and archives: 0 files. `gh` was unauthenticated at G2 only because the network was down;
+it was logged in by T5. J2: the owner approved the About change (popup, "Change it now (Recommended)"); `gh repo edit`, then
+`gh repo view --json description` returned D2's line. Evidence: docs/work/evidence/TASK-741/first-promise.md.
+T6 launched on Codex in worktree s195-t6 from bb0ff9a2.
+consequence · T5 · behaviour:low · governance:low
+review · T5 · self-review · behaviour:low · governance:low
