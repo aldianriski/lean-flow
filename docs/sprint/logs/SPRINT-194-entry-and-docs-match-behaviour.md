@@ -165,3 +165,18 @@ no-ready-work line, never /triage; a census of every routing line that sends unr
 the generator's lifecycle row defers to the co-promotion rule, and triage re-assesses a cancelled dependency (a00dfeaa).
 Codex re-checks: T2 and T4 CLEAR on the first; T3 CLEAR after the night-run row. Splits kept every touched file at its old
 dense-line count; one store-readers text contract pinned flow's lead-in phrase, which stays verbatim (21 pass, 0 fail).
+### 2026-12-13 | run-complete | sprint-bulk exhausted the Plan: 6 of 6 units, 23 of 23 DoD, system verify green
+run · 23 of 23 DoD ticked
+outcome · DELIVERED · derived from terminal PLAN_EXHAUSTED
+terminal · PLAN_EXHAUSTED · every unit delivered after the owner's exit rulings on three parks
+tasks · 6 attempted / 6 completed / 6 total
+parks · 3
+repair-cycles · 2
+verification · QA-CHECK: 245 pass, 0 fail at 8b1fd2ac (off-host, QA_FULL); bun test 671 pass, 0 fail
+warnings · system verify on 3995cb1c was red (244/1, a text contract pinning night-run's row-2 phrase), fixed in 8b1fd2ac; a54b5265 was committed past a failing precheck, repaired in d2e00727
+T1 · done · none
+T2 · done · none
+T3 · done · none
+T4 · done · none
+T5 · done · none
+T6 · done · none
