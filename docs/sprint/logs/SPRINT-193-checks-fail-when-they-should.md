@@ -96,3 +96,12 @@ builder-check · T3 · 1 contradictions · 0 questions · settled by coordinator
 builder-check · T4 · 0 contradictions · 2 questions · settled by coordinator: the gate script spawns qa-check directly; the run line prints before a red exit
 builder-check · T5 · 2 contradictions · 0 questions · settled: owner ruling adds the status line (scope-change); the gate names the runbook's Verify heading
 builder-check · T6 · 0 contradictions · 2 questions · settled by coordinator: line 845 at c6c0ea5a is L-255's; count 2 or higher implies nothing for count 1
+### 2026-12-13 | progress | T5 done: release-patch's push gate hands off to the repo's runbook and says prepared
+TASK-729, built inline in 0686c8c8. Reproduced first (D3): the gate's single line was `git push origin <branch>`, the line
+followed when 2.30.0 and 2.30.1 reached main with dist left at 2.29.1. Codex R1 NOT CLEAR: the gate named a fixed
+"release steps" section, which the bundled runbook template calls Deploy flow, so a consumer was sent to a missing section;
+fixed in the one bounded retry by naming the runbook's own headings. Codex R2 CLEAR. Exercise on two scratch repos: the
+bundled template rendered Deploy flow and its Verify heading; no runbook rendered the old push command plus the status line.
+The installed plugin still serves the old text, so the exercise applied the edited text by reading, not through the skill.
+consequence · T5 · behaviour:material · governance:low
+review · T5 · scoped-reviewer · behaviour:material · governance:low

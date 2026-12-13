@@ -26,12 +26,12 @@ preparation. Codex review §1. Shipped skill: consumer-facing. Recovery evidence
 
 ## Done when
 
-- [ ] When the repo has a deployment runbook, the push gate's manual step points to the runbook's release steps in
+- [x] When the repo has a deployment runbook, the push gate's manual step points to the runbook's release steps in ✓ 0686c8c8: with a runbook the gate's manual step is the runbook's release section by its own heading (bundled template: Deploy flow); without one the push command is unchanged; Codex R1 found the fixed heading, fixed, R2 CLEAR
       place of the generic single-branch push; with no runbook its push command is unchanged.
-- [ ] The push gate labels the result "prepared, not published" and names the runbook's verify step (or, with no
+- [x] The push gate labels the result "prepared, not published" and names the runbook's verify step (or, with no ✓ 0686c8c8: Status prepared, not published; Verify names the runbook's Verify heading, or says publishing is the owner's step; step 4 forbids released
       runbook, says publishing is the owner's step); the CHANGELOG entry the skill writes does not say "released".
-- [ ] Exercised on a scratch repo with a runbook and one without; CHANGELOG entry for the user-visible change.
-- [ ] Negative: release-patch still never runs `git push`, and a repo without a runbook gets the same push command as
+- [x] Exercised on a scratch repo with a runbook and one without; CHANGELOG entry for the user-visible change. ✓ scratch repos in the session scratchpad: the bundled template as runbook rendered Deploy flow and its Verify heading; no runbook rendered git push origin main; CHANGELOG Unreleased entry
+- [x] Negative: release-patch still never runs `git push`, and a repo without a runbook gets the same push command as ✓ the never-invokes-git-push rule and red flag stay; the no-runbook push line equals the old one; Codex R1 and R2 checked
       today.
 
 ## Touches
