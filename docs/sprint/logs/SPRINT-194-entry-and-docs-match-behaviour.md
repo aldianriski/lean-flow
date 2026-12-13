@@ -90,3 +90,4 @@ carrying a `G1:` body and no task file). Codex R1 NOT CLEAR: quick's G1 step alw
 and GUIDE.md's "Plan-mode approvals" line says the same thing, outside T2's Layers. Parked T2 pending an owner ruling on
 GUIDE.md (fix it under a scope-change, or file it as debt); its boxes stay open, and nothing else waits on it.
 consequence · T2 · behaviour:material · governance:high
+review · T2 · scoped-reviewer · behaviour:material · governance:high
