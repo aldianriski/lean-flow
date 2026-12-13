@@ -22,6 +22,10 @@ status: current
   task file; only your explicit pick runs it, G1 only, recorded in the commit body. Anywhere else, and for a riskier or
   multi-task request, intake runs first as before. The README's Quickstart says the same. Closes TD-328: a timed run had
   built untracked while the routing said it never does.
+- **`/prime` says "no ready work" when every backlog item is blocked** (SPRINT-194 T3, TASK-732). Its `Next:` now follows one
+  precedence: active sprint, ready backlog, ungroomed or `needs-info` items (`/triage`), then all-blocked, which names what
+  each item waits on and the active epic's next slice, or `/task-decomposer` for new work. Before, a groomed, blocked
+  backlog was sent to `/triage` straight after a triage pass.
 
 ## v2.30.2 — checks fail when they should, and a release says "prepared" (2026-12-13)
 
