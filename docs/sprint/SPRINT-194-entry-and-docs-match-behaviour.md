@@ -46,7 +46,7 @@ type checker. Maintainer-only; consumer install text stays as it is.
 **Acceptance:** a clean clone that follows only the setup doc reaches a green bare gate.
 
 ### T2 — Allow one untracked quick one-off on a repo with no task store `[size: S · risk: med · class: execution · HITL · J1]`
-Layers: `skills/orchestrator/SKILL.md` · `skills/orchestrator/references/mode-choice.md` · `README.md` · `CHANGELOG.md` · `TECH-DEBT.md`
+Layers: `skills/orchestrator/SKILL.md` · `skills/orchestrator/references/mode-choice.md` · `README.md` · `CHANGELOG.md` · `TECH-DEBT.md` · `GUIDE.md`
 Depends-on: none
 Cites: TASK-731 · TD-328 · `TODO.md`
 The SPRINT-189 timed run built untracked while intake routing says it never does; the owner ruled to allow it narrowly.
@@ -56,7 +56,7 @@ The orchestrator SKILL.md is at its cap, so the rule's detail lives in mode-choi
 untracked one-off with G1 in its commit message; any other repo or request is never offered it.
 
 ### T3 — Make prime say "no ready work" for groomed, blocked backlogs `[size: S · risk: low · class: execution · HITL · J1]`
-Layers: `skills/prime/SKILL.md` · `CHANGELOG.md`
+Layers: `skills/prime/SKILL.md` · `CHANGELOG.md` · `skills/flow/SKILL.md`
 Depends-on: none
 Cites: TASK-732
 Prime answered /triage right after a triage pass because "nothing ready" did not separate ungroomed from blocked work.
@@ -65,7 +65,7 @@ Prime answered /triage right after a triage pass because "nothing ready" did not
 `/task-decomposer`; the other Next lines are unchanged.
 
 ### T4 — State when a blocked task may join its blocker `[size: S · risk: low · class: execution · HITL · J1]`
-Layers: `skills/lean-doc-generator/references/sprint-by-reference.md` · `CHANGELOG.md`
+Layers: `skills/lean-doc-generator/references/sprint-by-reference.md` · `CHANGELOG.md` · `skills/lean-doc-generator/SKILL.md` · `skills/triage/SKILL.md`
 Depends-on: none
 Cites: TASK-733
 The co-promotion rule speaks only of task dependencies; TASK-723 and TASK-724 wait on evidence conditions instead.

@@ -139,3 +139,17 @@ review · T6 · scoped-reviewer · behaviour:low · governance:high
 - Parked T4 (TASK-733): the generator SKILL.md lifecycle row still summarises co-promotion as "every open blocker joins",
   and skills/triage/SKILL.md treats a cancelled dependency as satisfied. Recommend: fix both under a scope-change adding
   them to T4's Layers (the generator SKILL.md after T6's committed edit), then one Codex re-check. Unblock: the owner's ruling.
+### 2026-12-13 | questions answered
+Owner rulings, verbatim (popup): T2 "Fix under scope-change (Recommended)"; T3 "Fix under scope-change (Recommended)"; T4
+"Fix both (Recommended)". Each parked task resumes under its own scope-change below, with one Codex re-check of the fix.
+### 2026-12-13 | scope-change | T2/TASK-731 Layers gain GUIDE.md
+What broke: Codex R2 found `GUIDE.md`'s "Plan-mode approvals" line telling quick to record G1 on the task file, which the
+untracked one-off does not have. Impact: one clause in that file; no criterion changes. Owner ruling above; G2 re-confirmed.
+### 2026-12-13 | scope-change | T3/TASK-732 Layers gain the flow skill
+What broke: Codex R2 found `skills/flow/SKILL.md`'s Feed stage sending an all-blocked backlog to /triage, overriding prime's
+new no-ready-work line. Impact: Feed follows prime's precedence; no criterion changes. Owner ruling above; G2 re-confirmed.
+### 2026-12-13 | scope-change | T4/TASK-733 Layers gain the generator skill and the triage skill
+What broke: Codex R1 found `skills/lean-doc-generator/SKILL.md`'s lifecycle row summarising co-promotion as "every open
+blocker joins" and `skills/triage/SKILL.md` treating a cancelled dependency as satisfied. Impact: the row points to the
+reference's rule, and triage re-assesses a cancelled dependency; no criterion changes. T4 edits the generator skill after
+T6's committed edit. Owner ruling above; G2 re-confirmed.
