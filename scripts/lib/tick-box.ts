@@ -77,7 +77,11 @@ for (const { box } of pairs) { // validate every pair before any write
 }
 
 // Resolve a stamped sprint before writing; ambiguity must not silently bypass both checks.
-const fm = /^sprint:\s*(?:SPRINT-)?0*(\d+)\s*$/m.exec(text.split(/^---\s*$/m)[1] ?? "");
+const frontmatter = text.split(/^---\s*$/m)[1] ?? "";
+const stamps = frontmatter.split(/\r?\n/).filter(line => /^sprint[ \t]*:/i.test(line));
+if (stamps.length > 1) refuse(`${id} has duplicate sprint: fields -- nothing written`);
+const fm = /^sprint:[ \t]*(?:SPRINT-)?0*(\d+)[ \t]*$/.exec(stamps[0] ?? "");
+if (stamps.length && !fm) refuse(`${id} has an invalid sprint: field -- expected SPRINT-NNN or digits -- nothing written`);
 let sprint: string | undefined;
 if (fm) {
   const sprintDir = join(root, "docs", "sprint");

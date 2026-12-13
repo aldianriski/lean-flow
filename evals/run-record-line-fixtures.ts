@@ -160,6 +160,29 @@ try {
     check(`tick ${count} sprint matches: member hash-object unchanged`, git(root, "hash-object", "--no-filters", MEMBER) === before, r.out);
   });
 
+  // A present but unusable sprint field is not an unstamped standalone task.
+  for (const [name, stamp] of [
+    ["typo", "sprint: SPRINT-90X"],
+    ["empty", "sprint:"],
+    ["duplicate", "sprint: SPRINT-901\nsprint: SPRINT-902"],
+  ] as const) scenario(`tick with ${name} sprint field`, () => {
+    const root = fixture(`tick-stamp-${name}`, true);
+    const before = readFileSync(join(root, MEMBER), "utf8").replace(/^sprint:.*$/m, stamp);
+    put(root, MEMBER, before);
+    const r = writer(root, ["tick", "TASK-901", "1", "must not be written"]);
+    check(`tick ${name}: sprint field refused before writing`, r.code === 2 &&
+      /tick-box: .*sprint:.*nothing written/.test(r.out) && readFileSync(join(root, MEMBER), "utf8") === before, r.out);
+  });
+
+  scenario("tick with a bare-digit sprint stamp", () => {
+    const root = fixture("tick-stamp-bare-digits", true);
+    const initial = readFileSync(join(root, MEMBER), "utf8").replace(/^sprint: SPRINT-901$/m, "sprint: 901");
+    put(root, MEMBER, initial);
+    const r = wrote(root, ["tick", "TASK-901", "1", "bare-digit sprint evidence"]);
+    check("tick bare digits: exact tick and evidence", readFileSync(join(root, MEMBER), "utf8") === initial.replace("- [ ] first box", "- [x] first box ✓ bare-digit sprint evidence"));
+    check("tick bare digits: delegates both real checks", /check-sprint-by-reference: \d+ pass, 0 fail/.test(r) && /check-layers-completeness: \d+ pass, 0 fail/.test(r), r);
+  });
+
   scenario("tick without sprint stamp", () => {
     const root = fixture("tick-no-stamp");
     const initial = readFileSync(join(root, MEMBER), "utf8").replace(/^sprint:.*\r?\n/m, "");
