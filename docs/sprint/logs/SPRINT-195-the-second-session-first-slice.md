@@ -88,3 +88,20 @@ builder-check · T5 · 0 contradictions · 3 questions · owner ruling: done/ an
 builder-check · T6 · 1 contradictions · 3 questions · by coordinator: qa-check runs no test discovery, bunfig ignores examples/; overview joins Layers
 builder-check · T7 · 2 contradictions · 2 questions · by coordinator: explicit skills path; invocation forms from host docs, unconfirmed marked for TASK-744
 builder-check · T8 · 2 contradictions · 1 questions · by coordinator: failed install is an observed failure; Trial B and default-to-yes steps added
+
+### 2026-12-13 | progress | T3 done: prime advises closing a finished sprint; Codex review CLEAR in round 2
+Built inline by Claude (Opus 5.5). Before it, the first Codex launches (T1 and T2 builds, T3 review) failed with no work
+done: the host's outbound network timed out (github, chatgpt and openai unreachable, DNS fine, inside and outside the
+sandbox). The owner said to check again; the network had recovered, a probe answered, and all three re-launched.
+Change: prime Step 6 gains a first rung, a finished active sprint (every member in done/ or cancel/; elsewhere is open,
+even fully ticked) → `/lean-doc-generator close`, and the Next: line is matched per stream; mode-choice checks the
+finished sprint before the numbered mode rules, which apply only to open members; flow § Close already matched. prime is
+133 lines.
+Review: Codex gpt-6.2-sol, read-only. R1 NOT CLEAR, two Medium and one Low (mode-choice order, one Next: line vs per stream,
+three repos vs one); all three fixed in the one builder retry. R2 CLEAR, no findings. Codex tokens: R1 9,017.
+Exercise: a fresh reader followed the edited text on one scratch checkout through four states (finished → close; ticked
+but in review/ → mode advice; no active sprint → unchanged all-blocked line; two finished streams → one close line each).
+Evidence: docs/work/evidence/TASK-739/finished-sprint-exercise.md. CHANGELOG line follows after T1 and T2 land (D1 order).
+consequence · T3 · behaviour:material · governance:high
+review · T3 · scoped-reviewer · behaviour:material · governance:high
+### 2026-12-13 | scope-change | T2/TASK-738 Cites: what broke: the G2 census amendment names docs/product/governance-roadmap-2026-2027.md as an exclusion, and check-layers-completeness reads it as an implied touch (member-layers-incomplete, seen at T3's tick). Impact: none on scope; the path is cited, not touched, so it joins T2's Cites: line.

@@ -52,7 +52,7 @@ stamp still reaches both checks and an unstamped task still ticks standalone.
 ### T2 — Remove Kimi Code CLI support `[size: S · risk: low · class: execution · HITL · J1]`
 Layers: `.kimi-plugin/` · `README.md` · `INSTALL.md` · `GUIDE.md` · `docs/architecture/overview.md` · `docs/development/setup.md` · `scripts/lib/check-layers-observed.ts` · `scripts/lib/check-manifest-lockstep.sh` · `scripts/qa-check.sh` · `evals/run-layout-fixtures.ts` · `evals/run-manifest-lockstep-fixtures.sh` · `evals/run-layers-observed-test-fixtures.ts` · `docs/LEARNINGS.md` · `CHANGELOG.md`
 Depends-on: none
-Cites: TASK-738 · EPIC-028 D4
+Cites: TASK-738 · EPIC-028 D4 · `docs/product/governance-roadmap-2026-2027.md` (census exclusion)
 A deletion with no unknowns, run first so the later census of the old pitch never meets the Kimi manifest.
 
 **Acceptance:** `.kimi-plugin/` is gone, a census outside the named exclusions finds no Kimi reference, and the
