@@ -4,6 +4,7 @@ slug: checks-fail-when-they-should
 owner: Maintainer
 last_updated: 2026-12-13
 status: active
+plan_commit: 77500005
 update_trigger: sprint execute/close events
 ---
 
