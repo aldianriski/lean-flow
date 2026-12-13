@@ -74,3 +74,11 @@ builder-check · T3 · 2 contradictions · 1 questions · by coordinator: one li
 builder-check · T4 · 1 contradictions · 1 questions · by coordinator: blocked-by open while state blocked; a fixture isolates (c)
 builder-check · T5 · 1 contradictions · 0 questions · owner ruling: an unknown path is held
 builder-check · T6 · 0 contradictions · 2 questions · by coordinator: census after T2, 78 open low rows; resolved rows untouched
+### 2026-12-13 | progress | T1 done: the maintainer setup lists Bun and its install step
+TASK-730, built inline in 8d5221ab. The setup doc now lists git, POSIX sh, Bun at the engines version and `bun install
+--frozen-lockfile`, and validates with `bun run gate` and `bun test`; SECURITY.md's dependency pair names the two dev-only
+packages and the lockfile. Box 2 on a fresh clone of 8d5221ab on the off-host machine, which had no node_modules: the
+install added 6 packages and the bare gate read QA-CHECK 235 pass, 0 fail. That machine also has Node, so "no Node needed"
+stays a judgment from TypeScript 7's native type checker. Read-through review, per D2.
+consequence · T1 · behaviour:low · governance:low
+review · T1 · self-review · behaviour:low · governance:low
