@@ -45,10 +45,10 @@ Codex probe cases 5–6, reproduced 2026-12-13 on Bun 1.3.14 at 54afb06d.
 
 ## Done when
 
-- [ ] A stamped task's sprint resolves to exactly one file before anything is written; with 0 or ≥2 matches tick-box
+- [x] A stamped task's sprint resolves to exactly one file before anything is written; with 0 or ≥2 matches tick-box ✓ 53c03873: the sprint resolves before any write; 0 or 2 matches refuse with exit 2, the count and nothing written, hash unchanged (record-line harness)
       exits non-zero with a named refusal and the task file is byte-identical (`git hash-object` unchanged).
-- [ ] Retained must-FAIL fixtures for 0 and 2 matches in the record-line fixture harness; one run on a real member.
-- [ ] Negative: a task with no `sprint:` stamp still ticks and skips the checks as today; a stamped task with one match
+- [x] Retained must-FAIL fixtures for 0 and 2 matches in the record-line fixture harness; one run on a real member. ✓ the 0 and 2 cases fail on the unchanged tick-box and pass now (126 of 126); real member: this tick of TASK-727 resolved SPRINT-193 to one file, wrote, and ran both checks
+- [x] Negative: a task with no `sprint:` stamp still ticks and skips the checks as today; a stamped task with one match ✓ no-stamp, one-match and the L-338 after-tick policy fixtures stay green; scoped reviewer CLEAR
       ticks and reaches both freeze and layers checks; a checker failure after a valid tick keeps its current policy.
 
 ## Touches

@@ -151,3 +151,12 @@ sh and dash; bun run gate 236 pass, 0 fail with T2 landed. Lows for the close: t
 check-layers-observed's attribute() by hand and can drift; a miscased class value fails under a downgrade name.
 consequence · T2 · behaviour:material · governance:high
 review · T2 · scoped-reviewer · behaviour:material · governance:high
+### 2026-12-13 | progress | T3 done: a tick refuses a sprint stamp that resolves to zero or several files
+TASK-727, built by Codex in a worktree, landed in 53c03873. Reproduced first (D3): on the unchanged tick-box the 0- and
+2-match cases fail (6 checks) and the other 120 stay green. Scoped Sonnet review CLEAR in one round. Real member: TASK-727's
+own ticks resolved SPRINT-193 to one file and ran both checks. The first full gate truncated on host time (557 s against the
+520 s default budget, 5 harnesses unrun, reported as TRUNCATED, not as a verdict); the raised-budget rerun was 236 pass,
+0 fail. Lows for the close: tick-box's `.md` pattern sits in a template literal, so its dot matches any character (older than
+this sprint); the header's exit comment does not name the new refusal.
+consequence · T3 · behaviour:material · governance:high
+review · T3 · scoped-reviewer · behaviour:material · governance:high
