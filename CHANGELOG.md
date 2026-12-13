@@ -25,6 +25,9 @@ status: current
   single-branch push. Without a runbook the push command is the same, plus a status line saying publishing is your step. Its
   CHANGELOG entry no longer calls the prepared version released. lean-flow's 2.30.0 and 2.30.1 reached `main` while the
   `dist` branch installs read stayed at 2.29.1, because the old gate's one push line was followed and the runbook was not.
+- **Promote no longer lets `retain` defer a learning** (SPRINT-193 T6, TASK-736). A learning seen twice is promoted at that
+  promote; for a learning, `retain` only means a promoted rule stays where it already is, so a `promoted: no` line never
+  carries it. A `.cap-dispositions` row may still use `retain`. L-255 had sat unpromoted through eight promotes this way.
 
 ## v2.30.1 — the knowledge index keeps metadata from CRLF files (2026-12-12)
 
