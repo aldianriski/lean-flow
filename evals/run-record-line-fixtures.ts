@@ -18,8 +18,8 @@ let fail = 0;
 const scratch = mkdtempSync(join(FIXTURES, ".tmp-"));
 const env = { ...process.env, GIT_CONFIG_GLOBAL: process.platform === "win32" ? "NUL" : "/dev/null", GIT_CONFIG_NOSYSTEM: "1" };
 
-function run(cwd: string, cmd: string, args: string[]) {
-  const r = spawnSync(cmd, args, { cwd, env, encoding: "utf8" });
+function run(cwd: string, cmd: string, args: string[], extraEnv: Record<string, string> = {}) {
+  const r = spawnSync(cmd, args, { cwd, env: { ...env, ...extraEnv }, encoding: "utf8" });
   return { code: r.status, out: `${r.stdout ?? ""}${r.stderr ?? ""}${r.error ?? ""}` };
 }
 function git(cwd: string, ...args: string[]) {
@@ -51,8 +51,8 @@ function fixture(name: string, history = false) {
   }
   return root;
 }
-function writer(root: string, args: string[]) {
-  return run(root, process.execPath, ["--no-env-file", WRITER, ...args, "--root", root]);
+function writer(root: string, args: string[], extraEnv: Record<string, string> = {}) {
+  return run(root, process.execPath, ["--no-env-file", WRITER, ...args, "--root", root], extraEnv);
 }
 function wrote(root: string, args: string[]) {
   const r = writer(root, args);
@@ -206,6 +206,83 @@ try {
     git(tc, "add", MEMBER);
     const rtc = writer(tc, ["precheck", "TASK-901", "--subject", "wip: no sprint subject", "--trailer", "TASK-901"]);
     check("precheck trailer clean: the member's own file under its trailer passes, not UNATTRIBUTED", rtc.code === 0 && !/^FAIL/m.test(rtc.out), rtc.out);
+  });
+
+  // TASK-725: correcting disk without re-staging must never clear a staged finding.
+  scenario("precheck staged snapshot", () => {
+    const pre = (root: string, subject = "sprint(901): coordinator write") => writer(root, ["precheck", "TASK-901", "--subject", subject]);
+    const cases = [
+      { name: "member", path: MEMBER, file: "staged-invalid-member.md", finding: "member-layers-incomplete", fix: (text: string) => text.replace(" `undeclared.md`", "") },
+      { name: "corpus", path: "docs/research/note.md", file: "staged-dangling-note.md", finding: "corpus dangling refs: note.md:TASK-1", fix: (text: string) => text.replace("[TASK-1]", "[]") },
+    ];
+    for (const c of cases) {
+      const root = fixture(`precheck-snapshot-${c.name}`, true);
+      const invalid = readFileSync(join(FIXTURES, c.file), "utf8");
+      put(root, c.path, invalid);
+      git(root, "add", c.path);
+      const index = git(root, "write-tree");
+      const before = pre(root);
+      check(`precheck snapshot ${c.name}: staged defect gets ${c.finding}`, before.code === 1 && before.out.includes(`FAIL  ${c.finding}`), before.out);
+      put(root, c.path, c.fix(invalid));
+      const corrected = snapshot(root);
+      const after = pre(root);
+      check(`precheck snapshot ${c.name}: unstaged correction still gets ${c.finding}`, after.code === 1 && after.out.includes(`FAIL  ${c.finding}`), after.out);
+      check(`precheck snapshot ${c.name}: index and working copy unchanged by precheck`, git(root, "write-tree") === index && snapshot(root) === corrected);
+    }
+
+    const log = fixture("precheck-snapshot-log", true);
+    put(log, LOG, "# Execution Log\nconsequence · T1 · behaviour:material · governance:low\n");
+    git(log, "add", LOG);
+    put(log, LOG, readFileSync(join(log, LOG), "utf8") + "review · T1 · scoped-reviewer · behaviour:material · governance:low\n");
+    const review = pre(log);
+    check("precheck snapshot log: unstaged review cannot clear review-depth-material-absent", review.code === 1 && /^FAIL  review-depth-material-absent:/m.test(review.out), review.out);
+
+    const plan = fixture("precheck-snapshot-plan", true);
+    put(plan, "src/a.ts", "export {};\n");
+    git(plan, "add", "src/a.ts");
+    put(plan, SPRINT, readFileSync(join(plan, SPRINT), "utf8").replace("Layers:", "Layers: `src/a.ts`"));
+    const layers = pre(plan, "sprint(901) T1: change source");
+    check("precheck snapshot Plan: unstaged Layers cannot cover a staged file", layers.code === 1 && /^FAIL  .*layers observed: changed by a task that never declared it: T1:src\/a\.ts$/m.test(layers.out), layers.out);
+
+    const clean = fixture("precheck-snapshot-control", true);
+    put(clean, MEMBER, readFileSync(join(clean, MEMBER), "utf8").replace("- [ ] first box", "- [x] first box ✓ checked"));
+    git(clean, "add", MEMBER);
+    const before = pre(clean);
+    // Both a tracked log and an untracked research note are unrelated to the staged member.
+    put(clean, LOG, "# Execution Log\nconsequence · T1 · behaviour:material · governance:low\n");
+    put(clean, "docs/research/unstaged.md", readFileSync(join(FIXTURES, "staged-dangling-note.md"), "utf8"));
+    const after = pre(clean);
+    check("precheck snapshot control: unrelated unstaged defects leave one identical PASS line", before.code === 0 && after.code === 0 && after.out === before.out && (after.out.match(/^record-line precheck: PASS/gm) ?? []).length === 1 && !/^FAIL/m.test(after.out), after.out);
+  });
+
+  scenario("precheck snapshot lifecycle", () => {
+    const root = fixture("precheck-snapshot-lifecycle", true);
+    const temp = join(scratch, "precheck-temp");
+    mkdirSync(temp);
+    const tempEnv = { TMPDIR: temp, TMP: temp, TEMP: temp };
+    const args = ["precheck", "TASK-901", "--subject", "sprint(901): coordinator write"];
+    const clean = writer(root, args, tempEnv);
+    check("precheck snapshot: temporary root removed after PASS", clean.code === 0 && /^record-line precheck: PASS/m.test(clean.out) && readdirSync(temp).length === 0, clean.out);
+    put(root, MEMBER, readFileSync(join(FIXTURES, "staged-invalid-member.md"), "utf8"));
+    git(root, "add", MEMBER);
+    const finding = writer(root, args, tempEnv);
+    check("precheck snapshot: temporary root removed after finding", finding.code === 1 && /^FAIL  member-layers-incomplete/m.test(finding.out) && readdirSync(temp).length === 0, finding.out);
+    // An index entry pointing at an absent blob makes checkout-index fail after partially copying docs/.
+    git(root, "update-index", "--add", "--cacheinfo", "100644", "1".repeat(40), "docs/research/missing.md");
+    const before = snapshot(root);
+    const broken = writer(root, args, tempEnv);
+    check("precheck snapshot: materialisation failure refuses by name, never PASS, and cleans up", broken.code === 2 && /record-line: staged-snapshot: cannot materialise/.test(broken.out) && !/precheck: PASS/.test(broken.out) && readdirSync(temp).length === 0 && snapshot(root) === before, broken.out);
+  });
+
+  scenario("precheck linked worktree", () => {
+    const source = fixture("precheck-worktree-source", true);
+    const root = join(scratch, "precheck-worktree");
+    git(source, "worktree", "add", "--detach", root, "HEAD");
+    put(root, MEMBER, readFileSync(join(FIXTURES, "staged-invalid-member.md"), "utf8"));
+    git(root, "add", MEMBER);
+    put(root, MEMBER, readFileSync(join(FIXTURES, "member.md"), "utf8"));
+    const result = writer(root, ["precheck", "TASK-901", "--subject", "sprint(901): coordinator write"]);
+    check("precheck linked worktree: reads its own index through the .git pointer", result.code === 1 && /^FAIL  member-layers-incomplete/m.test(result.out), result.out);
   });
 
   // Must-FAIL: a multi-box tick whose second box breaks layers completeness exits 1 and prints the FAIL.

@@ -11,7 +11,8 @@
 // check-sprint-by-reference.ts. Exit 2 refuses before writing; tick-box exit 1 means
 // the tick WAS written but a downstream gate failed, and is passed through unchanged.
 import { spawnSync } from "node:child_process";
-import { appendFileSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmdirSync, statSync } from "node:fs";
+import { appendFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmdirSync, rmSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { basename, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FOLDERS, parsePlan, resolveMembersChecked, scanBlocks, sprintNumber } from "./sprint-members.ts";
@@ -80,6 +81,25 @@ function task(root: string, id: string): string {
 // the attributed task's Layers -- check-layers-observed's own attribute()/covers()/exclusions; (d) dangling corpus refs --
 // check-corpus-refs.ts, which qa-check.sh also calls. No new rule: each finding is the gate's text. Exit 0 PASS, 1 findings.
 function precheck(root: string, id: string, subject: string, trailer: string): number {
+  const git = (...args: string[]) => spawnSync("git", args, { cwd: root, encoding: "utf8" });
+  // --absolute-git-dir also resolves linked worktrees, whose .git is a pointer file.
+  const repo = git("rev-parse", "--absolute-git-dir");
+  const docs = git("ls-files", "-z", "--", "docs/");
+  if (repo.error || repo.status !== 0 || docs.error || docs.status !== 0) refuse("staged-snapshot", "cannot read the git index");
+  let snapshot: string;
+  try { snapshot = mkdtempSync(join(tmpdir(), "record-line-precheck-")); }
+  catch { return refuse("staged-snapshot", "cannot create a temporary directory"); }
+  try {
+    const checkout = spawnSync("git", ["checkout-index", `--prefix=${snapshot.replace(/\\/g, "/")}/`, "-z", "--stdin"], {
+      cwd: root, input: docs.stdout, encoding: "utf8",
+    });
+    if (checkout.error || checkout.status !== 0) refuse("staged-snapshot", "cannot materialise docs/ from the git index");
+    return precheckSnapshot(real("staged-snapshot", snapshot), root, repo.stdout.trim(), id, subject, trailer);
+  } finally {
+    rmSync(snapshot, { recursive: true, force: true });
+  }
+}
+function precheckSnapshot(root: string, repoRoot: string, gitDir: string, id: string, subject: string, trailer: string): number {
   const member = task(root, id);
   const mtext = readFileSync(member, "utf8").replace(/\r\n/g, "\n");
   const fm = /^sprint:\s*(?:SPRINT-)?0*(\d+)\s*$/m.exec(mtext.split(/^---\s*$/m)[1] ?? "");
@@ -94,11 +114,12 @@ function precheck(root: string, id: string, subject: string, trailer: string): n
   const runs: [string, string, string[]][] = [["layers-completeness", process.execPath, ["--no-env-file", lib("check-layers-completeness.ts"), rel]]];
   if (existsSync(join(root, logRel))) runs.push(["review-depth", "sh", [lib("check-review-depth.sh"), logRel]]);
   for (const [name, cmd, args] of runs) {
-    const r = spawnSync(cmd, args, { cwd: root, encoding: "utf8" });
+    // Content comes from the snapshot; any checker history/index queries still use the real repository.
+    const r = spawnSync(cmd, args, { cwd: root, env: { ...process.env, GIT_DIR: gitDir }, encoding: "utf8" });
     const fails = `${r.stdout ?? ""}`.split(/\r?\n/).filter((l) => /^FAIL/.test(l));
     if (r.status !== 0 || r.error) findings.push(...(fails.length > 0 ? fails : [`FAIL  ${name}: exit ${r.status} ${r.error ?? ""}`.trimEnd()]));
   }
-  const g = spawnSync("git", ["diff", "--cached", "--name-only", "--no-renames"], { cwd: root, encoding: "utf8" }); // both paths of a move, as the gate reads a commit
+  const g = spawnSync("git", ["diff", "--cached", "--name-only", "--no-renames"], { cwd: repoRoot, encoding: "utf8" }); // both paths of a move, as the gate reads a commit
   if (g.status !== 0) refuse("staged", "git diff --cached failed");
   const staged = g.stdout.split(/\r?\n/).filter(Boolean);
   const plan = parsePlan(readFileSync(join(root, rel), "utf8").replace(/\r\n/g, "\n"));
