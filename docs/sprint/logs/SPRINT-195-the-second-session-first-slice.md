@@ -39,3 +39,7 @@ Composition: 8 members, epic EPIC-028, no stream; 6 size S and 2 size M, none L;
 G2 notes: (1) D1's shared-file order is the Plan order; (2) A1's caps are rechecked per task; (3) T7's manifest
 directory name is provisional until G2 reads Antigravity's docs; (4) the release kind is ruled at the batch G2 (D3).
 G1 and G2 are not yet signed; `gates_signed` is omitted from the frontmatter until both are signed.
+
+### 2026-12-13 | handoff | start SPRINT-195: batch G1/G2 sweep, then T1 onward
+handoff-status: live
+handoff-path: C:\Users\HYPE AMD\AppData\Local\Temp\handoff-sprint-195-start.md
