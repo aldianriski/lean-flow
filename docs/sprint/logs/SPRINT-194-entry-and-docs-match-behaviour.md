@@ -129,3 +129,13 @@ rows keep their text. Close's tech-debt line names the vocabulary on its existin
 of 11). Codex CLEAR in one round, after re-running the count itself.
 consequence · T6 · behaviour:low · governance:high
 review · T6 · scoped-reviewer · behaviour:low · governance:high
+### 2026-12-13 | progress | open questions at exit
+- Parked T2 (TASK-731): GUIDE.md "Plan-mode approvals" says quick records G1 on the task file, which the untracked one-off
+  has none of. Recommend: fix it under a scope-change adding GUIDE.md to T2's Layers, one clause, then one Codex re-check.
+  Unblock: the owner's ruling.
+- Parked T3 (TASK-732): skills/flow/SKILL.md's Feed stage sends an all-blocked backlog to /triage, overriding prime's new
+  no-ready-work line. Recommend: fix it under a scope-change adding that file to T3's Layers, then one Codex re-check.
+  Unblock: the owner's ruling.
+- Parked T4 (TASK-733): the generator SKILL.md lifecycle row still summarises co-promotion as "every open blocker joins",
+  and skills/triage/SKILL.md treats a cancelled dependency as satisfied. Recommend: fix both under a scope-change adding
+  them to T4's Layers (the generator SKILL.md after T6's committed edit), then one Codex re-check. Unblock: the owner's ruling.
