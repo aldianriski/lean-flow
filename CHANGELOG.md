@@ -29,6 +29,12 @@ status: current
 - **A blocked task joins a sprint only beside a predecessor that joins** (SPRINT-194 T4, TASK-733). Promote's co-promotion
   rule now also requires no open `blocked-by:` condition, and re-assesses a cancelled predecessor instead of treating it as
   delivered. A task waiting on a measurement stays in the backlog even when every task it depends on is done.
+- **migrate keeps a path in place until its outside readers are clear** (SPRINT-194 T5, TASK-734). Its one question now asks
+  you to confirm the remaining paths clear, or name the ones with outside readers (and which are critical) and the ones you
+  don't know. An unanswered or unknown path is reported as unknown and held like a critical one, until you confirm a
+  coordinated change or a compatible transition; an owner-action line alone no longer releases it. A critical or unknown
+  reader of `TODO.md` pauses a v1 conversion before it writes. Before, an unanswered path counted as having no outside
+  reader, and TASK-716's trial moved a setup doc a deploy job still read.
 
 ## v2.30.2 — checks fail when they should, and a release says "prepared" (2026-12-13)
 
