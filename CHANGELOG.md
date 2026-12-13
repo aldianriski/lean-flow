@@ -17,6 +17,9 @@ status: current
 ## [Unreleased]
 
 ### Changed
+- **The maintainer setup lists what the gate needs** (SPRINT-194 T1, TASK-730): git, POSIX sh, Bun at the `engines` version
+  and `bun install --frozen-lockfile`. It used to say there was no install step, though the gate's typecheck leg fails without one.
+  Maintainer-only; consumer install steps are unchanged.
 - **One untracked quick one-off, on a repo with no task store** (SPRINT-194 T2, TASK-731). `/orchestrator quick` on a repo
   with neither `docs/work/` nor `TODO.md` may offer, beside `/task-decomposer` first, to build one low-risk change with no
   task file; only your explicit pick runs it, G1 only, recorded in the commit body. Anywhere else, and for a riskier or

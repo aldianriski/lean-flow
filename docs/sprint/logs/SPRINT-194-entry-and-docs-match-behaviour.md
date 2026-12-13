@@ -181,3 +181,7 @@ T4 · done · none
 T5 · done · none
 T6 · done · none
 run · cost unavailable · turns unavailable · wall unavailable · 6 of 6 units · coordinator inline + 1 Sonnet builder-check + 9 Codex reviews (about 400k Codex tokens)
+### 2026-12-13 | close | SPRINT-194 closed: 6 of 6 delivered, 23 of 23 DoD, PLAN_EXHAUSTED; Retro and buckets in the sprint file
+System verify at 8b1fd2ac (VPS, QA_FULL): QA-CHECK 245 pass, 0 fail; `bun test` 671 pass, 0 fail. `check-sprint-by-reference
+--close`: 14 pass, 0 fail. Buckets: Shipped → CHANGELOG [Unreleased] (T1 to T6 under Changed) · Tech debt → none new ·
+Follow-ups → none · Learnings → L-339 and L-251 failed sightings, L-341 (count 1). No handoff entries to reconcile; no epic.

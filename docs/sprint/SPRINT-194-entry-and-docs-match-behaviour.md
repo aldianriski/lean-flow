@@ -3,7 +3,7 @@ sprint: 194
 slug: entry-and-docs-match-behaviour
 owner: Maintainer
 last_updated: 2026-12-13
-status: active
+status: closed
 plan_commit: b70df94a
 gates_signed: G1,G2 @ 278b054f
 update_trigger: sprint execute/close events
@@ -122,5 +122,35 @@ vocabulary.
 
 | File | Task | Change (WHY) | Risk | Test |
 |------|------|--------------|------|------|
+| `docs/development/setup.md` · `SECURITY.md` | T1 | the maintainer path lists Bun and `bun install --frozen-lockfile`; the dependency pair names the dev-only lockfile | Low | fresh clone on the VPS: bare gate 235/0 |
+| `skills/orchestrator/SKILL.md` · `skills/orchestrator/references/mode-choice.md` · `README.md` · `GUIDE.md` · `CHANGELOG.md` · `TECH-DEBT.md` | T2 | one owner-picked untracked quick one-off on a repo with no task store, G1 in the commit body; TD-328 resolved | Med | three scratch repos; Codex R1 fix + GUIDE re-check CLEAR |
+| `skills/prime/SKILL.md` · `skills/flow/SKILL.md` · `skills/orchestrator/references/night-run.md` · `CHANGELOG.md` | T3 | prime, flow and night run send an all-blocked backlog to a no-ready-work line, never /triage | Med | 54afb06d tree + three fixtures; Codex CLEAR after siblings |
+| `skills/lean-doc-generator/references/sprint-by-reference.md` · `skills/lean-doc-generator/SKILL.md` · `skills/triage/SKILL.md` · `CHANGELOG.md` | T4 | a blocked task co-promotes only beside a joining predecessor with no open condition; triage re-assesses a cancelled dependency | Low | TASK-723 and TASK-724 stay out; Codex re-check CLEAR |
+| `skills/lean-doc-generator/references/migration-map.md` · `CHANGELOG.md` | T5 | an unknown or critical outside reader holds its path; a TODO.md one pauses a v1 conversion | Med | three scratch repos; v1-to-v2 101/0; Codex CLEAR |
+| `TECH-DEBT.md` · `skills/lean-doc-generator/SKILL.md` · `CHANGELOG.md` | T6 | 78 open rows read minor; close names the severity vocabulary | Low | two-selector census 121/121, word-diff 78/78; Codex CLEAR |
 
 ## Retro
+
+**Retrieval check**: yes, two promoted rules failed. L-339, promoted at this very promote, failed twice: a54b5265 went past a
+precheck that printed two findings, because the commit was chained with `;`, and a later PASS over 0 staged files went
+unread. Both were caught, and every later commit was gated on the PASS and the expected count. L-251 failed once: the census
+of night-run.md's readers was cut by `head`, so a text contract went unrun and system verify read 244/1 until 8b1fd2ac.
+
+**Cost**: one coordinator session building all six inline, one Sonnet builder check, and nine Codex reviews (about 400k
+Codex tokens, 35k to 51k each). Review rounds: T1 read-through, T2 3, T3 4, T4 2, T5 1, T6 1. Three parks, asked in one
+exit round plus one follow-up question. System verify twice (244/1, then 245/0 with 671/0). Session token totals and wall
+time were not read.
+
+**Worked**
+- Codex's sibling findings were real every time: each one named a shipped file still stating the rule the task changed.
+- Park, continue, ask at the end kept T5 and T6 moving while T2 to T4 waited, and all three parks went to one popup.
+- Gating each commit on the precheck's PASS and its staged count, after the first slip, caught the 0-file PASS.
+
+**Friction**
+- Five sibling restatements surfaced one review at a time, costing three parks and four extra Codex rounds (L-341).
+- `record-line move` stages a rename that a path-limited work commit leaves behind, and the precheck judges the whole
+  staged snapshot, so renames had to be unstaged and restaged with `git add -A` at done time.
+- A text contract in evals/ pinned wording T3 changed; a capped census missed it (L-251).
+
+**Pattern candidate**
+- L-341 (count 1): before G2, census every shipped file that restates the rule a task changes, and put them in `Layers:`.
