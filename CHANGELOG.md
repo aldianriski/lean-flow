@@ -25,7 +25,8 @@ status: current
 - **`/prime` says "no ready work" when every backlog item is blocked** (SPRINT-194 T3, TASK-732). Its `Next:` now follows one
   precedence: active sprint, ready backlog, ungroomed or `needs-info` items (`/triage`), then all-blocked, which names what
   each item waits on and the active epic's next slice, or `/task-decomposer` for new work. Before, a groomed, blocked
-  backlog was sent to `/triage` straight after a triage pass. `/flow`'s Feed stage routes the same way.
+  backlog was sent to `/triage` straight after a triage pass. `/flow`'s Feed stage routes the same way, and a night
+  run asked for on an all-blocked backlog starts nothing and reports the same line.
 - **A blocked task joins a sprint only beside a predecessor that joins** (SPRINT-194 T4, TASK-733). Promote's co-promotion
   rule now also requires no open `blocked-by:` condition, and re-assesses a cancelled predecessor instead of treating it as
   delivered. A task waiting on a measurement stays in the backlog even when every task it depends on is done. `/triage` no
