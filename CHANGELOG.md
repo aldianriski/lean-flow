@@ -26,6 +26,9 @@ status: current
   precedence: active sprint, ready backlog, ungroomed or `needs-info` items (`/triage`), then all-blocked, which names what
   each item waits on and the active epic's next slice, or `/task-decomposer` for new work. Before, a groomed, blocked
   backlog was sent to `/triage` straight after a triage pass.
+- **A blocked task joins a sprint only beside a predecessor that joins** (SPRINT-194 T4, TASK-733). Promote's co-promotion
+  rule now also requires no open `blocked-by:` condition, and re-assesses a cancelled predecessor instead of treating it as
+  delivered. A task waiting on a measurement stays in the backlog even when every task it depends on is done.
 
 ## v2.30.2 — checks fail when they should, and a release says "prepared" (2026-12-13)
 
