@@ -112,3 +112,12 @@ either. Parked T4 pending an owner ruling on those two lines (fix under a scope-
 open, and nothing else waits on it.
 consequence · T4 · behaviour:low · governance:high
 review · T4 · scoped-reviewer · behaviour:low · governance:high
+### 2026-12-13 | progress | T5 done: migrate keeps a path in place until its outside readers are clear
+TASK-734, built inline in 83f8b432. Migrate's one question now asks for a clear confirmation, named readers with critical
+ones marked, and unknown ones; an unanswered or unknown path is reported unknown and held like a critical one (owner ruling
+at G2), and only a confirmed transition releases it; a critical or unknown reader of TODO.md pauses a v1 conversion before
+its first write. Exercised by reading on three scratch repos (installed plugin serves 2.30.2, D3): a deploy-read setup doc
+stays put, a v1 repo whose CI reads TODO.md pauses, a clear repo proceeds on one question. v1-to-v2 fixtures 101 pass, 0
+fail; the gate's headless-cue leg reads cues this edit left alone. Codex CLEAR in one round.
+consequence · T5 · behaviour:material · governance:high
+review · T5 · scoped-reviewer · behaviour:material · governance:high
