@@ -5,6 +5,7 @@ owner: Maintainer
 last_updated: 2026-12-13
 status: active
 plan_commit: 77500005
+gates_signed: G1,G2 @ 64306c59
 update_trigger: sprint execute/close events
 ---
 
