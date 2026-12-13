@@ -119,3 +119,14 @@ that qa-check's verdict print is the last statement before its exit; T4's bindin
 them, so the guard's contract changes with the design and its harness must follow. The second fail is a typecheck error in
 T4's own new test. Impact: one evals file joins T4's Layers; no criterion changes. The guard is updated to the new contract
 (the verdict print is followed only by its run-id print and the exit), never squeezed onto one line to pass. G2 re-confirmed.
+### 2026-12-13 | progress | T4 done: the QA verdict binds to the outer run, after one fix for reds T4 introduced
+TASK-728, built by Codex in a worktree and landed in 25892310. Reproduced first (D3): the 16 new tests fail on the unchanged
+scripts, every pre-existing test stays green there. Scoped Sonnet review CLEAR on both axes, one evidence gap (the real gate
+run). That run, on 25892310, went red: 234 pass and 2 fail, a typecheck error in the new test and the conformance-line guard,
+which pinned the verdict print as the last statement before the exit. I had committed on the targeted tests alone, so a red
+gate reached history for one commit. Fixed in 63343e9b under a scope-change (0e0ef38f): the guard pins the new contract and
+still reddens on a seeded extra line, 13 of 14 with the sibling cases green, seed cmp-checked and parsing. bun run gate then
+236 pass, 0 fail, bound to its run id. D1 order note: T4 landed its debt-ledger edit before T2, the reverse of D1, since T4
+finished first; T2 builds on top.
+consequence · T4 · behaviour:material · governance:high
+review · T4 · scoped-reviewer · behaviour:material · governance:high
