@@ -121,3 +121,11 @@ stays put, a v1 repo whose CI reads TODO.md pauses, a clear repo proceeds on one
 fail; the gate's headless-cue leg reads cues this edit left alone. Codex CLEAR in one round.
 consequence · T5 · behaviour:material · governance:high
 review · T5 · scoped-reviewer · behaviour:material · governance:high
+### 2026-12-13 | progress | T6 done: open debt rows read minor, and close names the severity vocabulary
+TASK-735, built inline in 3b47c09f. Census at execution, after T2 resolved TD-328, by a row-header grep and an awk field
+split that agree: 121 open, 78 of them low; after the scripted rewrite (78 matches asserted), 121 open and none outside
+trivial · minor · medium · high; the word-diff holds exactly 78 low-to-minor changes and nothing else; the 6 resolved low
+rows keep their text. Close's tech-debt line names the vocabulary on its existing line (SKILL.md stays at 139; density 10
+of 11). Codex CLEAR in one round, after re-running the count itself.
+consequence · T6 · behaviour:low · governance:high
+review · T6 · scoped-reviewer · behaviour:low · governance:high
