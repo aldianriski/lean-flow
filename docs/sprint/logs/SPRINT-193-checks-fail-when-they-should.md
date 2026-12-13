@@ -160,3 +160,6 @@ own ticks resolved SPRINT-193 to one file and ran both checks. The first full ga
 this sprint); the header's exit comment does not name the new refusal.
 consequence · T3 · behaviour:material · governance:high
 review · T3 · scoped-reviewer · behaviour:material · governance:high
+### 2026-12-13 | handoff | close SPRINT-193 and prepare v2.30.2 in a fresh session
+handoff-status: live
+handoff-path: C:\Users\HYPE AMD\AppData\Local\Temp\handoff-sprint-193-close.md
