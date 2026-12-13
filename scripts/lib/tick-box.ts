@@ -75,6 +75,19 @@ for (const { box } of pairs) { // validate every pair before any write
   if (box < 1 || !b) refuse(`${id} has ${n} top-level box(es) under ## Done when; box ${box} is out of range -- nothing written`);
   if (b.ticked) refuse(`${id} box ${box} is already ticked -- nothing written`);
 }
+
+// Resolve a stamped sprint before writing; ambiguity must not silently bypass both checks.
+const fm = /^sprint:\s*(?:SPRINT-)?0*(\d+)\s*$/m.exec(text.split(/^---\s*$/m)[1] ?? "");
+let sprint: string | undefined;
+if (fm) {
+  const sprintDir = join(root, "docs", "sprint");
+  const sprints = existsSync(sprintDir)
+    ? readdirSync(sprintDir).filter((f) => new RegExp(`^SPRINT-0*${fm[1]}-.*\.md$`).test(f))
+    : [];
+  if (sprints.length !== 1) refuse(`SPRINT-${fm[1]} resolves to ${sprints.length} top-level file(s) in docs/sprint/ -- expected exactly one -- nothing written`);
+  sprint = join(sprintDir, sprints[0]!);
+}
+
 for (const { box, evidence } of pairs) {
   const at = boxes[box - 1]!.i;
   parts[at] = parts[at]!.replace(/^- \[ \]/, "- [x]") + ` \u2713 ${evidence}`;
@@ -82,20 +95,10 @@ for (const { box, evidence } of pairs) {
 writeFileSync(file, parts.join(""));
 for (const { box } of pairs) console.log(`tick-box: ${id} box ${box} ticked in ${file.slice(root.length + 1).split("\\").join("/")}`);
 
-const fm = /^sprint:\s*(?:SPRINT-)?0*(\d+)\s*$/m.exec(text.split(/^---\s*$/m)[1] ?? "");
-if (!fm) {
+if (!sprint) {
   console.log("tick-box: no sprint: stamp on the member -- freeze and layers checks skipped");
   process.exit(0);
 }
-const sprintDir = join(root, "docs", "sprint");
-const sprints = existsSync(sprintDir)
-  ? readdirSync(sprintDir).filter((f) => new RegExp(`^SPRINT-0*${fm[1]}-.*\.md$`).test(f))
-  : [];
-if (sprints.length !== 1) {
-  console.log(`tick-box: SPRINT-${fm[1]} resolves to ${sprints.length} top-level file(s) in docs/sprint/ -- checks skipped`);
-  process.exit(0);
-}
-const sprint = join(sprintDir, sprints[0]!);
 
 let failed = false;
 for (const [name, script] of [["freeze", FREEZE], ["layers-completeness", LAYERS]] as const) {

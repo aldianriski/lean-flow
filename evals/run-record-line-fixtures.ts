@@ -148,6 +148,26 @@ try {
     check("tick: downstream FAIL stays visible, exit 1 preserves tick-box contract", bad.code === 1 && /FAIL  member-layers-incomplete/.test(bad.out) && /^tick-box: TASK-901 box 2 stays ticked, but a gate checker FAILed/m.test(bad.out) && /- \[x\] second box ✓ checked `undeclared.md`/.test(readFileSync(join(root, MEMBER), "utf8")), bad.out);
   });
 
+  // TASK-727: sprint resolution must refuse before writing, through the real tick delegation.
+  for (const count of [0, 2]) scenario(`tick with ${count} sprint matches`, () => {
+    const root = fixture(`tick-sprint-${count}`);
+    const sprint = readFileSync(join(FIXTURES, "sprint.md"), "utf8");
+    for (let i = 0; i < count; i++) put(root, `docs/sprint/SPRINT-901-${i}.md`, sprint);
+    const before = git(root, "hash-object", "--no-filters", MEMBER);
+    const r = writer(root, ["tick", "TASK-901", "1", "must not be written"]);
+    check(`tick ${count} sprint matches: exit 2`, r.code === 2, `exit ${r.code}: ${r.out}`);
+    check(`tick ${count} sprint matches: named refusal with count and nothing written`, r.out.includes(`tick-box: SPRINT-901 resolves to ${count} top-level file(s) in docs/sprint/ -- expected exactly one -- nothing written`), r.out);
+    check(`tick ${count} sprint matches: member hash-object unchanged`, git(root, "hash-object", "--no-filters", MEMBER) === before, r.out);
+  });
+
+  scenario("tick without sprint stamp", () => {
+    const root = fixture("tick-no-stamp");
+    const initial = readFileSync(join(root, MEMBER), "utf8").replace(/^sprint:.*\r?\n/m, "");
+    put(root, MEMBER, initial);
+    const r = wrote(root, ["tick", "TASK-901", "1", "no sprint evidence"]);
+    check("tick no stamp: exact tick and evidence, checks skipped", readFileSync(join(root, MEMBER), "utf8") === initial.replace("- [ ] first box", "- [x] first box ✓ no sprint evidence") && r.includes("tick-box: no sprint: stamp on the member -- freeze and layers checks skipped") && !/check-sprint-by-reference:|check-layers-completeness:/.test(r), r);
+  });
+
   // TASK-721 (L-326): several boxes in one call, each gate checker run once; every pair validated before any write.
   scenario("multi-box tick", () => {
     const root = fixture("tick-multi", true);
