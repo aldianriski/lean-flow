@@ -35,6 +35,9 @@ status: current
   coordinated change or a compatible transition; an owner-action line alone no longer releases it. A critical or unknown
   reader of `TODO.md` pauses a v1 conversion before it writes. Before, an unanswered path counted as having no outside
   reader, and TASK-716's trial moved a setup doc a deploy job still read.
+- **Sprint close files debt in the declared severity vocabulary** (SPRINT-194 T6, TASK-735). Close's tech-debt line now names
+  trivial · minor · medium · high, the set the ledger template declares. lean-flow's own 78 open rows that said `low` now say
+  `minor` (owner ruling: they mean the same); resolved rows keep their text.
 
 ## v2.30.2 — checks fail when they should, and a release says "prepared" (2026-12-13)
 

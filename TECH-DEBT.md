@@ -420,7 +420,7 @@ status: current
     `QA-CHECK:` line before it. A defect fix of an existing tool, unfrozen under ADR-053.
   - Evidence: Sprint-148
 
-- **TD-280** severity: low | status: open | created: Sprint-147 (close retro, measured)
+- **TD-280** severity: minor | status: open | created: Sprint-147 (close retro, measured)
   - Summary: **The member-layers check matches a bare filename against `Layers:` by basename but against `Cites:` only as the exact token, so the fix its own FAIL message recommends fails.** A Done-when naming the bare `lean-flow-3-foundation.md`, with `Cites:` carrying `docs/research/lean-flow-3-foundation.md`, stays a `member-layers-incomplete` FAIL whose text says "declare it on that block's Cites: line".
   - Mitigation (hypothesis, re-derive first): apply the same single-basename rule to `Cites:` tokens, keeping the ambiguity case. A defect fix of an existing checker, unfrozen under ADR-053.
   - Evidence: Sprint-147
@@ -433,14 +433,14 @@ status: current
   - Evidence: Sprint-143
   - Resolved 2026-12-12 (triage, Codex audit): SPRINT-153 T1 (`98a8f15c`) dropped ADR-012 from the templates; none cites it now.
 
-- **TD-276** severity: low | status: open | created: Sprint-143 (T3 Codex R1, out of scope)
+- **TD-276** severity: minor | status: open | created: Sprint-143 (T3 Codex R1, out of scope)
   - Summary: **`init.md` step 2 scaffolds base-tier files before step 3's popup decides a headless park.** The headless rule
     says base-tier scaffolding waits with the tier choice, but the numbered order writes first. T3 kept its own new
     section out of the conflict (written only from step 3's answers); the older order is unchanged.
   - Fix direction: prepare the scaffold in step 2 and write it after step 3's popup or headless decision.
   - Evidence: Sprint-143
 
-- **TD-275** severity: low | status: open | created: Sprint-141 (close retro, T2 G2 ruling R1)
+- **TD-275** severity: minor | status: open | created: Sprint-141 (close retro, T2 G2 ruling R1)
   - Summary: **Nothing checks SECURITY.md's grant table against each skill's `allowed-tools:`.** SPRINT-141 T2 found two row
     drifts besides the stale count: no `humanizer` row, and `triage` (`Bash(git *)`) filed under "No shell at all". The new
     `check-count-claims.sh` line catches a count that falls behind the roster, but not a skill filed under the wrong grant,
@@ -468,7 +468,7 @@ status: current
   - Fix direction (not a ruling): have the embedded child brief list the text's facts before it rewrites and check the final
     against that list (the second option at the T3 popup), then measure it over several runs of one sample, not one run.
 
-- **TD-273** severity: low | status: open | created: Sprint-140 (T2 exercise (a), ruled fix-later under sprint Assumption A4)
+- **TD-273** severity: minor | status: open | created: Sprint-140 (T2 exercise (a), ruled fix-later under sprint Assumption A4)
   - Summary: **lean-flow's own `scripts/` comments trip the new code-slop box.** A read-only pass over all 41 files found about 14
     strict `=====` banners (most in `conformance-engine.sh`), about 120 padded long comments (8 confirmed by a full read, the rest
     estimated from header and length) and 7 verbatim copies of a "Shared archive predicate" comment that will drift.
@@ -476,7 +476,7 @@ status: current
     constraint they carry. Comments only, never code; the scripts are maintainer-side (Other G at most).
   - Evidence: Sprint-140
 
-- **TD-272** severity: low | status: open | created: Sprint-139 (T7 scope-change; worked around in T7 `Cites:`)
+- **TD-272** severity: minor | status: open | created: Sprint-139 (T7 scope-change; worked around in T7 `Cites:`)
   - Summary: **`check-sprint-by-reference.ts --scope-change` misses a multi-segment path suffix.** `declares()` matches a bare
     file name by basename, but a token containing `/` must equal a declared path exactly. So a scope-change entry naming
     `references/dispatch.md` was reported as `scope-change-outside-layers`, although T7's `Layers:` declared
@@ -485,7 +485,7 @@ status: current
     suffix passes and a non-suffix still fails. Maintainer-only check (Other G).
   - Evidence: Sprint-139
 
-- **TD-271** severity: low | status: open | created: Sprint-138 (T3 consumer reading on workdoo)
+- **TD-271** severity: minor | status: open | created: Sprint-138 (T3 consumer reading on workdoo)
   - Summary: **`dispatch.md` § System verify's rung 1 does not rank `test` · `check` · `verify`.** It says "a `test` / `check` /
     `verify` script … stop at the first hit", and an adopter with both `test` (`bun test`, unit only) and `verify` (its real
     gate) gets whichever is read first, which can be the unit-only script. SPRINT-138 T3 worked around it in the post-merge
@@ -495,7 +495,7 @@ status: current
     Consumer-facing skill work.
   - Evidence: Sprint-138
 
-- **TD-270** severity: low | status: open | created: Sprint-138 (T3 cost measurement, PowerShell PATH)
+- **TD-270** severity: minor | status: open | created: Sprint-138 (T3 cost measurement, PowerShell PATH)
   - Summary: **Some gate checkers fail misleadingly when Git's POSIX tools are not on PATH.** Run with bun from a PowerShell PATH
     lacking Git's `usr/bin`, prose-density reported 25 baseline FAILs ("… not in the examined population") and layers-completeness
     crashed Bun. Neither said a tool was missing. With Git's tools on PATH for the call, all five merge-check legs passed. The gate
@@ -511,7 +511,7 @@ status: current
   - Fix direction: assert the invocation as a whole trimmed line (allowing the trailing `2>&1`); fail when a block has no closing `fi`.
   - Evidence: Sprint-138
 
-- **TD-267** severity: low | status: open | created: Sprint-137 (T1 tick, layers-completeness leg)
+- **TD-267** severity: minor | status: open | created: Sprint-137 (T1 tick, layers-completeness leg)
   - Summary: **`check-layers-completeness.ts` reads a task id inside a hyphenated token as a task reference.** Its Depends-on
     completeness scan matches `T<digits>` in a Plan block's DoD/Acceptance prose with no left boundary, so the record key
     `pre-T1` in SPRINT-137 T3's Acceptance read as "references T1, absent from Depends-on" and FAILed the gate leg. Worked
@@ -524,7 +524,7 @@ status: current
     selects an entry's tasks with `\bT<n>(?![0-9])` over its heading, so the 2026-10-23 T3 entry (heading quotes `pre-T1`)
     was attributed `T1+T3`. Harmless there (the union only widened what it checked), but the same unbounded match.
 
-- **TD-266** severity: low | status: open | created: Sprint-136 (T3 review, census-routed)
+- **TD-266** severity: minor | status: open | created: Sprint-136 (T3 review, census-routed)
   - Summary: **verify-reaches' `.ts` support has two known looseness shapes.** (1) The `.ts` comment strip is line-start only,
     so a target named only in a trailing `code // path` comment, or on an unprefixed line inside a `/* … */` block, reads as
     reached (the `.sh` `#` strip has the same trailing-comment gap). (2) Every `.ts` token in a clause is now a method, so a
@@ -534,7 +534,7 @@ status: current
     script token, as the method. Other G.
   - Evidence: Sprint-136
 
-- **TD-265** severity: low | status: open | created: Sprint-135 (T3 review, census-routed)
+- **TD-265** severity: minor | status: open | created: Sprint-135 (T3 review, census-routed)
   - Summary: **`fragmentCorroborated()` has three untested edges and one size limit.** (1) `git ls-files -z` runs under the
     default 1 MB exec buffer; this repo's output is 110,306 bytes (1,729 files), so a repo roughly ten times larger would crash
     the `--scope-change` leg instead of giving a verdict. (2) A leading `./` in a fragment never matches a tracked path. (3) On
@@ -544,7 +544,7 @@ status: current
     fixture whose directory is tracked but absent on disk. Other G.
   - Evidence: Sprint-135
 
-- **TD-264** severity: low | status: open | created: Sprint-135 (T2 review, census-routed)
+- **TD-264** severity: minor | status: open | created: Sprint-135 (T2 review, census-routed)
   - Summary: **`review-depth-consequence-vocab` reads only bare record lines.** A bullet-prefixed `- consequence · T1 · …`
     escapes both the vocabulary loop and the absence check. Census at review: 3 bullet-prefixed records in all of history, all
     archived, against 219 bare ones. The normalisation awk also does not strip a trailing CR (it passed on this MSYS host;
@@ -554,7 +554,7 @@ status: current
     record; add `gsub(/\r/, "", line)`; add the missing fixtures. Other G.
   - Evidence: Sprint-135
 
-- **TD-261** severity: low | status: open | created: Sprint-132 (close; final gate, `epic-state`)
+- **TD-261** severity: minor | status: open | created: Sprint-132 (close; final gate, `epic-state`)
   - Summary: **ADR-030 and the epic-state checker disagree about where member-sprint rows live.** ADR-030 puts the rows in
     `docs/epic/logs/EPIC-NNN-<slug>.md`. `scripts/lib/check-epic-archive.ts` reads only the epic file's own § Member sprints, as
     `EPIC.md.template` and EPIC-022 do. No epic had used the log split until EPIC-007 at SPRINT-132. Its row was then moved
@@ -562,13 +562,13 @@ status: current
   - Fix direction: teach the checker to read the log when the epic points to one, or amend ADR-030 to keep the rows inline.
     Decide before an epic nears its 200-line cap, which is the case ADR-030 was written for.
   - Evidence: Sprint-132 · TD-094 (Sprint-085, merged here 2026-12-12): ADR-030's epic-log split has never been executed
-- **TD-260** severity: low | status: open | created: Sprint-131 (close; found by the T2 inline replay)
+- **TD-260** severity: minor | status: open | created: Sprint-131 (close; found by the T2 inline replay)
   - Summary: **The whole-suite rule is still stated twice.** SPRINT-129's owner ruling put the per-slice whole-suite rule in one
     place (`/tdd`), and `test-standard.md` now points to it. But `skills/orchestrator/references/review-scoping.md:241` (§ QA
     suggestion) still restates it: "ALL existing tests still pass (zero regressions) before it ticks done".
   - Fix direction: replace the clause with a pointer to `/tdd` § Workflow, as `test-standard.md` does.
   - Evidence: Sprint-131
-- **TD-259** severity: low | status: open | created: Sprint-131 (close; found by the T2 inline replay)
+- **TD-259** severity: minor | status: open | created: Sprint-131 (close; found by the T2 inline replay)
   - Summary: **The TD-154 gate guard accepts a quoted excluded head.** `invokes()` in `test/gate-discovery/discover.ts` strips
     quoted spans to a ` Q ` placeholder before the head check, so `"echo" sh scripts/qa-check.sh`, `'echo' …` and `e"ch"o …`
     pass as gate invocations (probe: true ×3) while the shell runs `echo` and never the gate. That is an ADR-033 guard false
@@ -576,37 +576,37 @@ status: current
   - Fix direction: the inline arm's fix is a ready reference (replay commit `290f70bf`, a no-space sentinel; reject a quoted or
     backslashed head), with a retained must-FAIL per head form and a seeded proof.
   - Evidence: Sprint-131
-- **TD-258** severity: low | status: open | created: Sprint-128 (close; T3 · T5 proof gaps)
+- **TD-258** severity: minor | status: open | created: Sprint-128 (close; T3 · T5 proof gaps)
   - Summary: **Three hardened branches carry no discriminating proof.** `_att_fmv_stdin` (§13b) strips CR but has no CRLF fixture;
     `_own_scan` and `_own_governed_off` are covered by CRLF twins but were never seeded; the CLI half of TASK-445's empty-store fix
     (`isV2`) has no seed that reddens, because `requireMembers` re-checks the directory itself.
   - Fix direction: one CRLF twin for the attestation reader and one seed per unseeded branch, at the next sprint touching them.
   - Evidence: Sprint-128
-- **TD-257** severity: low | status: open | created: Sprint-128 (close; T1 residuals of TD-178 · TD-248)
+- **TD-257** severity: minor | status: open | created: Sprint-128 (close; T1 residuals of TD-178 · TD-248)
   - Summary: **Two declaration/attribution leftovers.** The completeness checker's Plan-prose "implies" leg still compares a bare
     filename literally (TD-178 fixed the member leg only), and `check-layers-observed` still ignores N in the trailing
     `(SPRINT-N Tn)` subject form (TD-248 fixed the `sprint(NNN) Tn:` forms only).
   - Fix direction: apply the exactly-one basename rule to the prose leg, and the own-sprint test to the parenthetical form.
   - Evidence: Sprint-128
-- **TD-256** severity: low | status: open | created: Sprint-128 (close; T4 builder finding)
+- **TD-256** severity: minor | status: open | created: Sprint-128 (close; T4 builder finding)
   - Summary: **The reaper with no `bun`, on a v1 sprint, reports zero counts with no line.** The bun-unavailable message fires only
     for a sprint with `## Members`, so a v1 sprint (unsupported since 2.0) gets silent zeros. Census: no v1 sprint exists in a v2 tree.
   - Fix direction: name the missing bun whatever the sprint's shape; re-open on the first sighting.
   - Evidence: Sprint-128
-- **TD-255** severity: low | status: open | created: Sprint-128 (close; T1/T2 parser residuals, census 0 of 505 blocks)
+- **TD-255** severity: minor | status: open | created: Sprint-128 (close; T1/T2 parser residuals, census 0 of 505 blocks)
   - Summary: **`parsePlan` shapes no real Plan contains.** A block with two `Cites:` lines takes the leading run of their
     concatenation, which is neither the old CLI's union nor dod-delta's first line; a backtick span split across a line break no
     longer joins; a combined `### T1+T2` heading keys as T1. Each is 0 of 505 real task blocks (two-route census at SPRINT-128).
   - Fix direction: on the first real sighting, define the rule in the parser and pin it with a fixture; until then a TD, not a round.
   - Evidence: Sprint-128
-- **TD-254** severity: low | status: open | created: Sprint-127 (close; owner ruling at intake)
+- **TD-254** severity: minor | status: open | created: Sprint-127 (close; owner ruling at intake)
   - Summary: **No conformance rule reads the git-less freeze.** Without git, the frozen text is the promote entry's snapshot
     (ADR-054), and `S9.PLANFROZEN` / `S9.SCOPECHANGE` only report "history unavailable". The freeze holds only if the procedure is
     followed, and an edited past log entry passes unseen.
   - Fix direction: an engine rule that diffs each member's `## Done when` against its promote-entry block, built when the first
     git-less adopter needs a tool rather than a reader to hold the freeze.
   - Evidence: Sprint-127
-- **TD-253** severity: low | status: open | created: Sprint-127 (close, T5 finding F1)
+- **TD-253** severity: minor | status: open | created: Sprint-127 (close, T5 finding F1)
   - Summary: **An adopter who already has a hand-rolled delivery table ends up with two copies of it.** workdoo's roadmap was rendered
     from its persistence plan's table, which stays as it was, so the sequence now lives in two files. The template says nothing about
     adopting from an existing table, and `migrate` has no mapping for one (out of scope at SPRINT-126).
@@ -619,7 +619,7 @@ status: current
     nothing flags the growth.
   - Fix direction: split it at the next CONTEXT.md dedup pass (L-008 · TD-006), never by squeezing.
   - Evidence: Sprint-125
-- **TD-251** severity: low | status: open | created: Sprint-125 (T7, Codex R1-T4)
+- **TD-251** severity: minor | status: open | created: Sprint-125 (T7, Codex R1-T4)
   - Summary: **`S11.TDDELETE` takes the FIRST sprint id in a resolved row's status field as its resolve sprint.** A status like
     `resolved → TASK-404 (filed Sprint-880, resolved SPRINT-899)` would be aged from 880 and could FAIL early.
   - Fix direction (not a ruling): prefer the sprint after a `resolved` / `→` token, or the last id; re-open on the first real sighting.
@@ -630,7 +630,7 @@ status: current
     header claims to be derived from the assertions, so a stale count is a false statement about the file it heads.
   - Fix direction: re-derive the tally from the assertions, or drop the count and keep the per-section list.
   - Evidence: Sprint-124
-- **TD-249** severity: low | status: open | created: Sprint-124 (T2 review, Codex R1 T1/T4 + R2 R1)
+- **TD-249** severity: minor | status: open | created: Sprint-124 (T2 review, Codex R1 T1/T4 + R2 R1)
   - Summary: **TASK-404's batched engine passes can still differ from the per-file code they replaced, on three input shapes no real
     corpus holds.** (1) `S10.TDAGING` does its age arithmetic in awk floats, so a sprint number above 2^53 rounds and an age can read one
     sprint off. (2) `S4.APPEND` and the S11 archive map run ONE `git log` over a directory, not one per path. On a crafted merge where
@@ -640,7 +640,7 @@ status: current
   - Fix direction (not a ruling): `-z` output for (3) needs NUL handling that POSIX awk does not promise (ADR-043 keeps mawk in scope).
     Re-open on the first real sighting.
   - Evidence: Sprint-124
-- **TD-247** severity: low | status: open | created: Sprint-122 (T1 review, Codex C3 + C6)
+- **TD-247** severity: minor | status: open | created: Sprint-122 (T1 review, Codex C3 + C6)
   - Summary: **A USER_STOP is not bound to the run that produced it.** The `<log>.stop` marker the wrapper leaves carries only a
     signal name, so a standalone `night-run.sh --reap` over an old log can read a stale marker (the wrapper clears it only at its own
     start). `check-night-run-rollup.ts` accepts `terminal · USER_STOP` with no wrapper evidence, so a model-written claim passes the
@@ -650,7 +650,7 @@ status: current
     stays open; it has no occurrences so far. Option B (bind in the rollup, guard-checked) was rejected: it changes the frozen Part 4 contract.
   - Evidence: Sprint-122 · SPRINT-124 · 7470f1a0
 
-- **TD-246** severity: low | status: open | created: Sprint-121 (dispatch)
+- **TD-246** severity: minor | status: open | created: Sprint-121 (dispatch)
   - Summary: **Agent worktrees accumulate: 14 under `.claude/worktrees/` at SPRINT-121 close, several `locked`.** dispatch.md says
     `git worktree list` should show none before a dispatch (stale-branch reuse on an agent-id collision, harness issue #51596). Nothing
     removes them, and a locked one may belong to a live session, so the coordinator cannot safely sweep them unasked.
@@ -682,39 +682,39 @@ status: current
   - Mitigation (hypothesis): diff the two hosts' PASS lines at one commit and name the case; make the skip explicit if it is host-gated.
   - Evidence: Sprint-120
 
-- **TD-241** severity: low | status: open | created: Sprint-120 (T5 review)
+- **TD-241** severity: minor | status: open | created: Sprint-120 (T5 review)
   - Summary: **The engine harness reads the pre-change engine through `git show eef67ee8:…`.** In a shallow clone or a release tarball the object
     is missing, so that case FAILs loudly and the harness goes permanently red there. It is loud, not silent, so it is debt and not a defect.
   - Mitigation (hypothesis): keep the old engine as a fixture file, or emit a labelled SKIP when the object is unavailable.
   - Evidence: Sprint-120
 
-- **TD-240** severity: low | status: open | created: Sprint-120 (T5 reviews)
+- **TD-240** severity: minor | status: open | created: Sprint-120 (T5 reviews)
   - Summary: **The §11 citation scan has three silent narrowings.** Files a sparse checkout leaves off disk are skipped, so their citations are lost;
     untracked `.md` citations are ignored inside a git repo; and `cat` can fuse a file with no trailing newline to the next file's first line.
     Each one can only make the prune propose MORE, which a human then approves. There are 0 occurrences in this repo.
   - Mitigation (hypothesis): count the files read against the files listed, and note any shortfall, as the fail-safe already does for a failed stage.
   - Evidence: Sprint-120
 
-- **TD-239** severity: low | status: open | created: Sprint-120 (T6 build)
+- **TD-239** severity: minor | status: open | created: Sprint-120 (T6 build)
   - Summary: **Gate leg 14-a runs the whole by-reference checker with `--scope-change`, so a freeze FAIL on an active sprint reddens it too.** That
     duplicates the engine's S9 freeze leg under a scope-change label. Accepted for now; one root cause shows up twice.
   - Mitigation (hypothesis): give the checker a mode that emits only the scope-change finding, or have leg 14-a filter its own finding id.
   - Evidence: Sprint-120
 
-- **TD-238** severity: low | status: open | created: Sprint-120 (T6 review)
+- **TD-238** severity: minor | status: open | created: Sprint-120 (T6 review)
   - Summary: **The scope-change check splits backticked spans on whitespace and silently drops a token with trailing punctuation** (`,` `;` `)` `#`).
     About 1 real span in the logs has that shape, and it is a bare name. A widened path written that way is not checked.
   - Mitigation (hypothesis): strip trailing punctuation before matching the token shape.
   - Evidence: Sprint-120
 
-- **TD-237** severity: low | status: open | created: Sprint-120 (T4/T5 reviews)
+- **TD-237** severity: minor | status: open | created: Sprint-120 (T4/T5 reviews)
   - Summary: **The engine's line-based path lists mishandle exotic names.** `git ls-files` still quotes a path containing `"`, `\` or a control
     character even with `core.quotePath=false`, and a newline in a directory or file name splits one path into two. Under `.claude/worktrees/`
     this can leak a worktree path past the filter; in the §11 scan it loses a citation. There are 0 occurrences here and no plausible adopter path.
   - Mitigation (hypothesis): move the walks to `-z` / NUL-separated lists end to end, once a NUL-aware POSIX filter is chosen.
   - Evidence: Sprint-120
 
-- **TD-236** severity: low | status: open | created: Sprint-118 (T2 pre-run review)
+- **TD-236** severity: minor | status: open | created: Sprint-118 (T2 pre-run review)
   - Summary: **The tracked `.claude/settings.json` allowlist trails the engine it permits.** It names the `.sh` oracles
     (`sh scripts/lib/check-authority.sh` and siblings), while the gate runs their TypeScript ports (TASK-355). It also carries two
     directory-prefix rules (`Bash(sh evals/:*)`, `Bash(sh scripts/:*)`), a form night-run.md Part 1 measured as non-functional.
@@ -722,14 +722,14 @@ status: current
   - Mitigation (hypothesis): replace the `.sh` checker rules with their `.ts` forms, and the directory-prefix rules with exact-file ones.
   - Evidence: Sprint-118
 
-- **TD-235** severity: low | status: open | created: Sprint-118 (T2 pre-run review)
+- **TD-235** severity: minor | status: open | created: Sprint-118 (T2 pre-run review)
   - Summary: **With more than one sprint active, sprint-bulk step 0 and `/handoff` step 1 both say "ask", and neither has a rule that a
     named target resolves it.** A headless run has no ask channel, so with SPRINT-118 and SPRINT-119 both active the run worked only
     because the trigger text named its sprint and said the other was not its own. That is a convention nothing checks.
   - Mitigation (hypothesis): state in both steps that a sprint path named by the trigger (or `--sprint`) resolves the choice.
   - Evidence: Sprint-118
 
-- **TD-234** severity: low | status: open | created: Sprint-118 (T2 pre-run review)
+- **TD-234** severity: minor | status: open | created: Sprint-118 (T2 pre-run review)
   - Summary: **A budget or wall-clock stop is reaped as `HARD_FAILURE`, while SPRINT-119 D2 and the envelope said `BUDGET_STOP`.**
     `--max-budget-usd` and a `timeout` kill both exit non-zero, and `reap()` derives `HARD_FAILURE` from a non-zero exit first.
     `BUDGET_STOP` is reachable only at exit 0 with tasks unattempted. The envelope's stop-condition wording overstates what the launcher
@@ -738,7 +738,7 @@ status: current
     template's stop-condition guidance.
   - Evidence: Sprint-118
 
-- **TD-231** severity: low | status: open | created: Sprint-118 (T1 build)
+- **TD-231** severity: minor | status: open | created: Sprint-118 (T1 build)
   - Summary: **`check-authority.ts`'s `terminal ·` unattended signal has never matched real reaper output.** `reap()` writes its
     rollup, `terminal ·` line included, inside a ``` fence (`scripts/night-run.sh` `reap()` printf block). The checker strips fenced
     lines before matching `TERMINAL_RE`, so on a real reaped log the signal is always absent. The T1 builder reproduced it with a real
@@ -748,7 +748,7 @@ status: current
   - Evidence: Sprint-118
 
 
-- **TD-228** severity: low | status: open | created: Sprint-116 (close, T1 Codex R1)
+- **TD-228** severity: minor | status: open | created: Sprint-116 (close, T1 Codex R1)
   - Summary: **The Shell §4 rules disagree on an empty-slug ADR (`docs/adr/ADR-001-.md`).** S4.ONEFILE's glob needs one or more slug
     characters and FAILs it; S4.INDEX · S4.SECTIONS · S4.NEGATIVE iterate `_adr_canonical`, whose glob admits an empty slug, and PASS the
     same file. The deleted TS test documented this as an owner-ruled divergence; after ADR-051 nothing live does, and
@@ -765,14 +765,14 @@ status: current
   - Accepted 2026-12-12 (triage, Codex audit): its target is gone. Leg 10b is no longer in `scripts/qa-check.sh` (TASK-651, `8fe2123a`), so a fixture for it has nothing to pin.
     **Re-file fresh if** an archive-predicate leg is reintroduced.
 
-- **TD-226** severity: low | status: open | created: Sprint-115 (close retro, T4)
+- **TD-226** severity: minor | status: open | created: Sprint-115 (close retro, T4)
   - Summary: **`dod-delta`'s EXEMPT line is visible in the checker's own output but not in the gate summary.** `check-dod-delta.ts` prints
     `PASS  dod-delta: EXEMPT <sha> … ruled by <ruling>` for a commit declared in `.dod-delta-exempt`, but `scripts/qa-check.sh` folds the
     leg's PASS lines into a count and surfaces only FAIL lines, so an exemption, the thing TASK-354 exists to make visible, does not appear in
     the verdict a reader actually reads. Latent today: `.dod-delta-exempt` declares no rows.
   - Evidence: Sprint-115
 
-- **TD-223** severity: low | status: open | created: Sprint-114 (post-push scratch-profile install)
+- **TD-223** severity: minor | status: open | created: Sprint-114 (post-push scratch-profile install)
   - Summary: **The plugin's longest tracked path leaves a thin margin under Windows' 260-char MAX_PATH.** The longest is 141 chars
     (`docs/work/backlog/TASK-354-…`; v1→v2 eval fixtures run 137–139). A marketplace clone failed with `Filename too long` from a ~120-char
     config dir. The default base (`%USERPROFILE%\.claude\plugins\cache\lean-flow\lean-flow\<ver>\`, 66 chars here) reaches ~207, so a
@@ -780,19 +780,19 @@ status: current
     caps a task-file slug's length, and the store makes long filenames the norm.
   - Evidence: Sprint-114
 
-- **TD-221** severity: low | status: open | created: Sprint-114 (close retro, T6 acceptance)
+- **TD-221** severity: minor | status: open | created: Sprint-114 (close retro, T6 acceptance)
   - Summary: **`scripts/lib/check-dod-delta.ts` leaks `fatal:` git stderr on a `git mv` store-transition commit.** The verdicts are still
     correct (`dod-delta … 0 unattributed ticks` at the release gate), but the noise lands in the gate log next to real output, where a reader
     has to judge it harmless every time. That is the "warning read as furniture" shape (L-138).
   - Evidence: Sprint-114
 
-- **TD-219** severity: low | status: open | created: Sprint-114 (close retro, T1 RC cut)
+- **TD-219** severity: minor | status: open | created: Sprint-114 (close retro, T1 RC cut)
   - Summary: **`scripts/lib/check-manifest-lockstep.sh` cannot read a prerelease version.** `ver_of` matches `X.Y.Z` only (l.26), so
     `2.0.0-rc.1` is read as `2.0.0`. The lockstep check would pass four manifests whose prerelease suffixes disagree, and it cannot report what
     the RC actually carries.
   - Evidence: Sprint-114
 
-- **TD-218** severity: low | status: open | created: Sprint-114 (T3 Codex round 2, census-zero → TD per owner rule)
+- **TD-218** severity: minor | status: open | created: Sprint-114 (T3 Codex round 2, census-zero → TD per owner rule)
   - Summary: **The layout harness's store census (`evals/run-layout-fixtures.ts`, `frontmatterId`/`census`) misreads three input shapes.**
     (1) An empty frontmatter (`---` closing straight after the opening `---`) lets a later body `---` end the block, so a body `id:` is read as
     the task's id: a false green, confirmed (`TASK-777` returned). (2) A symlinked store `*.md` is skipped (`isFile()` rejects the link), so a
@@ -802,20 +802,20 @@ status: current
     YAML comment, and follow symlinks via `statSync` — each with a must-FAIL fixture under the maintainer-only bar.
   - Evidence: Sprint-114
 
-- **TD-216** severity: low | status: open | created: Sprint-113 (T1 seeded break B)
+- **TD-216** severity: minor | status: open | created: Sprint-113 (T1 seeded break B)
   - Summary: **`qa-check.sh` has no listed-but-missing check for `eval_harnesses_excluded`.** A name in the excluded list whose file no
     longer exists passes silently; the completeness leg checks only disk → list, and "script not found" covers only the always-on and opt-in
     lists. Census 2026-10-03: the excluded list is empty after TASK-398, so the gap is moot today (census-zero → TD, owner rule).
   - Mitigation (hypothesis): one loop over the excluded names asserting each file exists, with a must-FAIL fixture (ADR-050 maintainer-only bar).
   - Evidence: Sprint-113
-- **TD-213** severity: low | status: open | created: Sprint-111 (T4 Codex round 2)
+- **TD-213** severity: minor | status: open | created: Sprint-111 (T4 Codex round 2)
   - Summary: **The engine's retired-row marker regex has only been run under gawk.** `_s2_rows` matches a literal em dash
     (`—`) inside a single-quoted awk program. mawk (Debian's default awk) and busybox awk are absent on the dev host, so
     adopter portability is unverified. A mismatch fails safe: the retired row becomes live again and is placed, never dropped.
   - Mitigation (hypothesis): run `run-s2-placement-fixtures.sh` under mawk and busybox in CI or a container once one exists.
   - Evidence: Sprint-111
 
-- **TD-210** severity: low | status: open | created: Sprint-111 (T5 follow-up, Codex r2)
+- **TD-210** severity: minor | status: open | created: Sprint-111 (T5 follow-up, Codex r2)
   - Summary: **The work-store harness's two membership selectors diverge on two shapes neither fixture varies.** (a) Member
     syntax: A's unanchored path regex admits `TASK-912-x.md.bak`, B's anchored basename rejects it, and prime never says whether a
     bare-id member is valid. (b) A compares `status:` literally, while B strips quotes, so `status: "active"` splits them.
@@ -823,43 +823,43 @@ status: current
   - Mitigation (hypothesis): settle the member syntax in prime § Resolution, then align both selectors with a fixture per shape.
   - Evidence: Sprint-111
 
-- **TD-208** severity: low | status: open | created: Sprint-110 (T3 outside review)
+- **TD-208** severity: minor | status: open | created: Sprint-110 (T3 outside review)
   - Summary: **S9.VERIFYCLAUSE checks a partial member read-back only at zero.** It FAILs when no ticked line could be read back
     while the CLI counts more than zero. A 3-counted, 2-read case leaves the third unexamined. Census 2026-09-30: 0.
   - Mitigation (hypothesis): FAIL whenever the read-back count differs from the CLI's ticked count.
   - Evidence: Sprint-110
 
-- **TD-207** severity: low | status: open | created: Sprint-110 (T3 outside review)
+- **TD-207** severity: minor | status: open | created: Sprint-110 (T3 outside review)
   - Summary: **The engine's task-file exemption accepts any folder name as a status.** `docs/work/*/TASK-*.md` exempts
     `docs/work/anything/TASK-1.md` from the ownership-header check. Census 2026-09-30: 0 non-status folders.
   - Mitigation (hypothesis): enumerate the six status folders (backlog · todo · in_progress · review · done · cancel), as ADR-045 names them.
   - Evidence: Sprint-110
-- **TD-202** severity: low | status: open | created: Sprint-110 (T4 outside review)
+- **TD-202** severity: minor | status: open | created: Sprint-110 (T4 outside review)
   - Summary: **Two shell call sites read the CLI's `kind` output and ignore its exit status.** `night-run.sh` (~:231) and qa-check leg 2g
     run `[ "$(bun … kind … 2>/dev/null)" = "v2" ]`, so any CLI failure falls to the v1 arm, which counts 0 Plan boxes. The `counts` calls
     do read their exit status and fail closed. Census 2026-09-30: 0 (both sites pass only real sprint files).
   - Mitigation (hypothesis): capture `kind`'s exit status and fail with a named finding on anything but 0 (L-120).
   - Evidence: Sprint-110
 
-- **TD-200** severity: low | status: open | created: Sprint-110 (T4 outside review)
+- **TD-200** severity: minor | status: open | created: Sprint-110 (T4 outside review)
   - Summary: **A member whose `## Done when` has no boxes counts as delivered.** `counts` gives `dod 0 0`, `units 1 1`. Census 2026-09-30:
     0 of 29 task files. CRLF files parse correctly.
   - Mitigation (hypothesis): a member with zero boxes is a named finding, as TASK-360's schema already requires a Done-when box.
   - Evidence: Sprint-110
-- **TD-197** severity: low | status: open | created: Sprint-110 (T2 outside review)
+- **TD-197** severity: minor | status: open | created: Sprint-110 (T2 outside review)
   - Summary: **A backtick-wrapped `Task:` trailer value escapes member attribution.** A `Task:` value of TASK-901 wrapped in backticks, on a `sprint(N):`
     (COORD) subject falls through to the bookkeeping exemption, and an out-of-layers file PASSes. Census 2026-09-29: 0 such trailers.
   - Mitigation (hypothesis): strip backticks and quotes from the trailer value before the lookup, the way the TS frontmatter readers normalise. A fixture (L-186).
   - Evidence: Sprint-110
 
-- **TD-196** severity: low | status: open | created: Sprint-110 (T2 outside review)
+- **TD-196** severity: minor | status: open | created: Sprint-110 (T2 outside review)
   - Summary: **Two `Task:` trailers on one commit PASS silently.** `gitLogTrailerTask` joins them into `TASK-901TASK-902`, which
     matches no member, so a `sprint(N):` subject reads as COORD and is exempt. Census 2026-09-29: 0 multi-trailer commits, and 0
     `Task: TASK-NNN` trailers at all (23 `Task:` trailers in 1514 commits, all single and all `T1`–`T6`).
   - Mitigation (hypothesis): read one trailer per line and check each; a two-trailer must-FAIL fixture.
   - Evidence: Sprint-110
 
-- **TD-195** severity: low | status: open | created: Sprint-109 (close)
+- **TD-195** severity: minor | status: open | created: Sprint-109 (close)
   - Summary: **The dispatch preflight reads brace shorthand in `Layers:` as a bare directory.** `scripts/lib/check-doc-caps.{sh,ts}`
     was taken as `scripts/lib/`, which then "overlapped" every other `scripts/lib/` file: 7 `shared-file-unowned` FAILs across
     T2–T4 at SPRINT-109, none of them real. Loud, not silent, so it costs a re-declaration rather than a miss. Census 2026-09-29:
@@ -868,14 +868,14 @@ status: current
     author knows to write the paths out. A fixture for each arm (L-186).
   - Evidence: Sprint-109
 
-- **TD-193** severity: low | status: open | created: Sprint-109 (T4 outside review)
+- **TD-193** severity: minor | status: open | created: Sprint-109 (T4 outside review)
   - Summary: **A `*Verify:*` clause that wraps onto a second line vanishes without a trace.** `extractClause` needs the
     closing `*` on the same line, so the line passes the `*Verify:` filter, extracts `null`, and adds nothing to checked,
     judgment or findings: no NOTE at all. Census 2026-09-28: 15+ wrapped clauses, all in `docs/sprint/archive/` (exempt); 0 reachable.
   - Mitigation (hypothesis): join continuation lines up to the closing `*`, or FAIL `verify-clause-unterminated`. A fixture (L-186).
   - Evidence: Sprint-109
 
-- **TD-192** severity: low | status: open | created: Sprint-109 (T4 outside review)
+- **TD-192** severity: minor | status: open | created: Sprint-109 (T4 outside review)
   - Summary: **dod-delta never correlates a member tick in a commit that does not touch the sprint doc.** With no
     `Cites:` source in the same commit, the member correlation is skipped. A builder-branch commit prints
     `PASS  dod-delta: no sprint doc found for Tn … nothing to compare`, which is a PASS line for work never compared.
@@ -884,7 +884,7 @@ status: current
     and print a NOTE, not a PASS, when nothing is compared (the TD-042 rule).
   - Evidence: Sprint-109
 
-- **TD-184** severity: low | status: open | created: Sprint-107 (outside review)
+- **TD-184** severity: minor | status: open | created: Sprint-107 (outside review)
   - Summary: **re-indenting a Done-when box is not a freeze edit.** `- [ ]` → `  - [ ]` changes the
     list structure but compares equal, and the reference's list of ignored differences does not name
     leading indentation.
@@ -892,14 +892,14 @@ status: current
     either way: needs a retained fixture.
   - Evidence: Sprint-107
 
-- **TD-183** severity: low | status: open | created: Sprint-107 (outside review)
+- **TD-183** severity: minor | status: open | created: Sprint-107 (outside review)
   - Summary: **a slugless `TASK-NNN.md` member is never selected, and nothing says so.** The reference puts
     that filename outside the contract, but an edit to one yields a clean `3 pass, 0 fail` with no signal
     that a stamped file was skipped (L-186's shape: the set, not the branch).
   - Mitigation (hypothesis): report a stamped file whose name the resolver rejects as a named finding.
   - Evidence: Sprint-107
 
-- **TD-182** severity: low | status: open | created: Sprint-107 (outside review)
+- **TD-182** severity: minor | status: open | created: Sprint-107 (outside review)
   - Summary: **one `scope-change` entry excuses every later edit to a planned member.** An edit plus
     a logged entry, then a second *unlogged* edit, passes. Planned members need only an entry "new
     since plan_commit", while added members need "a newer entry", so the two cases are treated differently.
@@ -907,7 +907,7 @@ status: current
     Then a Tier **G** change with a must-FAIL fixture.
   - Evidence: Sprint-107
 
-- **TD-181** severity: low | status: open | created: Sprint-107
+- **TD-181** severity: minor | status: open | created: Sprint-107
   - Summary: **`layers observed` accepts a qualifier after the task id in one subject shape and rejects
     it in another.** Rule 2 admits `sprint(NN) Tn <qualifier>: …` (SPRINT-093 T7), but rule 4 admits
     only the exact trailing `(SPRINT-NNN Tn)`, so `65bbb13`, a real T3 alignment fix with subject
@@ -1762,20 +1762,20 @@ status: current
     section when a bug stays `needs-info`, so the `open:` line still lands where the skill says.
   - Evidence: Sprint-164
 
-- **TD-296** severity: low | status: open | created: Sprint-164 (T1 after-run)
+- **TD-296** severity: minor | status: open | created: Sprint-164 (T1 after-run)
   - Summary: **`migrate`'s report labels do not cover two cases.** A topic left unasked because the owner kept its file untouched fits no label,
     and the run's report said so. A Standards answer mixing a standard with checks and one without has no named label either.
   - Mitigation: name both labels when a real migrate hits one; no run planned.
   - Evidence: Sprint-164
-- **TD-299** severity: low | status: open | created: Sprint-165 (promote)
+- **TD-299** severity: minor | status: open | created: Sprint-165 (promote)
   - Summary: **Promote's §11 scan of closed task files is done by hand, and one reported nothing due while files were overdue.** SPRINT-164's promote said "nothing due"; SPRINT-165's found 26 due, 25 of them old enough at SPRINT-164. A citation that lapsed in between could explain some; that was not checked.
   - Mitigation: derive the list at each promote, by the live-citation rule in STANDARD §11, as the SPRINT-165 scan did. A checker needs an ADR-053 reason; one sighting is not one.
   - Evidence: Sprint-165 · d0a9752a · SPRINT-169 · SPRINT-163
-- **TD-300** severity: low | status: open | created: Sprint-165 (T1 review)
+- **TD-300** severity: minor | status: open | created: Sprint-165 (T1 review)
   - Summary: **`/handoff` step 2's resume path has no run.** Codex round 1 found a resumed side stub could stay `live`, and `750963c0` fixed the text. The proof ran on `8d099eda`, before the fix, and covered first handoffs only.
   - Mitigation: run it the next time a real side handoff is resumed; no run planned.
   - Evidence: Sprint-165
-- **TD-304** severity: low | status: open | created: Sprint-170 (close)
+- **TD-304** severity: minor | status: open | created: Sprint-170 (close)
   - Summary: **The row 7 watcher's `--exclude` accepts only the `agent-` prefixed worker id.** Given a bare id it excluded nothing, the coordinator relaunched it, and that retry cost 0.033 USD of the 0.120 USD overhead that failed S23's 0.10 limit. The script lives on `trial/epic-024-row7` (f5cf1963) and the row is a no-go, so nothing on `main` carries it.
   - Mitigation: if row 7 is retried, accept the bare id or print the accepted form on a miss. Re-derive from the transcripts first; one run is one sighting.
   - Evidence: Sprint-170
@@ -1785,11 +1785,11 @@ status: current
   - Evidence: SPRINT-170 Log, "T3 M0 probes" and "arm A moves in-process"; TASK-633 § Results; L-302.
   - Impact: medium for trials and any design that resumes a worker from a later process; none for in-process `SendMessage`, which worked every time. It cost row 5 its counterbalanced order and a redesign.
   - Mitigation: hypothesis only: the worker lookup keys on something that a new process or session id changes. Re-check on the next CLI version before any new resume trial (TASK-645), and keep the rule "resume in-process, else hand a fresh worker the context" (TASK-639) until then.
-- **TD-306** severity: low | status: open | created: Sprint-170 (close)
+- **TD-306** severity: minor | status: open | created: Sprint-170 (close)
   - Summary: **In-session subagents leave no transcript, so their cost cannot be measured and SPRINT-170 carries an estimate.** The G2 workers (builder checks, recon) are booked at about 3.5 USD of the 31.4 USD; the rest of the figure is measured from `total_cost_usd` and `session-cost.ts`. Codex runs are recorded as tokens, outside the cap.
   - Mitigation: run G2 workers as headless sessions with a session id when their cost matters, or book a per-worker figure from the parent's usage. Not needed until a bar sits within that margin.
   - Evidence: Sprint-170
-- **TD-307** severity: low | status: open | created: Sprint-171 (close gate)
+- **TD-307** severity: minor | status: open | created: Sprint-171 (close gate)
   - Summary: **A commit whose subject names no task cannot be attributed after the fact, so `layers observed` fails it for good.** SPRINT-171's `7407e49c` (`fix(trials): …`, the T6-era `agent-cost.ts` fix) belongs to T1, which owns `scripts/trials/`. `attribute()` reads only the commit's own subject and `Task:` trailer, so the only cure is a history rewrite that churns every later SHA the Log and the kit's records cite.
   - Mitigation: harness and kit fixes made during a task go under the task that owns the path (`sprint(N) Tn:`). An attribution-override record that the checker reads (a Log line naming sha → Tn) would cure it without a rewrite. That is new governance machinery, admitted only with a second sighting.
   - Evidence: Sprint-171 · da6c4dbd
@@ -1798,36 +1798,36 @@ status: current
   - Evidence: SPRINT-171 Log, T5 review entry (scoped Sonnet reviewer, one bounded retry fixed the dropped "in both runs" screen-out condition, the margin scope and the rounding); owner popup "Carry as one TD row (Recommended)".
   - Impact: medium for the next paid trial, none until one is designed. Each item is a new rule, not drift, because the note matches the signed design there.
   - Mitigation: settle all five at the next trial's G2, before any spend, and amend `docs/research/trial-replication-protocol.md` and D17 with the rulings.
-- **TD-309** severity: low | status: open | created: Sprint-171 (close)
+- **TD-309** severity: minor | status: open | created: Sprint-171 (close)
   - Summary: **The trial harness carries four review gaps from T1, and two timeouts seen in T6.** Most `merge-oracle` sub-checks have no must-FAIL fixture; the stream checker's built-in FAIL paths and operators are untested; the in-tree `.scratch` stays; three `test/trials/` tests time out at bun's 5000 ms default on a memory-starved host (29/0 at `--timeout 60000`). The T6 kit's post-run snapshot timed out (`ETIMEDOUT`) after every merger run.
   - Mitigation: add must-FAIL fixtures per oracle sub-check and per stream-checker operator; set an explicit timeout on the slow `test/trials/` cases; give the snapshot step the same timeout as the audit.
   - Evidence: Sprint-171
-- **TD-310** severity: low | status: open | created: Sprint-173 (close)
+- **TD-310** severity: minor | status: open | created: Sprint-173 (close)
   - Summary: **Cutting `run-workflow-command-fixtures.ts` (H51) removed the live-case floors for `evals/gate-remote.test.ts` (38) and `evals/merge-check.test.ts` (22).** The gate's `bun test` stage needs only one live test across the whole suite, so either file can vanish or lose cases unseen.
   - Mitigation: none proposed; a per-file floor in `scripts/gate-remote.ts` would be new governance machinery under ADR-053, so it waits for a measured miss.
   - Evidence: Sprint-173
-- **TD-311** severity: low | status: open | created: Sprint-173 (close)
+- **TD-311** severity: minor | status: open | created: Sprint-173 (close)
   - Summary: **Prose density (no line over 400 characters) is a manual check since G0268 left the gate and merge-check.** In SPRINT-173 three Execution Log lines over 400 landed unnoticed, and both shipped SKILL.md files sit at their 140-line cap, which invites squeezing.
   - Mitigation: count lines over 400 at EPIC-025's measuring sprint (Sprint B); restore a leg only if the count grows.
   - Evidence: Sprint-173
-- **TD-312** severity: low | status: open | created: Sprint-174 (close retro)
+- **TD-312** severity: minor | status: open | created: Sprint-174 (close retro)
   - Summary: **`.claude/CONTEXT.md` sits at its 150-line hard cap with no headroom.** SPRINT-174's two cross-model lines only fit because a blank line under "Built-in leverage" was removed.
   - Mitigation: the periodic dedup pass CLAUDE.md already names (prose that duplicates CLAUDE.md or the README becomes a pointer), run at a promote doc-aging pass.
   - Evidence: Sprint-174 · da8ab049
-- **TD-313** severity: low | status: open | created: Sprint-174 (close retro)
+- **TD-313** severity: minor | status: open | created: Sprint-174 (close retro)
   - Summary: **The G2 design gate in `skills/orchestrator/SKILL.md` names no cross-model route.** A cold reader reaches it only through `review-scoping.md` § Draft reviews. SKILL.md is at its 140-line cap, so the pointer was left out.
   - Mitigation: a one-clause pointer at the G2 step once SKILL.md has room, or by trading it for a line already there.
   - Evidence: Sprint-174
   - Impact: low. A host with the opt-in on can run a G2 design review without the route unless it reads the reference first.
-- **TD-314** severity: low | status: open | created: Sprint-174 (close retro)
+- **TD-314** severity: minor | status: open | created: Sprint-174 (close retro)
   - Summary: **`review-scoping.md` has no rule for a prose-only change on two points.** Which search hits count as "pinning tests" when harnesses only mention the file name, and what the Spec comparand is when no mechanical rung exists.
   - Mitigation: add one line per point to the scoping ladder; no new check is needed.
   - Evidence: Sprint-174
-- **TD-316** severity: low | status: open | created: Sprint-178 (close retro)
+- **TD-316** severity: minor | status: open | created: Sprint-178 (close retro)
   - Summary: **`evals/epic-archive-differential.test.ts` fails on this Windows host and passes off-host.** The case "check-epic-archive.ts matches check-epic-archive.sh (differential parity) > identical exit code + stdout" on fixture `epic-state/r-nonmember-attrib` fails locally at line 77:24 (`bun test` 637 pass, 1 fail), while the off-host gate is green at `99f85bb6` and `e5236150` (638 pass, 0 fail). The `.ts` and `.sh` checkers differ in output on this host only; the cause is not investigated. TD-242 is a different host difference (harness PASS count).
   - Mitigation: diff the two checkers' stdout on that fixture on this host and name the difference; fix the `.ts` or make the case host-aware.
   - Evidence: Sprint-178
-- **TD-320** severity: low | status: open | created: Sprint-184 (close retro)
+- **TD-320** severity: minor | status: open | created: Sprint-184 (close retro)
   - Summary: **The Layers checks disagree on a member cancelled before any build.** `check-layers-observed.ts` flags the cancelled task's never-created evidence folder as a token that matches nothing, while `check-layers-completeness.ts` still reads the frozen Done-when naming files in it; the only route that passed both moved them to `Cites:`. The review-depth half is fixed by TASK-726: a cancelled member with no attributed commit owes no review line.
   - Mitigation: have the Layers checks skip, or read alike, a member in `cancel/` with no commit attributed to its task. A hypothesis, not a plan; re-derive before building on it. A defect fix of existing checkers, unfrozen under ADR-053.
   - Evidence: Sprint-184 · 3aacd3eb. Review-depth sightings (closed by TASK-726): SPRINT-184 T9 and SPRINT-190 T1 (was TD-329; system verify on 2b629b12 failed `review-depth-*-absent` before any build).
@@ -1839,23 +1839,23 @@ status: current
   - Summary: **`RESEARCH.md.template`'s footer says "≤120 soft" while STANDARD §2 sets the research cap at 130.** Found by TASK-697's audit (out of its scope).
   - Mitigation: point the footer at STANDARD §2 instead of restating the figure. A template line fix, unfrozen under ADR-053.
   - Evidence: Sprint-185 · `docs/research/loop-audit-2026-11.md`
-- **TD-323** severity: low | status: open | created: Sprint-185 (close retro)
+- **TD-323** severity: minor | status: open | created: Sprint-185 (close retro)
   - Summary: **A headless overnight run on this Windows host could not write its `/handoff` temp doc.** Under `--permission-mode dontAsk`, Write to `C:\Users\HYPEAM~1\AppData\Local\Temp\…` was denied twice, once even with `--add-dir` on that short-name path. It landed only when the child's TEMP/TMP and `--add-dir` used the long path (`C:\Users\HYPE AMD\…`). The Log digest kept the questions, as designed, but no handoff doc or live stub was written.
   - Mitigation: `night-run.md` Part 1's exit-path allowlist item could name the resolved long temp path (or a `Write(...)` rule for it) and say that an 8.3 short name does not match. A hypothesis, not a plan; re-derive before building on it.
   - Evidence: Sprint-185 · T5 proof runs c+d+f and d (8c3711e8)
-- **TD-324** severity: low | status: open | created: Sprint-185 (close retro)
+- **TD-324** severity: minor | status: open | created: Sprint-185 (close retro)
   - Summary: **`/lean-doc-generator migrate` built a profile question with a single option.** The `checks:` question for an adopted standard offered only "Not decided yet", so the popup was rejected before the owner saw it, and the session wrote `checks: not decided yet (owner, migrate)` with no owner pick.
   - Mitigation: when a question would have one option, state that path as a note instead of a popup, or give it a real second option (name a check). A hypothesis, not a plan. Skill prose, unfrozen under ADR-053.
   - Evidence: Sprint-185 · T2 proof session 1 in workdoo
-- **TD-325** severity: low | status: open | created: Sprint-185 (close retro)
+- **TD-325** severity: minor | status: open | created: Sprint-185 (close retro)
   - Summary: **`migrate`'s backup check asked the owner to make the tree clean without showing the git commands.** The owner answered in free text ("where the syntax give me"), then rejected the re-check popup ("where ? i dont see"), and the session had to print the commands as plain text.
   - Mitigation: put the exact commands in the message before the popup, or in its question. A hypothesis, not a plan. Skill prose, unfrozen under ADR-053.
   - Evidence: Sprint-185 · T2 proof session 1 in workdoo
-- **TD-326** severity: low | status: open | created: Sprint-186 (close retro)
+- **TD-326** severity: minor | status: open | created: Sprint-186 (close retro)
   - Summary: **`session-cost.ts` cannot price an attended session that has no cost row.** SPRINT-186's two owner-run P2 sessions wrote none, even after they stopped, so the script reported "no session with a cost row", and the spend had to be estimated by hand from transcript tokens. For short single-model headless runs it also left main-thread USD unfitted.
   - Mitigation: fall back to per-model token rates (fitted from other sessions' rows, or stated) when a session has no cost row, and label the figure an estimate. A hypothesis, not a plan.
   - Evidence: Sprint-186 · T5 P2 runs in workdoo; L-333
-- **TD-327** severity: low | status: open | created: Sprint-188 (close retro)
+- **TD-327** severity: minor | status: open | created: Sprint-188 (close retro)
   - Summary: **GUIDE.md repeats the template count (34 core + 2 non-core = 36), and no check reads it.** The count check reads CLAUDE.md, overview.md and README.md; the copy that moved to GUIDE.md's repo layout can drift unseen, as SECURITY.md's skill count once did (TASK-509).
   - Mitigation: point one of the count check's README lines at GUIDE.md as well, or drop the number from GUIDE.md's tree. A hypothesis, not a plan.
   - Evidence: Sprint-188 · system verify FAIL on 10729fb5, fixed in b4247dbd
@@ -1869,7 +1869,7 @@ status: current
   - Evidence: SPRINT-190 Log, system verify on 2b629b12 (QA-CHECK 241/3)
   - Merged 2026-12-12 (triage, Codex audit): the same cancelled-member gap as TD-320. Its sighting was moved there.
 
-- **TD-330** severity: low | status: open | created: Sprint-191 (close retro)
+- **TD-330** severity: minor | status: open | created: Sprint-191 (close retro)
   - Summary: **`check-prose-density.ts .` reports 8 FAILs on files the gate passes.** Run on the repo root it fails five research
     notes and three skills (flow, prime, task-decomposer) that SPRINT-191's gate runs reported green. The gate reaches the checker
     through check-doc-caps' import rather than a repo-root run, so the two invocations judge different populations, and nobody has
@@ -1878,21 +1878,21 @@ status: current
   - Evidence: SPRINT-191 T3 prose-density checks (Execution Log, T3 progress). Seen again at SPRINT-193 T6: the L-255 merge took
     `.claude/CLAUDE.md`'s spec-only line to 462 characters and the gate's density run passed it; split in 66a51f41.
 
-- **TD-331** severity: low | status: open | created: Sprint-191 (close retro)
+- **TD-331** severity: minor | status: open | created: Sprint-191 (close retro)
   - Summary: **`record-line precheck` and `check-corpus-refs.ts` carry accepted review Lows.** No fixture covers the sibling-sprint
     skip; the module parses CRLF corpus docs and splits refs on Unicode spaces where the old shell leg skipped them; the glob
     fallback orders flat docs before topic folders. Each can only add findings or reorder a message, never hide one.
   - Mitigation: a sibling-skip fixture, and a CRLF corpus case in the locale harness. A hypothesis.
   - Evidence: SPRINT-191 T5 scoped review and re-review (Execution Log, T5 progress)
 
-- **TD-332** severity: low | status: open | created: Sprint-193 (close retro)
+- **TD-332** severity: minor | status: open | created: Sprint-193 (close retro)
   - Summary: **The staged-snapshot precheck carries three accepted review Lows.** No fixture covers a staged delete, a staged rename
     or a CRLF file in the snapshot; `corpusRefs` runs `git ls-files` inside the snapshot, so a TMPDIR inside a work tree or an
     ambient `GIT_DIR` changes what it reads; the temporary root survives a SIGINT.
   - Mitigation: the three snapshot fixtures, the corpus read pinned to the real repository, and cleanup on a signal. A hypothesis.
   - Evidence: SPRINT-193 T1 scoped review (Execution Log, T1 progress)
 
-- **TD-333** severity: low | status: open | created: Sprint-193 (close retro)
+- **TD-333** severity: minor | status: open | created: Sprint-193 (close retro)
   - Summary: **`check-review-depth.sh` copies commit attribution by hand.** Its shell `attribute()` mirrors the one in
     `check-layers-observed.ts` and can drift from it; a miscased class value fails under the downgrade finding's name, not its own.
   - Mitigation: one attribution both checks call, or a parity fixture; a separate finding name for a miscased class. A hypothesis.
