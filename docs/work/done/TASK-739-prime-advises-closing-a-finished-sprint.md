@@ -25,12 +25,12 @@ an all-blocked backlog line can win. An ambiguity in the written rules; no live 
 
 ## Done when
 
-- [ ] prime, `/flow` and mode-choice share one definition (a sprint is finished when every member sits in `done/` or
+- [x] prime, `/flow` and mode-choice share one definition (a sprint is finished when every member sits in `done/` or ✓ prime, flow and mode-choice share one finished definition; prime's close rung leads the rungs, per stream (Codex R2 CLEAR)
       `cancel/`), and prime advises `/lean-doc-generator close` for it after uncertain-write reconciliation and any
       Questions digest, before every backlog rung, per stream.
-- [ ] Exercised on a scratch repo: a finished sprint (one done, one cancelled member) plus an all-blocked backlog →
+- [x] Exercised on a scratch repo: a finished sprint (one done, one cancelled member) plus an all-blocked backlog → ✓ evidence/TASK-739 state A: Next names close with an all-blocked backlog
       prime's `Next:` names close; recorded in evidence.
-- [ ] Negative: on the same scratch repo, a member with every box ticked but still in `review/` gets mode advice, not
+- [x] Negative: on the same scratch repo, a member with every box ticked but still in `review/` gets mode advice, not ✓ evidence/TASK-739 states B and C on the same checkout: review/ member gets mode advice; no active sprint keeps the all-blocked line
       close; with no active sprint the all-blocked line is unchanged.
 
 ## Touches

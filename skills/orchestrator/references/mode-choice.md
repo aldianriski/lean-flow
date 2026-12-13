@@ -12,13 +12,13 @@ An open assumption is marked `**open:**` or asks for confirmation; informational
 
 ## Recommendation and options
 
-Apply this order; advice never selects a mode or signs a gate:
+A finished sprint (every member in `docs/work/done/` or `cancel/`; a member elsewhere is open, even with every box ticked) → advise sprint close, not an execution mode. Otherwise apply this order to the open members; advice never selects a mode or signs a gate:
 
 1. Every member in the proposed run is **AFK and explicitly J0/J1**, with no `needs-info` or open assumptions → recommend `overnight` first. Label it **preparation — pre-flight not yet run** until `night-run.md` Part 1's full pre-flight passes. TD-109 STRICT: any declared J2 blocks launch, even if another task is AFK/J1.
 2. Otherwise, one member, size S, risk low, nothing open → `quick`.
 3. Otherwise, one member → `mvp`; two or more → attended `sprint-bulk`.
 
-No open members → advise sprint close, not an execution mode. Unknown facts prevent the optimistic quick/overnight recommendation; prime's advice names the available attended mode pending intake confirmation.
+Unknown facts prevent the optimistic quick/overnight recommendation; prime's advice names the available attended mode pending intake confirmation.
 
 | Option | One-line reason from the entry facts |
 |---|---|
