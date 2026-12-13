@@ -2,8 +2,8 @@
 epic: 027
 slug: first-hour-for-an-outside-developer
 owner: Maintainer
-last_updated: 2026-12-12
-status: active
+last_updated: 2026-12-13
+status: closed
 member_sprints: [SPRINT-188, SPRINT-189]
 update_trigger: a member sprint closes, or a decision lands that changes the outcome
 ---
@@ -51,6 +51,8 @@ which stays its own.
 - **D2** — The quick fixes (GitHub About and topics, a tagged release, README contradictions on
   requirements, scaffolding and telemetry, the 33-vs-45 example) ride the front-door slice, so the pitch
   sentence is decided once and applied everywhere.
+- **D3** — Closed 2026-12-13 by owner ruling after the v2.30.3 review: the outside-trial condition moves to
+  EPIC-028 (The Second Session), which also carries D1's freeze. → `docs/research/second-session-review-prd.md`
 
 ## Open questions
 
@@ -61,7 +63,7 @@ which stays its own.
   at the front-door task's G2.
 - How a GitHub install can ship only the plugin (marketplace `source` pointing at a subdirectory or a
   release branch, or another mechanism) → a research spike opening the slim-install slice.
-- Who the three outside developers are → owner action, after the front door and short path land.
+- Who the three outside developers are → owner action, after the front door and short path land. Carried to EPIC-028.
 
 ## Closed when
 
@@ -74,6 +76,6 @@ which stays its own.
 - [x] A GitHub install puts only what the plugin needs in the cache (no `node_modules`, ledgers, evals or
   sprint archive), measured by file count and size against the 2026-12-01 baseline of 3,024 files and
   57 MB. → TASK-712, TASK-713, TASK-714 · closed by SPRINT-189 (100 files, 798,366 bytes from GitHub)
-- [ ] Three outside developers each install from the README and finish one task on their own repo; their
+- [x] Three outside developers each install from the README and finish one task on their own repo; their
   friction is recorded in a research note, and every blocking friction is fixed or filed.
-  → next slice: outside trials
+  → moved to EPIC-028 by owner ruling D3 (2026-12-13): not met here; the outside-trials slice continues there

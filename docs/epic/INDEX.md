@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-01
+last_updated: 2026-12-13
 update_trigger: An epic is opened, or closed and archived (STANDARD §11)
 status: current
 ---
@@ -27,7 +27,8 @@ are closed — superseded → workdoo** (EPIC-010 · 013 closed earlier, merged 
 EPIC-022 D1), closed in place with their Closed-when unticked: not delivered here. Still open on lean-flow's roadmap: **EPIC-005** (Fleet), `proposed`. **EPIC-007** (Workflow Packs) closed
 2026-10-20 (SPRINT-132 → SPRINT-134). The register, not the file, is the gate: a destination written down is not work admitted.
 
-- [EPIC-027](EPIC-027-first-hour-for-an-outside-developer.md) — The First Hour for an Outside Developer — active 2026-12-01 · from the Codex and Fable adoption reviews; D1 freezes capability additions while active
+- [EPIC-028](EPIC-028-the-second-session.md) — The Second Session — active 2026-12-13 · from the v2.30.3 outside review; absorbs EPIC-027's outside-trial condition; D1 carries the capability freeze
+- [EPIC-027](archive/EPIC-027-first-hour-for-an-outside-developer.md) — The First Hour for an Outside Developer: a newcomer finds the purpose on the first screen, installs a small plugin and gets a useful result within the first hour — closed 2026-12-13 · SPRINT-188 → SPRINT-189 · front door, short path (4 min 54 s) and slim install (100 files) delivered; the outside-trial condition moved to EPIC-028 by owner ruling D3, unmet here
 - [EPIC-026](archive/EPIC-026-token-cost-per-box.md) — Token Cost per Box: RTK, ponytail and graphify each get a recorded verdict from a first-hand read or a measured USD-per-box comparison; nothing ships without a separate ruling — closed 2026-11-20 · SPRINT-178, SPRINT-181 (every Closed-when `[x]`) · ponytail Drop (TASK-669, SPRINT-178) · graphify report-first wiring not shipped, query-first untested (TASK-673, SPRINT-181) · RTK OSS inconclusive on cost, pipelines untested, maintainer-environment only (TASK-674, SPRINT-181) · both re-tests ordered 2026-11-20 (Codex review of claims vs tests)
 - [EPIC-025](archive/EPIC-025-half-the-bookkeeping.md) — Half the Bookkeeping, Every Real Check Kept: a sprint of five or more members closes with at most half SPRINT-171's non-work commits per member and first-run close-gate FAILs, every check with a real-defect history kept — closed 2026-12-12 · SPRINT-172 → SPRINT-173 · last condition moved out to workdoo by owner ruling D10, outcome unmeasured · admitted on a measured cost (ADR-053 §4)
 - [EPIC-024](archive/EPIC-024-agent-roles-one-by-one.md) — A Small Coordinator, Then Agent Roles, One by One — closed 2026-11-11 · SPRINT-165 → SPRINT-171 (every Closed-when `[x]`) · rows 1 to 3 dropped, 4 and 4b no-go, 5, 7 and 8 no-go, 9 no-go inside `/diagnose`, 6 inconclusive on confirmation; no role ships (D21)
