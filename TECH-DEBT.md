@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-01
+last_updated: 2026-12-13
 update_trigger: Tech debt filed (Sprint Close), aged (Sprint Promote), or resolved
 status: current
 ---
@@ -1875,7 +1875,8 @@ status: current
     through check-doc-caps' import rather than a repo-root run, so the two invocations judge different populations, and nobody has
     said which is authoritative or whether the eight are real.
   - Mitigation: name the gate's invocation as the authority, and either fix the eight or record why the root mode differs. A hypothesis.
-  - Evidence: SPRINT-191 T3 prose-density checks (Execution Log, T3 progress)
+  - Evidence: SPRINT-191 T3 prose-density checks (Execution Log, T3 progress). Seen again at SPRINT-193 T6: the L-255 merge took
+    `.claude/CLAUDE.md`'s spec-only line to 462 characters and the gate's density run passed it; split in 66a51f41.
 
 - **TD-331** severity: low | status: open | created: Sprint-191 (close retro)
   - Summary: **`record-line precheck` and `check-corpus-refs.ts` carry accepted review Lows.** No fixture covers the sibling-sprint
@@ -1883,3 +1884,29 @@ status: current
     fallback orders flat docs before topic folders. Each can only add findings or reorder a message, never hide one.
   - Mitigation: a sibling-skip fixture, and a CRLF corpus case in the locale harness. A hypothesis.
   - Evidence: SPRINT-191 T5 scoped review and re-review (Execution Log, T5 progress)
+
+- **TD-332** severity: low | status: open | created: Sprint-193 (close retro)
+  - Summary: **The staged-snapshot precheck carries three accepted review Lows.** No fixture covers a staged delete, a staged rename
+    or a CRLF file in the snapshot; `corpusRefs` runs `git ls-files` inside the snapshot, so a TMPDIR inside a work tree or an
+    ambient `GIT_DIR` changes what it reads; the temporary root survives a SIGINT.
+  - Mitigation: the three snapshot fixtures, the corpus read pinned to the real repository, and cleanup on a signal. A hypothesis.
+  - Evidence: SPRINT-193 T1 scoped review (Execution Log, T1 progress)
+
+- **TD-333** severity: low | status: open | created: Sprint-193 (close retro)
+  - Summary: **`check-review-depth.sh` copies commit attribution by hand.** Its shell `attribute()` mirrors the one in
+    `check-layers-observed.ts` and can drift from it; a miscased class value fails under the downgrade finding's name, not its own.
+  - Mitigation: one attribution both checks call, or a parity fixture; a separate finding name for a miscased class. A hypothesis.
+  - Evidence: SPRINT-193 T2 scoped review R2 (Execution Log, T2 progress)
+
+- **TD-334** severity: trivial | status: open | created: Sprint-193 (close retro)
+  - Summary: **`tick-box.ts`'s `\.md` sits in a template literal**, so the escape is lost and the dot matches any character (older
+    than SPRINT-193). The header's exit-code comment does not name the new zero-or-several refusal.
+  - Mitigation: escape the dot for the RegExp and add the refusal to the header comment. A hypothesis.
+  - Evidence: SPRINT-193 T3 scoped review (Execution Log, T3 progress)
+
+- **TD-335** severity: trivial | status: open | created: Sprint-193 (close retro)
+  - Summary: **L-111, L-142 and L-143 are collapsed to a heading with no pointer line.** Each heading carries `[status: promoted]`
+    and a `→ promoted:` target, but none has a `- **L-NNN → promoted: …** · disposition:` line, so the pointer-line census counts
+    138 promotions against the header census's 141 (SPRINT-193 promote).
+  - Mitigation: give each a pointer line with its disposition, read from the commit that collapsed it. A hypothesis.
+  - Evidence: SPRINT-193 promote entry (Execution Log, census after the rulings)

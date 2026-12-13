@@ -3,7 +3,7 @@ sprint: 193
 slug: checks-fail-when-they-should
 owner: Maintainer
 last_updated: 2026-12-13
-status: active
+status: closed
 plan_commit: 77500005
 gates_signed: G1,G2 @ 64306c59
 update_trigger: sprint execute/close events
@@ -120,5 +120,40 @@ entry and on a cap row.
 
 | File | Task | Change (WHY) | Risk | Test |
 |------|------|--------------|------|------|
+| `scripts/lib/record-line.ts` · `evals/run-record-line-fixtures.ts` · `evals/fixtures/record-line/` | T1 | precheck runs its content checks on a copy of the index, so an unstaged correction no longer hides a staged defect | Med | 7 cases red → green; real run on this Log; gate 236/0 |
+| `scripts/lib/check-review-depth.sh` · `evals/run-review-depth-fixtures.sh` · `evals/fixtures/review-depth/` · `TECH-DEBT.md` | T2 | a review is compared with its task's latest consequence line; a downgrade or unknown depth fails; a cancelled, unbuilt member owes none (TD-320's review-depth half) | Med | 25 cases red → green; gate 236/0 |
+| `scripts/lib/tick-box.ts` · `evals/run-record-line-fixtures.ts` | T3 | the sprint resolves before the box is written; zero or several matches refuse with the file unchanged | Low | 6 checks red → green; real tick on TASK-727 |
+| `scripts/qa-verdict.ts` · `scripts/gate-remote.ts` · `scripts/qa-check.sh` · `evals/qa-verdict.test.ts` · `evals/gate-remote.test.ts` · `evals/run-conformance-line-fixtures.ts` · `TECH-DEBT.md` | T4 | the verdict binds to the outer run's id and exit, locally and remotely (TD-282 resolved) | Med | 16 tests red → green; guard seed 13/14; gate 236/0 |
+| `skills/release-patch/SKILL.md` · `CHANGELOG.md` | T5 | the push gate points to the repo's runbook by its own headings and says "prepared, not published" | Med | Codex R2 CLEAR; two scratch-repo exercises |
+| `skills/lean-doc-generator/SKILL.md` · `CHANGELOG.md` · `.claude/CLAUDE.md` | T6 | `retain` never defers a `promoted: no` learning; CLAUDE.md's spec-only line split back under 400 chars (66a51f41) | Low | Codex CLEAR; L-255 line rejected, promoted and cap rows accepted |
 
 ## Retro
+
+**Retrieval check**: yes, one miss and one held rule. L-339 (read the precheck's staged count) was already filed at count 1 and
+recurred at dc6df6d3: a `git add` listing TASK-725's old `todo/` path failed behind `2>/dev/null` and only the rename landed. The
+count of 2 staged files showed it, as L-339 says it would, so the rule held at the read and failed at the habit. L-219 (never `cd`
+into a worktree) failed twice in the coordinator. L-255, promoted at this promote, held: all four check fixes showed their probe
+cases red on the unchanged code before any change (D3).
+
+**Cost**: one coordinator session, with Codex building T1 to T4 in worktrees and Claude building T5 and T6 inline. Scoped Sonnet
+reviewed T1 to T4; Codex reviewed T5 and T6. Review rounds: T1 2, T2 2 (one bounded retry), T3 1, T4 1, T5 2, T6 1, so 9 rounds for
+6 tasks. Gate: one Windows default-profile run truncated on host time (557 s against 520 s) and the raised-budget rerun was 236/0;
+system verify on the VPS at 35b4ff4e, QA_FULL, was 245/0 with `bun test` 671/0. Session token totals were not read.
+
+**Worked**
+- Reproduce first (D3) gave every check fix a red run on main before the change: 7, 25, 6 and 16 cases.
+- Each builder's diff was hash-checked against main before its worktree was removed, so cleanup lost nothing.
+- The scoped review on T2 found two real escapes (a missing or miscased class, the merge subject form 96 commits use), and the one
+  retry fixed both with fixtures red on the previous code.
+
+**Friction**
+- T4 was committed on its targeted tests alone. The real gate then went red with a typecheck error and the conformance-line guard,
+  so one red commit (25892310) reached history before 63343e9b fixed it (L-340).
+- The L-339 recurrence above cost a repair commit (473756a5).
+- D1's `TECH-DEBT.md` order ran in reverse (T4 before T2) because T4 finished first; T2 built on top without a conflict.
+- `.claude/CLAUDE.md` is at its 80-line cap and the always-loaded budget is 11,014 of 11,021 tokens, so the next rule placed there
+  must replace text.
+
+**Pattern candidate**
+- L-339 is at count 2: promote it at the next promote.
+- L-340 (count 1): when a task touches a guard's subject, run the full gate before the task's work commit, not only its targeted tests.

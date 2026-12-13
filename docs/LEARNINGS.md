@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-12
+last_updated: 2026-12-13
 update_trigger: A learning confirmed at Sprint Close, or a learning promoted to a durable rule
 status: current
 ---
@@ -149,9 +149,18 @@ A worker's nested `claude -p` can be refused by the host's classifier (SPRINT-16
 
 ---
 
+## L-340 [tags: process] [status: active]: **When a task touches a guard's subject, run the full gate before the task's work commit, not only the task's targeted tests.** SPRINT-193 T4 changed where qa-check prints its verdict. Its 16 new tests passed and it was committed (25892310). The real `bun run gate` then went red, 234 pass and 2 fail: a typecheck error in the new test, and the conformance-line guard, which pinned the old print position. The targeted tests could not see either, because one lives in the typecheck leg and the other guards the file T4 had just changed. One red commit reached history before 63343e9b fixed it.
+- seen: 2026-12-13 (SPRINT-193 T4: 25892310 red on the real gate, fixed in 63343e9b under scope-change 0e0ef38f)
+- count: 1
+- promoted: no
+- related: L-339 (a check that passed over the wrong input) · L-262 (the typecheck leg) · edit-safety (c) (run the gate as its own call and read its verdict)
+
+---
+
 ## L-339 [tags: edit-safety] [status: active]: **One stale path in a `git add` list aborts the whole add, and a precheck run next passes over the partial stage, so read the precheck's staged-file count against the files you meant to commit.** At SPRINT-192 T1's done commit, `record-line move` had already staged the task's rename, so its old `todo/` path no longer existed. A `git add` listing that path with three others failed on `pathspec did not match` and staged none of them. The `precheck` run next printed PASS over "2 staged file(s)", the two left from earlier, while four were meant. The count gave it away; the PASS alone did not.
 - seen: 2026-12-12 (SPRINT-192 T1 coordinator commit; restaged and prechecked again over 4 files before a9ed2a8e)
-- count: 1
+- seen: 2026-12-13 (SPRINT-193 T1 done commit dc6df6d3: the `git add` listed TASK-725's old `todo/` path after `record-line move`, failed behind `2>/dev/null`, and only the rename was committed; the precheck's count of 2 staged files was the tell; repaired in 473756a5)
+- count: 2
 - promoted: no
 - related: edit-safety (c) (read what a command produced, not its status) · L-332 (staging sweeps a sibling's writes) · L-338 (a passing check that saw the wrong input)
 
@@ -1113,6 +1122,7 @@ SPRINT-172 made the error both ways. T3's first draft judged 9 must-FAIL fixture
   the worktree as the session's checkout. Noticed from the environment notice; moved back before any dispatch; later probes used a subshell
   or `--cwd`.)
 - seen: 2026-11-21 (SPRINT-185 W1, coordinator: a `cd` into worktree `s185-t1` moved the session there for a turn; no isolated dispatch ran)
+- seen: 2026-12-13 (SPRINT-193, a **failure**: the coordinator `cd`'d into a builder worktree, which moved the session's working directory twice)
 - seen: 2026-11-21 (SPRINT-185 T5 landing, coordinator: a `cd` into worktree `s185-t5`; moved back with `cd /d/Project/lean-flow` before any dispatch)
 - seen: 2026-11-22 (SPRINT-185 T5 proof leg a, consumer session in workdoo: a `cd` into its integration worktree moved the session there; no dispatch ran, and it caused the L-044 Windows lock on removal)
 

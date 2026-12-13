@@ -28,6 +28,17 @@ status: current
 - **Promote no longer lets `retain` defer a learning** (SPRINT-193 T6, TASK-736). A learning seen twice is promoted at that
   promote; for a learning, `retain` only means a promoted rule stays where it already is, so a `promoted: no` line never
   carries it. A `.cap-dispositions` row may still use `retain`. L-255 had sat unpromoted through eight promotes this way.
+  Root cause: the promote review listed `retain` among the dispositions with nothing tying it to an already-promoted entry.
+
+### Fixed (maintainer tooling)
+- **The coordinator precheck judges what is staged** (SPRINT-193 T1, TASK-725 bug). Root cause: `record-line precheck` took the
+  staged file names but read their content from disk, so an unstaged correction hid a staged defect. It now checks a copy of the index.
+- **A review cannot downgrade its own task** (SPRINT-193 T2, TASK-726). `check-review-depth.sh` compares each review with its
+  task's latest consequence line, fails an unknown depth, and owes no review for a cancelled member that was never built.
+- **A tick refuses an ambiguous sprint** (SPRINT-193 T3, TASK-727 bug). Root cause: `tick-box.ts` wrote the box before it resolved
+  the sprint, and zero or two matching sprint files skipped the checks and exited 0. It now resolves first and leaves the file unchanged.
+- **The QA verdict belongs to the run that printed it** (SPRINT-193 T4, TASK-728). A nested green line with a non-zero exit, or
+  with exit 0 from another run, no longer reads green locally or on the remote gate.
 
 ## v2.30.1 — the knowledge index keeps metadata from CRLF files (2026-12-12)
 

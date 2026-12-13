@@ -163,3 +163,14 @@ review · T3 · scoped-reviewer · behaviour:material · governance:high
 ### 2026-12-13 | handoff | close SPRINT-193 and prepare v2.30.2 in a fresh session
 handoff-status: live
 handoff-path: C:\Users\HYPE AMD\AppData\Local\Temp\handoff-sprint-193-close.md
+### 2026-12-13 | handoff | reconciled at close -- learnings and debt filed, Retro notes in the sprint file, release and Sprint B already durable
+Learnings → L-339 count 2, an L-219 failed sighting, L-340. Reviewer Lows → TD-332 to TD-334; the L-111, L-142, L-143 mismatch →
+TD-335 (read at close: collapsed headings with no pointer line, not a body `promoted: no`); TD-330 seen again. Retro notes → the
+Retro. Release and push → the sprint's Owner-action line plus `/release-patch`; Sprint B → TASK-730 to TASK-735 in the backlog.
+handoff-status: spent
+handoff-path: C:\Users\HYPE AMD\AppData\Local\Temp\handoff-sprint-193-close.md
+### 2026-12-13 | close | SPRINT-193 closed: 6 of 6 delivered, 25 of 25 DoD, PLAN_EXHAUSTED; Retro and buckets in the sprint file
+System verify at 35b4ff4e (VPS, QA_FULL): QA-CHECK 245 pass, 0 fail; `bun test` 671 pass, 0 fail. `check-sprint-by-reference
+--close` at 62ec3129: 14 pass, 0 fail. Buckets: Shipped → CHANGELOG [Unreleased] (T1 to T4 under Fixed, maintainer tooling;
+T5, T6 and L-255 under Changed) · Tech debt → TD-332 to TD-335, TD-330 sighting · Follow-ups → none · Learnings → L-339 (count 2),
+L-219 failed sighting, L-340. No epic to roll up.
