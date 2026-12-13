@@ -21,6 +21,7 @@ status: current
 
 ### Fixed
 - **`tick-box` refuses empty, malformed, or duplicate sprint stamps before writing** (SPRINT-195 T1, TASK-737). Maintainer-only.
+- **`/prime` advises closing a finished sprint before new work** (SPRINT-195 T3, TASK-739): a sprint whose every member sits in `done/` or `cancel/` gets `/lean-doc-generator close`, one line per stream, ahead of every backlog rung; mode-choice checks it before recommending a mode.
 
 ## v2.30.3 — entry points and docs say what the loop does (2026-12-13)
 
