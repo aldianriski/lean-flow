@@ -81,7 +81,7 @@ session's call. One row covers every skill (one version-scoped root). Out of sco
 3. Compare the base-dir version against the plugin manifest — or, with no version segment, the live-checkout row (above).
 4. Read the LATEST `handoff` entry (§ Handoff status), resolve its live path and recover questions (§ Questions before mode advice) — report only, never write.
 5. Emit the health report (below) — health check ONLY, no inline file summaries. Its first line — the banner itself — carries the **verdict** (ready · stale · blocked, why in one clause) and the next step, so the reader has both before reading a row.
-6. Emit one `Next:` line: uncertain-write reconciliation first, then any `Questions:` digest (§ above), then the advice below, where only the first matching rung fires (the coverage and unprofiled bullets add to it):
+6. Emit one `Next:` line: uncertain-write reconciliation first, then any `Questions:` digest (§ above), then the advice below, where only the first matching rung fires (the coverage and unprofiled bullets add to it). The first rung's "other open work" is a task in `todo/` to `review/` outside any active sprint, never a backlog item:
    - open members in an **active sprint** → name the mode `orchestrator/references/mode-choice.md` recommends from prime's allowed entry facts (member frontmatter + open-DoD counts). Advice only: name unknown facts for intake confirmation; priming never asks or launches. Other open work → `/orchestrator` intake.
    - no open tasks but the backlog has `state: ready` tasks → `/lean-doc-generator` to promote / close
    - a backlog item with no `state:`, or one `needs-info` → `/triage` to groom
