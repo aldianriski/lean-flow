@@ -141,3 +141,13 @@ precheck TASK-724 measures, inside its ten-close window, so TASK-724's count ann
 close: no staged-delete, staged-rename or CRLF snapshot fixture; corpus refs read git from the snapshot when TMPDIR sits
 inside a work tree; the temp root can survive an interrupt.
 review · T1 · scoped-reviewer · behaviour:material · governance:high
+### 2026-12-13 | progress | T2 done: review-depth compares a review with its task's consequence line
+TASK-726, built by Codex in a worktree, landed in 95a26290. Reproduced first (D3): 14 new cases fail on the unchanged
+checker while every pre-existing fixture and every cancelled-but-built control stays green. Scoped Sonnet review R1 NOT CLEAR:
+(A) a scoped review with missing or miscased classes escaped the downgrade check; (B) attribution missed the merge subject
+form, which 96 commits here use; plus two Lows (comma-split Task trailers, an unexpanded trailer atom on old git). The one
+bounded retry fixed all four with 11 more must-FAIL fixtures, each red on the previous code; R2 CLEAR. Fixtures green under
+sh and dash; bun run gate 236 pass, 0 fail with T2 landed. Lows for the close: the shell attribution copies
+check-layers-observed's attribute() by hand and can drift; a miscased class value fails under a downgrade name.
+consequence · T2 · behaviour:material · governance:high
+review · T2 · scoped-reviewer · behaviour:material · governance:high

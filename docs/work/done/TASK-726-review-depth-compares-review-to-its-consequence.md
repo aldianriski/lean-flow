@@ -28,16 +28,16 @@ so this closes a hole, not a live false pass. Tier G, other. Defect fix, ADR-053
 
 ## Done when
 
-- [ ] A review line whose behaviour or governance class is lower than the task's latest `consequence ·` line fails with a
+- [x] A review line whose behaviour or governance class is lower than the task's latest `consequence ·` line fails with a ✓ 95a26290: the latest review is compared with the latest consequence line, a lower or missing class fails as a downgrade naming both lines; a later consequence line reclassifies (downgrade, later-consequence and reclassified fixtures)
       named finding; a later appended `consequence ·` line for the same task (an explicit reclassification) is the one
       the review is compared against.
-- [ ] A review line whose depth is not one of the four documented types (self-review · scoped-reviewer · code-review ·
+- [x] A review line whose depth is not one of the four documented types (self-review · scoped-reviewer · code-review · ✓ 95a26290: a depth outside the four types fails review-depth-unknown-type, superseded lines included, and is not graded further
       security-review) fails with a named finding instead of counting as superseding.
-- [ ] A Plan member sitting in docs/work/cancel/ with no attributed commit owes no review line; TD-320 is narrowed to its
+- [x] A Plan member sitting in docs/work/cancel/ with no attributed commit owes no review line; TD-320 is narrowed to its ✓ 95a26290: a cancelled member with no attributed commit owes no review in either absent branch, failing closed; TD-320 narrowed to its Layers half
       remaining check-layers-observed half (or closed, if G2 takes that half too).
-- [ ] Retained must-FAIL fixtures in the review-depth fixture harness for the downgrade and the unknown type; green
+- [x] Retained must-FAIL fixtures in the review-depth fixture harness for the downgrade and the unknown type; green ✓ 14 new cases fail on the unchanged checker and pass now, then 11 more after the reviewer retry; live run on this log passes with 4 review records
       controls for a legitimate reclassification and a cancelled member; one run on a live sprint log.
-- [ ] Negative: every existing review-depth fixture keeps its verdict, and a correctly classified independent review
+- [x] Negative: every existing review-depth fixture keeps its verdict, and a correctly classified independent review ✓ every pre-existing review-depth fixture keeps its verdict, under sh and dash; the independent-passes fixture stays green
       still passes.
 
 ## Touches
