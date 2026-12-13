@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-11-08
+last_updated: 2026-12-13
 update_trigger: A skill's tool grant changes, the git boundary changes, or the reporting process changes
 status: current
 ---
@@ -52,8 +52,10 @@ Three guarantees are load-bearing and are enforced by review, not by hooks (this
 
 ## Dependency management
 
-Zero runtime dependencies. Maintainer tooling under `scripts/` is dependency-free POSIX `sh`. There is
-no lockfile to audit and no scanner to run, because there is nothing installed to scan.
+Zero runtime dependencies: the plugin ships Markdown and nothing executes it but the agent. Maintainer
+tooling is POSIX `sh` plus TypeScript run by Bun, with two dev-only dependencies (`typescript` and
+`@types/bun`) pinned in `bun.lock`. Neither ships in the plugin install, so the lockfile is the one thing to
+audit, and only for maintainers.
 
 ## Not applicable — and why
 

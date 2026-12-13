@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-01
+last_updated: 2026-12-13
 update_trigger: Install steps, environment variables, or dev tooling changed
 status: current
 ---
@@ -33,22 +33,26 @@ the session (L-021).
 ## Prerequisites (maintainers)
 
 - **git**
-- **POSIX `sh`** — on Windows, Git Bash. Every script under `scripts/` is dependency-free POSIX shell;
-  there is no Node, Python, or package manager anywhere in this repo.
+- **POSIX `sh`** — on Windows, Git Bash.
+- **Bun** at the version `package.json` names under `engines` (`>=1.3.0`). The scripts under `scripts/` and
+  `evals/` are POSIX shell and TypeScript run by Bun. The type checker is TypeScript 7's native binary, so
+  there is no Node to install.
 
 ## Install (maintainers)
 
 ```bash
 git clone https://github.com/aldianriski/lean-flow
 cd lean-flow
+bun install --frozen-lockfile       # the dev-only type checker; the gate's typecheck leg FAILs without it
 ```
 
-No install step. No `.env` — this repo has no environment configuration and therefore no
-`.env.example`.
+No `.env` — this repo has no environment configuration and therefore no `.env.example`.
 
 ## Validate
 
 ```bash
+bun run gate                        # the gate below, with its verdict bound to this run's exit
+bun test                            # the unit tests under evals/
 sh scripts/qa-check.sh              # the gate: line caps, frontmatter, ownership headers,
                                     # roster/template counts, sprint schema, eval harnesses
 QA_FULL=1 sh scripts/qa-check.sh    # the above plus the slow opt-in selftests (TD-016)
