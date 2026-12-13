@@ -11,6 +11,7 @@
 // Scoped to the reporting only -- it does not touch the gate's cost (TD-090/TD-117 are out of scope).
 
 import { spawn } from "node:child_process";
+import { randomUUID } from "node:crypto";
 
 export const VERDICT_RE = /^QA-CHECK: (\d+) pass, (\d+) fail$/m;
 
@@ -43,10 +44,9 @@ export interface VerdictOutcome {
 }
 
 /** Reads the SAME line a human reads. Never trusts the caller's raw exit code (L-120). */
-export function judgeOutput(output: string): VerdictOutcome {
-  // The LAST verdict line is the run's own; an earlier one can only be nested output (TD-268).
-  const m = [...output.matchAll(new RegExp(VERDICT_RE.source, "gm"))].at(-1) ?? null;
-  if (!m) {
+export function judgeOutput(output: string, runId?: string): VerdictOutcome {
+  const verdicts = [...output.matchAll(new RegExp(VERDICT_RE.source, "gm"))];
+  if (verdicts.length === 0) {
     return {
       ok: false,
       reason:
@@ -54,6 +54,12 @@ export function judgeOutput(output: string): VerdictOutcome {
         "verdict (TD-143). A verdict-less run is reported as a failure, never inferred as 0 fail.",
     };
   }
+  // Only the outer qa-check retains the id; nested checks cannot bind their output (TD-282).
+  // Without an id, preserve the historical last-line parser for callers reading bare logs.
+  const m = verdicts.filter((v) => runId === undefined ||
+    output.slice(v.index! + v[0].length).split(/\r?\n/, 2)[1] === `QA-CHECK-RUN: ${runId}`
+  ).at(-1);
+  if (!m) return { ok: false, reason: "qa-verdict: verdict not bound to this run -- missing or mismatched QA-CHECK-RUN line" };
   const pass = Number(m[1]);
   const fail = Number(m[2]);
 
@@ -108,8 +114,8 @@ export interface RunOutcome extends VerdictOutcome {
 /**
  * Spawns `cmd args…`, forwarding its stdout/stderr live to this process's own (so a human watching
  * `bun run gate` still sees legs stream by, exactly as a bare `sh scripts/qa-check.sh` did) while
- * ALSO capturing stdout to judge afterwards. The child's exit code is reported for visibility only --
- * judgeOutput's read of the printed QA-CHECK line is what decides `ok` (L-120).
+ * ALSO capturing stdout to judge afterwards. Success needs a bound green verdict, exit 0, and no
+ * signal; neither the printed verdict nor the child's exit code alone establishes success (L-120).
  *
  * Judges STDOUT ONLY (qa-check.sh's ok()/bad()/note() all `printf` unredirected, so the verdict line
  * is always stdout). stdout and stderr are two independent OS pipes with no ordering guarantee
@@ -123,11 +129,12 @@ export interface RunOutcome extends VerdictOutcome {
  * nothing and never exits" (found by adversarial review; this promise ALWAYS resolves).
  */
 export function runAndJudge(cmd: string, args: readonly string[]): Promise<RunOutcome> {
+  const runId = randomUUID();
   return new Promise((resolve) => {
     let out = "";
     let child: ReturnType<typeof spawn>;
     try {
-      child = spawn(cmd, args, { stdio: ["inherit", "pipe", "pipe"] });
+      child = spawn(cmd, args, { stdio: ["inherit", "pipe", "pipe"], env: { ...process.env, LF_QA_RUN_ID: runId } });
     } catch (e) {
       resolve({
         ok: false,
@@ -156,7 +163,14 @@ export function runAndJudge(cmd: string, args: readonly string[]): Promise<RunOu
       process.stderr.write(d); // forwarded live for visibility only -- never judged (see above)
     });
     child.on("close", (exitCode, signal) => {
-      resolve({ ...judgeOutput(out), exitCode, signal });
+      const verdict = judgeOutput(out, runId);
+      const exitReason = signal !== null ? `child terminated by signal ${signal}` :
+        exitCode !== 0 ? `child exited with exit code ${exitCode}` : null;
+      resolve({
+        ...verdict, exitCode, signal,
+        ok: verdict.ok && exitCode === 0 && signal === null,
+        reason: exitReason === null ? verdict.reason : `${verdict.reason}; ${exitReason}`,
+      });
     });
   });
 }

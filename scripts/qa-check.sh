@@ -10,6 +10,10 @@
 
 set -u
 
+# Retain the wrapper's id only in this shell; nested checks/fixtures must not inherit it.
+qa_run_id=${LF_QA_RUN_ID:-}
+unset LF_QA_RUN_ID
+
 ROOT=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
 # QA_SELF -- this script's own ABSOLUTE path, resolved BEFORE the `cd` below (SPRINT-099 T2, found by
 # adversarial review). qb_all_legs derives the ordered leg list by reading this file; it used `$0`,
@@ -145,6 +149,7 @@ qb_checkpoint() { # <leg-label>
       printf '\n----------------------------------------\n'
       qb_conformance_line
       printf 'QA-CHECK: %s pass, %s fail\n' "$pass" "$fail"
+      [ -z "$qa_run_id" ] || printf 'QA-CHECK-RUN: %s\n' "$qa_run_id"
       exit 1
       ;;
   esac
@@ -1439,4 +1444,5 @@ printf '\n----------------------------------------\n'
 [ -n "${qb_trunc_line:-}" ] && printf "%s\n" "$qb_trunc_line"
 qb_conformance_line
 printf 'QA-CHECK: %s pass, %s fail\n' "$pass" "$fail"
+[ -z "$qa_run_id" ] || printf 'QA-CHECK-RUN: %s\n' "$qa_run_id"
 [ "$fail" -eq 0 ] || exit 1

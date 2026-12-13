@@ -13,6 +13,7 @@
 // Bun auto-loads the repo-root dotenv file unless launched with --no-env-file, so this refuses to run
 // without it, and it never opens that file itself.
 import { spawnSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -114,6 +115,7 @@ export function realTransport(c: Cfg): Transport {
 }
 
 export function runGateRemote(c: Cfg, t: Transport, say: (line: string) => void, opts: { pid?: number } = {}): number {
+  const runId = randomUUID();
   const dir = sh(c.dir);
   // The last few lines of a failed step's stderr: without them a failure leaves no cause behind.
   const tail = (r?: Reply) => {
@@ -178,7 +180,7 @@ export function runGateRemote(c: Cfg, t: Transport, say: (line: string) => void,
   const files = STAGES.flatMap((st, i) => [R(SLUGS[i]!, "log"), R(SLUGS[i]!, "rc")]);
   const stageCmd = (cmd: string, slug: string) => `${cmd} > ${R(slug, "log")} 2>&1; echo $? > ${R(slug, "rc")}`;
   const run = t.ssh(
-    `rm -f ${files.join(" ")}; cd ${dir} && { ${stageCmd(qa.cmd, "qa")}; ${stageCmd(bun.cmd, "bun")}; }`,
+    `rm -f ${files.join(" ")}; cd ${dir} && { ${stageCmd(`LF_QA_RUN_ID=${sh(runId)} ${qa.cmd}`, "qa")}; ${stageCmd(bun.cmd, "bun")}; }`,
     RUN_TIMEOUT_MS,
   );
   if (run.timedOut) return step("ssh run", `timed out after ${RUN_TIMEOUT_MS / 1000}s`, run);
@@ -210,12 +212,12 @@ export function runGateRemote(c: Cfg, t: Transport, say: (line: string) => void,
   if (!bunOk) say(`gate-remote: bun test stage failed (${bunRc !== 0 ? `rc ${bunRc}` : b.reason})`);
 
   // qa-check: judged from the qa log alone, never the bun log.
-  const qaCode = judgeQa(rcs[0]!, logs[0]!, say);
+  const qaCode = judgeQa(rcs[0]!, logs[0]!, say, runId);
   if (qaCode !== 0) return qaCode;
   return bunOk ? 0 : 1;
 }
 
-function judgeQa(rc: number, logR: Reply, say: (line: string) => void): number {
+function judgeQa(rc: number, logR: Reply, say: (line: string) => void, runId: string): number {
   say(`qa-check rc: ${rc}`);
   if (logR.status !== 0) {
     say("gate-remote: no log -- the remote log file is missing or unreadable");
@@ -223,13 +225,12 @@ function judgeQa(rc: number, logR: Reply, say: (line: string) => void): number {
   }
   const log = logR.stdout;
   for (const l of log.split("\n")) if (/^\s*FAIL/.test(l)) say(l);
-  const verdictLine = log.split("\n").filter((l) => /^QA-CHECK: \d+ pass, \d+ fail$/.test(l)).at(-1);
-  const v = judgeOutput(log);
-  if (verdictLine === undefined) {
+  const v = judgeOutput(log, runId);
+  if (!/^QA-CHECK: \d+ pass, \d+ fail$/m.test(log)) {
     say("gate-remote: no verdict line in the remote log");
     return 1;
   }
-  if (verdictLine !== undefined) say(`qa-check: ${verdictLine} (rc ${rc})`);
+  if (v.pass !== undefined) say(`qa-check: QA-CHECK: ${v.pass} pass, ${v.fail} fail (rc ${rc})`);
   if (rc === 0 && v.ok) return 0;
   if (rc !== 0 && v.ok) {
     say(`gate-remote: verdict contradicts exit code (rc ${rc}, passing verdict)`);

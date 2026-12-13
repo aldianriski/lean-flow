@@ -412,7 +412,7 @@ status: current
     is Amendment 6's comparator. Still open: the section 4 verdict line, and differences against a comparator other than A1.
   - Accepted 2026-12-12 (triage, Codex audit): its target is gone. `analyze.ts` was deleted with the A/B measurement system on
     2026-11-11 (`53c91a3e`). **Re-file fresh if** an A/B analysis report is ever reintroduced.
-- **TD-282** severity: trivial | status: open | created: Sprint-148 (close-time scoped review of T3/T4, PLAUSIBLE, owner kept the rule)
+- **TD-282** severity: trivial | status: resolved → TASK-728 | created: Sprint-148 (close-time scoped review of T3/T4, PLAUSIBLE, owner kept the rule)
   - Summary: **Reading the LAST `QA-CHECK:` line (TD-268's fix) can trust a nested line when the run's own verdict never prints.**
     A qa-check run that exits rc 0 after nested fixture output printed `QA-CHECK: 5 pass, 0 fail`, but dies before its own verdict
     line, is read as passing by `judgeOutput()` and `gate-remote.ts`. Before the fix, the first line had the mirror-image hole.

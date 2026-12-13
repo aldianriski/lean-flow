@@ -12,8 +12,8 @@ const SCRIPT = "scripts/gate-remote.ts";
 const CFG = { host: "u@h", key: "/k/id", dir: "/srv/lf" };
 const LOCAL = "a".repeat(40);
 const REMOTE = "b".repeat(40);
-const PASS_LOG = "  PASS  x\nQA-CHECK: 12 pass, 0 fail\n";
-const FAIL_LOG = "  FAIL  guard-x: broken\nQA-CHECK: 11 pass, 1 fail\n";
+const PASS_LOG = "  PASS  x\nQA-CHECK: 12 pass, 0 fail\nQA-CHECK-RUN: <run-id>\n";
+const FAIL_LOG = "  FAIL  guard-x: broken\nQA-CHECK: 11 pass, 1 fail\nQA-CHECK-RUN: <run-id>\n";
 // a real bun summary as captured from `bun test` (SPRINT-148 T3 builder check)
 const BUN_PASS = " 38 pass\n 0 fail\n 117 expect() calls\nRan 38 tests across 1 file. [3.84s]\n";
 const BUN_FAIL = " 35 pass\n 3 fail\n 117 expect() calls\nRan 38 tests across 1 file. [3.84s]\n";
@@ -37,6 +37,7 @@ const ok = (stdout = ""): Reply => ({ status: 0, stdout });
 function stub(s: Script) {
   const calls: string[] = [];
   const timeouts: number[] = [];
+  let runId = "";
   const t: Transport = {
     local(args) {
       const j = args.join(" ");
@@ -56,10 +57,16 @@ function stub(s: Script) {
       if (timeoutMs !== undefined) timeouts.push(timeoutMs);
       if (cmd.includes("rev-parse HEAD")) return s.remoteHead ?? ok(`${REMOTE}\n`);
       if (cmd.includes("git fetch")) return s.setup ?? ok();
-      if (cmd.includes("QA_FULL=1")) return s.run ?? ok();
+      if (cmd.includes("QA_FULL=1")) {
+        runId = /LF_QA_RUN_ID='([^']+)'/.exec(cmd)?.[1] ?? "";
+        return s.run ?? ok();
+      }
       if (cmd.startsWith("cat ") && cmd.endsWith(".qa.rc")) return s.rc ?? ok("0\n");
       if (cmd.startsWith("cat ") && cmd.endsWith(".bun.rc")) return s.bunRc ?? ok("0\n");
-      if (cmd.startsWith("cat ") && cmd.endsWith(".qa.log")) return s.log ?? ok(PASS_LOG);
+      if (cmd.startsWith("cat ") && cmd.endsWith(".qa.log")) {
+        const log = s.log ?? ok(PASS_LOG);
+        return { ...log, stdout: log.stdout.replaceAll("<run-id>", runId) };
+      }
       if (cmd.startsWith("cat ") && cmd.endsWith(".bun.log")) return s.bunLog ?? ok(BUN_PASS);
       throw new Error(`unexpected ssh ${cmd}`);
     },
@@ -79,6 +86,29 @@ function go(s: Script, pid = 4242) {
 }
 
 describe("exit cases through a stubbed transport", () => {
+  test("TASK-728: rc 0 with only nested green and no run line fails as not bound", () => {
+    const r = go({ log: ok("QA-CHECK: 5 pass, 0 fail\n") });
+    expect(r.code).toBe(1);
+    expect(r.text).toContain("verdict not bound to this run");
+  });
+
+  test("TASK-728: a different run's marker cannot bind a nested green", () => {
+    const r = go({ log: ok("QA-CHECK: 5 pass, 0 fail\nQA-CHECK-RUN: another-run\n") });
+    expect(r.code).toBe(1);
+    expect(r.text).toContain("verdict not bound to this run");
+  });
+
+  test("TASK-728: each invocation supplies a fresh id only to qa-check", () => {
+    const command = () => go({}).calls.find((c) => c.includes("QA_FULL=1"))!;
+    const first = command();
+    const second = command();
+    const id = /LF_QA_RUN_ID='([^']+)'/;
+    expect(first.match(id)?.[1]).toMatch(/^[0-9a-f-]{36}$/);
+    expect(first.match(id)?.[1]).not.toBe(second.match(id)?.[1]);
+    expect(first.match(/LF_QA_RUN_ID=/g)).toHaveLength(1);
+    expect(first).toMatch(/LF_QA_RUN_ID='[^']+' QA_FULL=1 sh scripts\/qa-check\.sh/);
+  });
+
   test("green control: rc 0 + passing verdict exits 0, prints verdict and rc", () => {
     const r = go({});
     expect(r.code).toBe(0);
@@ -150,7 +180,7 @@ describe("exit cases through a stubbed transport", () => {
 
   test("a TRUNCATED run is not a pass even at rc 0", () => {
     const log =
-      "QA-CHECK: TRUNCATED at harness-x after 700s against a 600s budget -- 3 item(s) UNRUN\nQA-CHECK: 5 pass, 1 fail\n";
+      "QA-CHECK: TRUNCATED at harness-x after 700s against a 600s budget -- 3 item(s) UNRUN\nQA-CHECK: 5 pass, 1 fail\nQA-CHECK-RUN: <run-id>\n";
     const r = go({ log: ok(log) });
     expect(r.code).not.toBe(0);
     expect(r.text).toContain("TRUNCATED at harness-x after 700s against a 600s budget");

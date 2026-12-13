@@ -1,9 +1,116 @@
 import { describe, expect, test } from "bun:test";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { chainSkipNotice, judgeOutput, runAndJudge } from "../scripts/qa-verdict.ts";
 
 const QA_VERDICT_TS = fileURLToPath(new URL("../scripts/qa-verdict.ts", import.meta.url));
+const RUN_LINE = 'printf "QA-CHECK-RUN: %s\\n" "$LF_QA_RUN_ID"';
+
+describe("outer-run regressions (TASK-728)", () => {
+  test("nested green then exit 7 fails with the exit reason", () => {
+    const r = runCli(["sh", "-c", "printf 'QA-CHECK: 5 pass, 0 fail\\n'; exit 7"]);
+    expect(r.code).toBe(1);
+    expect(r.stderr).toContain("exit code 7");
+  });
+
+  test("nested green at rc 0 without the outer verdict fails as not bound", () => {
+    const r = runCli(["sh", "-c", "printf 'QA-CHECK: 5 pass, 0 fail\\n'; exit 0"]);
+    expect(r.code).toBe(1);
+    expect(r.stderr).toContain("verdict not bound to this run");
+  });
+
+  test("bound green at rc 0 passes", () => {
+    const r = runCli(["sh", "-c", 'printf "QA-CHECK: 5 pass, 0 fail\\nQA-CHECK-RUN: %s\\n" "$LF_QA_RUN_ID"']);
+    expect(r.code).toBe(0);
+    expect(r.stderr).toBe("");
+  });
+
+  test("bound green cannot rescue exit 7", () => {
+    const r = runCli(["sh", "-c", `printf 'QA-CHECK: 5 pass, 0 fail\\n'; ${RUN_LINE}; exit 7`]);
+    expect(r.code).toBe(1);
+    expect(r.stderr).toContain("exit code 7");
+  });
+
+  test("bound green cannot rescue a terminated child", async () => {
+    const r = await runAndJudge(process.execPath, ["--no-env-file", "-e",
+      'console.log("QA-CHECK: 5 pass, 0 fail\\nQA-CHECK-RUN: " + process.env.LF_QA_RUN_ID); process.kill(process.pid, "SIGTERM")',
+    ]);
+    expect(r.ok).toBe(false);
+    expect(r.exitCode !== 0 || r.signal !== null).toBe(true);
+    expect(r.reason).toMatch(/exit code|signal/);
+    if (r.signal !== null) expect(r.reason).toContain(`signal ${r.signal}`);
+  });
+});
+
+describe("judgeOutput -- per-run binding (TASK-728)", () => {
+  const green = "QA-CHECK: 5 pass, 0 fail\n";
+  for (const [name, tail] of [
+    ["missing", ""],
+    ["mismatched", "QA-CHECK-RUN: another-run\n"],
+    ["not adjacent", "noise\nQA-CHECK-RUN: outer\n"],
+    ["id prefix only", "QA-CHECK-RUN: outer-extra\n"],
+  ]) {
+    test(`${name} marker fails with the binding reason`, () => {
+      const r = judgeOutput(green + tail, "outer");
+      expect(r.ok).toBe(false);
+      expect(r.reason).toContain("verdict not bound to this run");
+    });
+  }
+
+  test("selects the last matching bound verdict, ignoring other runs on either side", () => {
+    const log = "QA-CHECK: 1 pass, 1 fail\nQA-CHECK-RUN: outer\n" +
+      green + "QA-CHECK-RUN: outer\nQA-CHECK: 9 pass, 1 fail\nQA-CHECK-RUN: nested\n";
+    expect(judgeOutput(log, "outer")).toMatchObject({ ok: true, pass: 5, fail: 0 });
+    expect(judgeOutput(log.replaceAll("\n", "\r\n"), "outer").ok).toBe(true);
+  });
+
+  test("missing, bound red and bound truncated retain their distinct reports", async () => {
+    for (const [sample, reason] of [
+      ["PASS x\n", "no QA-CHECK line"],
+      ["QA-CHECK: 5 pass, 1 fail\n", "ordinary red gate"],
+      ["QA-CHECK: TRUNCATED at leg 2 after 9s against a 5s budget -- 2 item(s) UNRUN\nQA-CHECK: 5 pass, 1 fail\n", "2 check(s) NEVER RAN"],
+    ]) {
+      const r = await runAndJudge("sh", ["-c", `printf '${sample}'; ${RUN_LINE}; exit 1`]);
+      expect(r.ok).toBe(false);
+      expect(r.reason).toContain(reason);
+      expect(r.reason).toContain("exit code 1");
+    }
+  });
+});
+
+describe("qa-check startup and summary snippets (TASK-728; no gate legs run)", () => {
+  const src = readFileSync(new URL("../scripts/qa-check.sh", import.meta.url), "utf8");
+  const startup = src.slice(0, src.indexOf("\nROOT="));
+  const summary = src.slice(src.indexOf("\nprintf 'QA-CHECK: %s pass, %s fail"));
+
+  for (const fail of [0, 1]) {
+    for (const bound of [false, true]) {
+      test(`${bound ? "bound" : "bare"} summary with ${fail} fail; nested child inherits no id`, () => {
+        const env = { ...process.env };
+        if (bound) env.LF_QA_RUN_ID = "outer";
+        else delete env.LF_QA_RUN_ID;
+        const r = spawnSync("sh", ["-c", `${startup}\nsh -c 'printf "nested-id: %s\\n" "\${LF_QA_RUN_ID-unset}"'\npass=5\nfail=${fail}\n${summary}`], {
+          encoding: "utf8", env,
+        });
+        expect(r.error).toBeUndefined();
+        expect(r.status).toBe(fail);
+        expect(r.stdout).toBe(`nested-id: unset\nQA-CHECK: 5 pass, ${fail} fail\n${bound ? "QA-CHECK-RUN: outer\n" : ""}`);
+        expect(r.stderr).toBe("");
+      });
+    }
+  }
+
+  test("early budget summary is bound before exit 1", () => {
+    const early = src.match(/^      printf 'QA-CHECK: %s pass, %s fail[^]*?      exit 1/m)?.[0];
+    expect(early).toBeDefined();
+    const r = spawnSync("sh", ["-c", `${startup}\npass=5\nfail=1\n${early}`], {
+      encoding: "utf8", env: { ...process.env, LF_QA_RUN_ID: "outer" },
+    });
+    expect(r.status).toBe(1);
+    expect(r.stdout).toBe("QA-CHECK: 5 pass, 1 fail\nQA-CHECK-RUN: outer\n");
+  });
+});
 
 // Under `bun run test` every child inherits npm_lifecycle_script and would print the TD-155 chain notice for a
 // chain that is not its own; the chain-aware cases set it explicitly through runCliWithScript.
@@ -13,7 +120,7 @@ delete CLEAN_ENV.npm_lifecycle_script;
 /** Runs the real CLI as its own process (not the imported functions) and reports exit code + stderr. */
 function runCli(args: readonly string[]): { readonly code: number; readonly stdout: string; readonly stderr: string } {
   try {
-    const stdout = execFileSync("bun", [QA_VERDICT_TS, ...args], { encoding: "utf8", env: CLEAN_ENV });
+    const stdout = execFileSync("bun", ["--no-env-file", QA_VERDICT_TS, ...args], { encoding: "utf8", env: CLEAN_ENV });
     return { code: 0, stdout, stderr: "" };
   } catch (e) {
     const err = e as { status?: number; stdout?: string; stderr?: string };
@@ -72,7 +179,7 @@ describe("runAndJudge -- spawns a real command and reads its printed verdict, no
 
   // Sibling control in the SAME suite: a command that exits 0 and does print QA-CHECK stays green.
   test("a command that prints a clean QA-CHECK line is reported as ok", async () => {
-    const result = await runAndJudge("sh", ["-c", "printf 'QA-CHECK: 9 pass, 0 fail\\n'; exit 0"]);
+    const result = await runAndJudge("sh", ["-c", `printf 'QA-CHECK: 9 pass, 0 fail\\n'; ${RUN_LINE}; exit 0`]);
     expect(result.exitCode).toBe(0);
     expect(result.ok).toBe(true);
     expect(result.pass).toBe(9);
@@ -102,7 +209,7 @@ describe("CLI process -- the invocation surface package.json's gate/test scripts
   // Sibling control, same invocation surface: CLI exits 0 for a wrapped command that does print
   // a clean verdict -- the `gate`/`test` scripts must not stop treating a real pass as a pass.
   test("CLI exits 0 for a wrapped command that prints a clean QA-CHECK line", () => {
-    const result = runCli(["sh", "-c", "printf 'QA-CHECK: 4 pass, 0 fail\\n'; exit 0"]);
+    const result = runCli(["sh", "-c", `printf 'QA-CHECK: 4 pass, 0 fail\\n'; ${RUN_LINE}; exit 0`]);
     expect(result.code).toBe(0);
     expect(result.stderr).toBe("");
   });
@@ -112,7 +219,7 @@ describe("CLI process -- the invocation surface package.json's gate/test scripts
   // code as the LEFT side of that operator must stop the chain before the second stage runs, for a
   // verdict-less first stage exactly as it already must for an ordinary red gate.
   test("wired into a `&& next-step` chain (test script's shape), a verdict-less first stage stops the chain", () => {
-    const shellChain = `bun "${QA_VERDICT_TS}" sh -c "printf 'PASS x\\n'; exit 0" && echo SHOULD_NOT_RUN`;
+    const shellChain = `bun --no-env-file "${QA_VERDICT_TS}" sh -c "printf 'PASS x\\n'; exit 0" && echo SHOULD_NOT_RUN`;
     let chain: { code: number; out: string };
     try {
       chain = { code: 0, out: execFileSync("sh", ["-c", shellChain], { encoding: "utf8", env: CLEAN_ENV }) };
@@ -126,7 +233,7 @@ describe("CLI process -- the invocation surface package.json's gate/test scripts
 
   // Sibling control for the chain shape: a clean verdict DOES let the chain proceed to its next stage.
   test("wired into the same chain shape, a clean verdict lets the chain proceed", () => {
-    const shellChain = `bun "${QA_VERDICT_TS}" sh -c "printf 'QA-CHECK: 1 pass, 0 fail\\n'; exit 0" && echo CHAIN_CONTINUED`;
+    const shellChain = `bun --no-env-file "${QA_VERDICT_TS}" sh -c 'printf "QA-CHECK: 1 pass, 0 fail\\n"; ${RUN_LINE}; exit 0' && echo CHAIN_CONTINUED`;
     const out = execFileSync("sh", ["-c", shellChain], { encoding: "utf8", env: CLEAN_ENV });
     expect(out).toMatch(/CHAIN_CONTINUED/);
   });
@@ -154,7 +261,7 @@ describe("runAndJudge -- stderr interleaving must never corrupt the judged verdi
   test("stderr noise with no trailing newline, arriving right before a clean stdout verdict, still judges ok", async () => {
     const result = await runAndJudge("sh", [
       "-c",
-      "printf 'noise-no-newline' 1>&2; printf 'QA-CHECK: 1 pass, 0 fail\\n'",
+      `printf 'noise-no-newline' 1>&2; printf 'QA-CHECK: 1 pass, 0 fail\\n'; ${RUN_LINE}`,
     ]);
     expect(result.ok).toBe(true);
     expect(result.pass).toBe(1);
@@ -270,7 +377,8 @@ function runCliWithScript(script: string | undefined, sample: string) {
   const env: Record<string, string | undefined> = { ...process.env, npm_lifecycle_script: script };
   if (script === undefined) delete env.npm_lifecycle_script;
   try {
-    const stdout = execFileSync("bun", [QA_VERDICT_TS, "sh", "-c", `printf '${sample}'; exit 0`], {
+    const boundSample = sample.replace(/(QA-CHECK: \d+ pass, \d+ fail\n)/g, '$1QA-CHECK-RUN: %s\n');
+    const stdout = execFileSync("bun", ["--no-env-file", QA_VERDICT_TS, "sh", "-c", `printf '${boundSample}' "$LF_QA_RUN_ID"; exit 0`], {
       encoding: "utf8",
       env: env as NodeJS.ProcessEnv,
       stdio: ["ignore", "pipe", "pipe"],
