@@ -25,8 +25,9 @@
 #
 #   no `review ·` line at all            -> see TD-085 below: FAIL if a task's own rollup line names
 #                                           governance:high/behaviour:material, else nothing to verify.
-#   depth other than self-review         -> PASS. An independent pass fired; this check has no opinion
-#                                           on which one, that is § Scale depth's job.
+#   unknown depth (even superseded)      -> FAIL review-depth-unknown-type; not graded further.
+#   latest review below latest consequence -> FAIL review-depth-classification-downgrade (both lines).
+#   documented independent depth         -> PASS if not downgraded; § Scale depth chooses which one.
 #   self-review + behaviour:low
 #     + governance:low                   -> PASS. The control: the cheap path, correctly earned.
 #   self-review + governance:high        -> FAIL review-depth-governance-self-reviewed.
@@ -39,7 +40,9 @@
 # A task can legitimately log `self-review` and then a `scoped-reviewer` (or deeper) pass; logs are
 # append-only, so the superseded draft stays in the file. Only the last `review · Tn` line per task id
 # is graded above. A self-review that is the latest line is graded exactly as before; another task's
-# later line never clears this one; an unknown depth token on the latest line counts as superseding.
+# later line never clears this one. Every depth token is validated, including superseded records.
+# The latest consequence is the classification, regardless of its position relative to the review;
+# appending a lower consequence reclassifies the task, with no checked reason (TASK-726).
 #
 # --- TD-085: the absence branch itself was the blind spot -----------------------------------------
 # The block above only ever grades a `review ·` line that EXISTS. A governance:high/behaviour:material
@@ -142,6 +145,78 @@ ok()   { printf 'PASS  %s\n' "$1"; }
 bad()  { fail=1; printf 'FAIL  %s\n' "$1"; }
 note() { printf '      %s\n' "$1"; }
 
+# TASK-726 / TD-320: cancellation excuses BOTH absence carriers only with positive evidence.
+# The sibling Plan's first Cites TASK identifies the member. Git reads use the docs root and
+# preserve GIT_DIR: record-line precheck supplies a staged-docs snapshot with no .git of its own.
+# Any unavailable Plan, freeze commit or history leaves the ordinary absence findings in force.
+cancelled_unbuilt() (
+  cb_tid=$1
+  cb_sp="$(dirname -- "$lg")/../$(basename -- "$lg")"
+  [ -r "$cb_sp" ] || exit 1
+  cb_root=$(CDPATH= cd -- "$(dirname -- "$cb_sp")/../.." && pwd) || exit 1
+  cb_sn=$(basename -- "$cb_sp" | sed -n 's/^SPRINT-\([0-9][0-9]*\)-.*\.md$/\1/p')
+  [ -n "$cb_sn" ] || exit 1
+  cb_task=$(awk -v tid="$cb_tid" '
+    { sub(/\r$/, "") }
+    /^## / { plan = ($0 == "## Plan"); member = 0 }
+    plan && /^### / { member = ($2 == tid) }
+    plan && member && /^Cites:/ {
+      if (match($0, /TASK-[0-9]+/)) print substr($0, RSTART, RLENGTH)
+      exit
+    }
+  ' "$cb_sp")
+  [ -n "$cb_task" ] || exit 1
+  cb_cancelled=0
+  for cb_file in "$cb_root/docs/work/cancel/$cb_task"-*.md "$cb_root/docs/work/cancel/$cb_task.md"; do
+    [ ! -f "$cb_file" ] || cb_cancelled=1
+  done
+  [ "$cb_cancelled" -eq 1 ] || exit 1
+  cb_plan=$(awk '
+    NR == 1 { sub(/\r$/, ""); if ($0 != "---") exit; next }
+    { sub(/\r$/, "") }
+    /^---$/ { exit }
+    /^plan_commit:[ \t]*/ { sub(/^plan_commit:[ \t]*/, ""); sub(/[ \t]+$/, ""); print; exit }
+  ' "$cb_sp")
+  case "$cb_plan" in ''|*[!0-9a-fA-F]*) exit 1 ;; esac
+  cb_commit=$(git -C "$cb_root" rev-parse --verify "$cb_plan^{commit}" 2>/dev/null) || exit 1
+  cb_history=$(git -C "$cb_root" log --format='%s%x09%(trailers:key=Task,valueonly,separator=%x09)' "$cb_commit..HEAD" 2>/dev/null) || exit 1
+  # Git before 2.22 can echo this unsupported atom instead of failing the command.
+  case "$cb_history" in *'%(trailers:'*) exit 1 ;; esac
+  # Only subjects and actual Task trailers attribute a commit, never mentions in body prose.
+  printf '%s\n' "$cb_history" | awk -F '\t' -v sn="$cb_sn" -v tn="$cb_tid" -v task="$cb_task" '
+    # Cover attribute() in check-layers-observed.ts in its subject priority order.
+    function subject_task(s, prefix, sprint, member, ref) {
+      if (match(s, /^sprint\([0-9]+\) +T[0-9]+/)) {
+        prefix = substr(s, RSTART, RLENGTH)
+        sprint = prefix; sub(/^sprint\(/, "", sprint); sub(/\).*/, "", sprint)
+        member = prefix; sub(/^sprint\([0-9]+\) +/, "", member)
+      }
+      if (sprint + 0 == sn + 0 && s ~ /^sprint\([0-9]+\) +T[0-9]+:/) return member
+      if (match(s, /^merge\([^)]*\): *T[0-9]+[^0-9]/)) {
+        ref = substr(s, RSTART, RLENGTH - 1)
+        sub(/^merge\([^)]*\): */, "", ref)
+        return ref
+      }
+      if (match(s, /.*\(SPRINT-[0-9]+ +T[0-9]+\)/)) {
+        ref = substr(s, RSTART, RLENGTH)
+        sub(/^.* +/, "", ref); sub(/\)$/, "", ref)
+        return ref
+      }
+      # Preserve the older exemption check rejecting qualifiers such as "follow-up" too.
+      if (sprint + 0 == sn + 0 && s ~ /^sprint\([0-9]+\) +T[0-9]+ +[^:]+:/) return member
+      return ""
+    }
+    subject_task($1) == tn { built = 1 }
+    {
+      for (i = 2; i <= NF; i++) {
+        n = split($i, ids, /[,[:space:]]+/)
+        for (j = 1; j <= n; j++) if (ids[j] == task) built = 1
+      }
+    }
+    END { exit built ? 1 : 0 }
+  '
+)
+
 [ "$#" -gt 0 ] || { note "review depth: no sprint logs given -- nothing verified"; exit 0; }
 
 for lg in "$@"; do
@@ -213,6 +288,7 @@ EOF
     [ -n "$rline" ] || continue
     rtid=$(printf '%s' "$rline" | sed -E 's/^(T[0-9]+) ·.*/\1/')
     grep -qE "^review · $rtid · " "$lg" 2>/dev/null && continue
+    cancelled_unbuilt "$rtid" && continue
     case "$rline" in
       *'`governance:high`'*)
         bad "review-depth-governance-absent: $lg $rtid's rollup line records \`governance:high\` and no review · line was ever appended for $rtid -- review was owed and silence is not a clean record"
@@ -243,6 +319,7 @@ EOF
     [ -n "$cline" ] || continue
     ctid=$(printf '%s' "$cline" | sed -E 's/^consequence · (T[0-9]+) ·.*/\1/')
     grep -qE "^review · $ctid · " "$lg" 2>/dev/null && continue
+    cancelled_unbuilt "$ctid" && continue
     case "$cline" in
       *' governance:high'*)
         bad "review-depth-governance-absent: $lg $ctid's consequence line records governance:high and no review · line was ever appended for $ctid -- review was owed and silence is not a clean record"
@@ -262,26 +339,51 @@ EOF
     continue
   fi
 
+  # Vocabulary is checked on EVERY review, including an earlier record that was superseded.
+  while IFS= read -r unknown; do
+    [ -n "$unknown" ] || continue
+    bad "review-depth-unknown-type: $lg:$unknown -- depth must be self-review, scoped-reviewer, code-review or security-review"
+    filefail=1
+  done <<EOF
+$(awk -F ' · ' '/^review · / && $3 !~ /^(self-review|scoped-reviewer|code-review|security-review)$/ { print NR ": " $0 }' "$lg")
+EOF
+
+  consequences=$(printf '%s\n' "$cnorm" | awk -F ' · ' '
+    /^consequence · T[0-9]+ · behaviour:(low|material) · governance:(low|high)$/ {
+      last[$2] = NR " · " $0
+    }
+    END { for (tid in last) print last[tid] }
+  ')
+
   # TASK-559: only the LATEST `review · Tn` line per task is graded (last in file order, keyed by the
   # token between the first two ` · `). A self-review followed by a scoped-reviewer line for the same
   # task is a superseded draft, not a violation; logs are append-only so the earlier line stays.
-  # Per-task, so another task's later line never clears this one. An unknown depth token counts as
-  # superseding (depth tokens are not validated here).
-  latest=$(awk '
+  # Per-task, so another task's later line never clears this one. TASK-726 compares independent
+  # reviews too: a deeper review does not excuse contradicting the task's classification.
+  # Use the same normalisation as consequences before reading the review classes.
+  latest=$(printf '%s\n' "$cnorm" | awk '
     /^review · [^ ]+ · / {
       split($0, a, " · ")
       if (!(a[2] in last)) order[++n] = a[2]
-      last[a[2]] = $0
+      last[a[2]] = NR " · " $0
     }
-    END { for (i = 1; i <= n; i++) if (last[order[i]] ~ /^review · [^ ]+ · self-review( |$)/) print last[order[i]] }
-  ' "$lg" 2>/dev/null)
+    END { for (i = 1; i <= n; i++) print last[order[i]] }
+  ')
 
-  # Examine each latest self-review record on its own line: one log holds many tasks, and a governance
+  # Examine each latest review record on its own line: one log holds many tasks, and a governance
   # violation on T3 must not be masked by an honest self-review on T1 (the whole-file grep that would
   # do exactly that is the bug this loop exists to avoid).
+  selfn=0
   while IFS= read -r line; do
     [ -n "$line" ] || continue
+    rnum=${line%% · *}
+    line=${line#* · }
     tid=$(printf '%s' "$line" | sed -E 's/^review · ([^ ]+) ·.*/\1/')
+    depth=$(printf '%s\n' "$line" | awk -F ' · ' '{ print $3 }')
+    case "$depth" in
+      self-review|scoped-reviewer|code-review|security-review) ;;
+      *) continue ;; # Already failed vocabulary; never grade an unknown type further.
+    esac
 
     case "$line" in
       *' · governance:high'*) gov=high ;;
@@ -294,6 +396,23 @@ EOF
       *)                         beh=missing ;;
     esac
 
+    consequence=$(printf '%s\n' "$consequences" | awk -F ' · ' -v tid="$tid" '$3 == tid { print }')
+    if [ -n "$consequence" ]; then
+      cnum=${consequence%% · *}
+      cline=${consequence#* · }
+      downgrade=0
+      # Missing classes are below even low; self-review also retains its unclassified finding.
+      if [ "$beh" = missing ] || [ "$gov" = missing ]; then downgrade=1; fi
+      case "$beh/$cline" in low/*' · behaviour:material · '*) downgrade=1 ;; esac
+      case "$gov/$cline" in low/*' · governance:high') downgrade=1 ;; esac
+      if [ "$downgrade" -eq 1 ]; then
+        bad "review-depth-classification-downgrade: $lg $tid review line $rnum [$line] is below consequence line $cnum [$cline]"
+        filefail=1
+      fi
+    fi
+
+    [ "$depth" = self-review ] || continue
+    selfn=$((selfn + 1))
     if [ "$gov" = missing ] || [ "$beh" = missing ]; then
       bad "review-depth-unclassified: $lg $tid records 'self-review' without both consequence classes -- a missing marker is not a claim that the change was trivial, so it cannot buy the cheap path"; filefail=1
     elif [ "$gov" = high ]; then
@@ -308,7 +427,6 @@ EOF
   # A negative assertion needs a positive witness (L-156): report the denominator, so a control that
   # examined nothing is visibly untested rather than quietly green.
   total=$(grep -cE '^review · ' "$lg" 2>/dev/null)
-  selfn=$(printf '%s\n' "$latest" | grep -cE '^review · ')
   if [ "$filefail" -eq 0 ]; then
     ok "review depth $lg ($total review record(s), $selfn self-review examined and cleared on consequence)"
   fi

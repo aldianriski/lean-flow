@@ -36,7 +36,8 @@
 # an ordinary sentence, spelled with the SAME drift the other four exercise, must still not match --
 # without it, tolerating drift and reintroducing L-108's substring match would be indistinguishable.
 #
-# Dependency-free POSIX sh, no git needed. Run bare: sh evals/run-review-depth-fixtures.sh
+# POSIX sh; cancelled-member cases use git and Bun to seed an isolated history.
+# Run bare: sh evals/run-review-depth-fixtures.sh
 set -u
 
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
@@ -183,6 +184,112 @@ run_case_anywhere "latest-scoped-after-self-review-passes" 0 "examined and clear
   sh "$checker" "$fx/latest-scoped-after-self-review/docs/sprint/logs/SPRINT-973-latest-scoped.md"
 run_case_anywhere "interleaved-other-task-later-fails" 1 "T1 records 'self-review' against behaviour:material" -- \
   sh "$checker" "$fx/interleaved-other-task-later/docs/sprint/logs/SPRINT-974-interleaved.md"
+
+# TASK-726: latest review versus latest consequence, and every depth token.
+for case_name in behaviour-downgrade governance-downgrade later-consequence interleaved \
+    miscased-independent bare-independent missing-class; do
+  run_case_anywhere "$case_name-fails" 1 "review-depth-classification-downgrade" -- \
+    sh "$checker" "$fx/classification/$case_name.md"
+  if ! printf '%s\n' "$out" | grep -qE 'review line [0-9]+ \[review .*consequence line [0-9]+ \[consequence '; then
+    echo "FAIL fixture($case_name-lines): downgrade must name both records and line numbers"
+    fail=1
+  fi
+  case "$case_name" in
+    bare-independent|missing-class)
+      for tid in T1 T2 T3; do
+        if ! printf '%s\n' "$out" | grep -q "review-depth-classification-downgrade: .* $tid review line"; then
+          echo "FAIL fixture($case_name-$tid): each review must report its missing class"
+          fail=1
+        fi
+      done ;;
+  esac
+  if [ "$case_name" = missing-class ] && ! printf '%s\n' "$out" | grep -q 'review-depth-unclassified:'; then
+    echo "FAIL fixture(missing-class-self-review): preserve the unclassified finding"
+    fail=1
+  fi
+done
+for case_name in unknown-type unknown-superseded; do
+  run_case_anywhere "$case_name-fails" 1 "review-depth-unknown-type" -- \
+    sh "$checker" "$fx/classification/$case_name.md"
+  if printf '%s\n' "$out" | grep -qE 'review-depth-(classification-downgrade|unclassified|.*-self-reviewed)'; then
+    echo "FAIL fixture($case_name-not-graded): unknown depth was graded further"
+    fail=1
+  fi
+done
+for case_name in reclassified independent superseded-downgrade; do
+  run_case_anywhere "$case_name-passes" 0 "examined and cleared on consequence" -- \
+    sh "$checker" "$fx/classification/$case_name.md"
+done
+
+# Cancellation needs real history, including an attributed commit that revokes the exemption.
+# Keep all git state local; inherited precheck variables must not redirect these fixture reads.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
+export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
+temp_root=$(CDPATH= cd -- "${TMPDIR:-/tmp}" && pwd) || fatal "review-depth fixture temp root"
+box=$(mktemp -d "$temp_root/lf-review-depth.XXXXXXXX") || fatal "review-depth fixture tempdir"
+trap 'case "$box" in "$temp_root"/lf-review-depth.*) rm -rf -- "$box" ;; esac' EXIT
+trap 'exit 2' HUP INT TERM
+cp -R "$fx/cancelled/." "$box/" || fatal "copy cancelled fixture"
+# Run the standalone builder beside its output so Bun does not load the host repo's config.
+cp "$fx/make-history.ts" "$box/make-history.ts" || fatal "copy history builder"
+(cd "$box" && bun --no-env-file ./make-history.ts .) || fatal "seed cancelled history"
+plan=$(cat "$box/plan-commit")
+sprint=docs/sprint/SPRINT-975-cancelled.md
+log=docs/sprint/logs/SPRINT-975-cancelled.md
+sed "s/__PLAN_COMMIT__/$plan/" "$fx/cancelled/$sprint" > "$box/$sprint"
+git -C "$box" fsck --no-reflogs >/dev/null 2>&1 || fatal "invalid fixture git history"
+check_cancelled() (cd "$box" && sh "$checker" "$log")
+for history in unbuilt other_sprint body_mention merge_other suffix_last_other subject_before_suffix; do
+  printf 'ref: refs/heads/%s\n' "$history" > "$box/.git/HEAD"
+  run_case_anywhere "cancelled-$history-passes" 0 "nothing to verify" -- check_cancelled
+done
+for history in subject qualifier suffix trailer merge multispace qualifier_multispace suffix_embedded \
+    padded_sprint trailer_comma trailer_space; do
+  printf 'ref: refs/heads/%s\n' "$history" > "$box/.git/HEAD"
+  run_case_anywhere "cancelled-built-$history-fails" 1 "review-depth-governance-absent" -- check_cancelled
+done
+
+# The staged-docs precheck runs outside the worktree, with only GIT_DIR pointing back at its repo.
+mkdir -p "$box/snapshot"
+cp -R "$box/docs" "$box/snapshot/" || fatal "copy precheck snapshot"
+check_snapshot() (cd "$box/snapshot" && GIT_DIR="$box/.git" sh "$checker" "$log")
+for history in unbuilt trailer; do
+  printf 'ref: refs/heads/%s\n' "$history" > "$box/.git/HEAD"
+  case "$history" in
+    unbuilt) want=0; finding="nothing to verify" ;;
+    trailer) want=1; finding="review-depth-governance-absent" ;;
+  esac
+  run_case_anywhere "snapshot-$history" "$want" "$finding" -- check_snapshot
+done
+
+# Missing cancellation evidence must never grant the exemption.
+printf 'ref: refs/heads/unbuilt\n' > "$box/.git/HEAD"
+# Older Git prints unsupported trailer atoms literally. Source the real checker in a child
+# with its own $0 so the archive helper resolves, intercepting only the history read.
+check_literal_trailers() (
+  cd "$box" && sh -c '
+    git() {
+      if [ "$3" = log ]; then
+        printf "sprint(975) T10: another task\t%s\n" "%(trailers:key=Task,valueonly,separator=%x09)"
+      else
+        command git "$@"
+      fi
+    }
+    . "$0"
+  ' "$checker" "$log"
+)
+run_case_anywhere "cancelled-literal-trailers-fails" 1 "review-depth-governance-absent" -- check_literal_trailers
+mv "$box/$sprint" "$box/saved-sprint"
+run_case_anywhere "cancelled-missing-sprint-fails" 1 "review-depth-governance-absent" -- check_cancelled
+sed '/^plan_commit:/d' "$box/saved-sprint" > "$box/$sprint"
+run_case_anywhere "cancelled-missing-plan-fails" 1 "review-depth-governance-absent" -- check_cancelled
+sed 's/^plan_commit:.*/plan_commit: deadbeef/' "$box/saved-sprint" > "$box/$sprint"
+run_case_anywhere "cancelled-unreadable-plan-fails" 1 "review-depth-governance-absent" -- check_cancelled
+cp "$box/saved-sprint" "$box/$sprint"
+check_no_git() (cd "$box" && GIT_DIR="$box/missing.git" sh "$checker" "$log")
+run_case_anywhere "cancelled-unavailable-git-fails" 1 "review-depth-governance-absent" -- check_no_git
+mv "$box/docs/work/cancel/TASK-975-cancelled.md" "$box/saved-member"
+run_case_anywhere "not-cancelled-fails" 1 "review-depth-governance-absent" -- check_cancelled
 
 echo "----------------------------------------"
 if [ "$fail" -eq 0 ]; then echo "REVIEW-DEPTH FIXTURES: all green"; else echo "REVIEW-DEPTH FIXTURES: at least one FAIL"; fi
