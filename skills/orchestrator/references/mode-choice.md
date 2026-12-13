@@ -39,6 +39,16 @@ Each offer returns `promote` · `stop` · `<mode>` with its task/sprint and entr
 - A `quick` returned by the decomposer's offer is the explicit quick one-off of orchestrator's Backlog routing: build that task with G1 and no sprint, never asking promote-or-quick again.
 - Delegated intake/promote: the worker returns its completed result as `ready`, never offers or invokes the next stage; the coordinator raises the offer and passes its result to the caller above.
 
+## Untracked one-off
+
+The one build that skips `/task-decomposer`. Offer it only when all four hold: the intake named `quick`; the session is
+attended; the repo has neither `docs/work/` nor `TODO.md` (existence only); and the request is one task you restate as
+size S and risk low. Then the intake popup offers `/task-decomposer` first (recommended) and **Untracked quick one-off**,
+stating the restated goal, size and risk in the option. Only the owner's explicit pick runs it: G1 only, no task file,
+and the commit body carries the signed G1 (goal · scope · out of scope) after a `G1:` line. Never offer it on a repo with
+`docs/work/` (normal intake), with `TODO.md` only (a v1 layout: name `/lean-doc-generator migrate`, as today), for a
+medium- or high-risk or multi-task request, or headless.
+
 ## Promoted member
 
 For quick/mvp, use the member the owner names; with none named, take the first unfinished member in frozen Plan order whose `Depends-on:` predecessors are done. Before starting, check that Plan chain and G2's shared-file ownership/commit order. An open dependency or ownership predecessor keeps that member queued: report and stop, never silently choose another. If no member qualifies, report the blockers and stop; an ownership order not yet settled is resolved at the normal gates before dispatch, never guessed.

@@ -31,7 +31,8 @@ below use Claude Code's spelling. In Claude Code the install holds only the plug
 It asks a few questions about the change and shows you the task it drafted. Type `approve` and it saves the
 task as one file, `docs/work/backlog/TASK-NNN-<slug>.md` (`TASK-001` in a repo with no tasks yet); choose
 **Build it now**. It then shows you the scope to sign (G1), makes the change, checks it and commits it locally.
-In a repo with no lean-flow docs yet, it may offer to skip the task file and record G1 in the commit instead.
+In a repo with no `docs/work/` and no `TODO.md`, for one low-risk change, it also offers to skip the task file;
+pick that and it records G1 in the commit instead.
 
 **Words you'll see.** A *skill* is one slash command, such as `/prime` or `/tdd`.
 *G1* is your sign-off on a task's scope and *G2* on its design; nothing is built before you sign.

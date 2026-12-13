@@ -14,6 +14,15 @@ status: current
 
 ---
 
+## [Unreleased]
+
+### Changed
+- **One untracked quick one-off, on a repo with no task store** (SPRINT-194 T2, TASK-731). `/orchestrator quick` on a repo
+  with neither `docs/work/` nor `TODO.md` may offer, beside `/task-decomposer` first, to build one low-risk change with no
+  task file; only your explicit pick runs it, G1 only, recorded in the commit body. Anywhere else, and for a riskier or
+  multi-task request, intake runs first as before. The README's Quickstart says the same. Closes TD-328: a timed run had
+  built untracked while the routing said it never does.
+
 ## v2.30.2 — checks fail when they should, and a release says "prepared" (2026-12-13)
 
 **PATCH**: no new skill; the roster stays at 16, and the standard stays spec 0.22.0. Two shipped skills change: the
