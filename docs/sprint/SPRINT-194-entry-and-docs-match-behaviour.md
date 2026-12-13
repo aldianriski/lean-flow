@@ -4,6 +4,7 @@ slug: entry-and-docs-match-behaviour
 owner: Maintainer
 last_updated: 2026-12-13
 status: active
+plan_commit: b70df94a
 update_trigger: sprint execute/close events
 ---
 
