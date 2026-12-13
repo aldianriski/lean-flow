@@ -105,3 +105,22 @@ Evidence: docs/work/evidence/TASK-739/finished-sprint-exercise.md. CHANGELOG lin
 consequence · T3 · behaviour:material · governance:high
 review · T3 · scoped-reviewer · behaviour:material · governance:high
 ### 2026-12-13 | scope-change | T2/TASK-738 Cites: what broke: the G2 census amendment names docs/product/governance-roadmap-2026-2027.md as an exclusion, and check-layers-completeness reads it as an implied touch (member-layers-incomplete, seen at T3's tick). Impact: none on scope; the path is cited, not touched, so it joins T2's Cites: line.
+
+### 2026-12-13 | progress | T1 and T2 done: Codex-built, Claude-reviewed, landed after T3
+T2 (TASK-738): built by Codex gpt-6.2-sol in worktree s195-t2 (79,588 tokens), status ready. `.kimi-plugin/` deleted; live
+mentions removed from README, INSTALL, GUIDE, overview, setup, the layers-observed exclusion, the lockstep and QA comments,
+and the layout and lockstep fixtures; the LEARNINGS manifest-lockstep durable rule now derives its set by grep. Census with
+the ruled exclusions: only L-180 history remains. layout-fixtures 40/0, lockstep fixtures all green with the seeded drift,
+no-version and one-manifest FAILs named, layers-observed 47 green, Claude Code and Codex manifests unchanged. Claude review:
+no findings. Landed by patch, blob hashes equal to the worktree's.
+T1 (TASK-737): built by Codex gpt-6.2-sol in worktree s195-t1 (67,669 tokens), status ready. Red first on the unchanged
+writer: 126 pass, 3 fail (tick typo, empty, duplicate, each by name); after the patch 131/0, re-run natively on main 131/0;
+bare-digit resolve case added; a copy of TASK-738 stamped SPRINT-19X refused, byte-identical. Claude review: no findings.
+Code landed by patch (hashes equal); the CHANGELOG line was added by hand because T2's Unreleased block now exists.
+D1 order note: the CHANGELOG hunks landed T2, T1, T3 because the first launches failed on the network; each sits in its
+own commit under the Unreleased block, so the shared-file rule (one owner per hunk) holds. Codex's broad `bun test` in its
+sandbox showed 4 failures and 2 errors (temp paths, sandbox access); the off-host gate at close is the check for those.
+consequence · T1 · behaviour:material · governance:low
+review · T1 · scoped-reviewer · behaviour:material · governance:low
+consequence · T2 · behaviour:low · governance:low
+review · T2 · scoped-reviewer · behaviour:low · governance:low
