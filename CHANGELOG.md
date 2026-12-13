@@ -14,6 +14,13 @@ status: current
 
 ---
 
+## [Unreleased]
+
+### Changed
+- **L-255 is promoted** (SPRINT-193 promote): a retained fixture or sample is first run red on the unchanged code, and its tick
+  shows that run. It had sat unpromoted at count 2 through eight promotes under `disposition: retain`, which names where a
+  promoted rule stays, not a deferral. Maintainer-only (`.claude/CLAUDE.md`); TASK-736 fixes the promote review that let it slip.
+
 ## v2.30.1 — the knowledge index keeps metadata from CRLF files (2026-12-12)
 
 **PATCH**: no new skill; the roster stays at 16, and the standard stays spec 0.22.0. Nothing changes for consumers: both

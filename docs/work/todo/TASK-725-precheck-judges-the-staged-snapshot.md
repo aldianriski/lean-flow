@@ -9,6 +9,7 @@ autonomy: HITL
 class: execution
 tier: G
 authority: J1
+sprint: SPRINT-193
 origin: decomposer
 state: ready
 depends-on: []
