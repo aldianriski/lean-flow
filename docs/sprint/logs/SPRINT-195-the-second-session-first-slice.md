@@ -124,3 +124,20 @@ consequence · T1 · behaviour:material · governance:low
 review · T1 · scoped-reviewer · behaviour:material · governance:low
 consequence · T2 · behaviour:low · governance:low
 review · T2 · scoped-reviewer · behaviour:low · governance:low
+
+### 2026-12-13 | progress | T4 done: a lone TODO.md is explained, checked from a listing, with a standalone route
+Built inline by Claude (Opus 5.5). Every refusing surface (prime, orchestrator, flow, task-decomposer, triage, handoff,
+lean-doc-generator, mode-choice § A lone TODO.md) names the v1 reading and offers migrate (owner approval) or the
+standalone skills; mixed keeps migrate-only; README note before step 2's command. Line counts unchanged where capped
+(orchestrator 140, lean-doc-generator 139, prime 133).
+Review: Codex gpt-6.2-sol. R1 NOT CLEAR (14,618 tokens): Medium, the exercise was simulated, not a real dispatch; Low,
+prime's Next: defaulted to migrate. R2 NOT CLEAR (14,158 tokens): Medium, the record did not show the quick reply offered
+the skill that ran. Owner ruling (popup): "Accept on the evidence (Recommended)", no round 3.
+Real dispatch (claude -p, Sonnet, live checkout only, installed plugin disabled; 14 runs, about 2.93 USD) caught a defect
+the simulated reader missed: the agent opened TODO.md while looking around. Two fixes: "say so without opening it" in each
+clause, then "check it first, from a file listing alone, before opening any repo file" on the orchestrator and flow
+layout bullets. Final runs opened no repo file on either lone-TODO.md shape; the offered /tdd ran (failing test first, 2/2,
+local commit); TODO.md byte-identical throughout. store-readers failed once on the first wording and drove "never read,
+edit or move it". Evidence: docs/work/evidence/TASK-740/four-shapes-exercise.md.
+consequence · T4 · behaviour:material · governance:high
+review · T4 · scoped-reviewer · behaviour:material · governance:high
