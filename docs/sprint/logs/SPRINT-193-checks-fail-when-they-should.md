@@ -105,3 +105,11 @@ bundled template rendered Deploy flow and its Verify heading; no runbook rendere
 The installed plugin still serves the old text, so the exercise applied the edited text by reading, not through the skill.
 consequence · T5 · behaviour:material · governance:low
 review · T5 · scoped-reviewer · behaviour:material · governance:low
+### 2026-12-13 | progress | T6 done: promote never lets retain defer a count-2 learning
+TASK-736, built inline in 155e435c. Reproduced first (D3): the old line listed retain among the dispositions with no tie to a
+promoted entry, which is how L-255 sat at count 2 through eight promotes. Codex CLEAR in one round; its exercise rejected
+L-255's former line and accepted L-170's promoted line and a cap-dispositions retain row. Found while building: the L-255
+merge at plan lock had taken CLAUDE.md's spec-only line to 462 characters; split in 66a51f41 (the gate's density run misses
+it, TD-330), and CLAUDE.md now sits at its 80-line cap, so the next rule placed there must replace a line.
+consequence · T6 · behaviour:low · governance:high
+review · T6 · scoped-reviewer · behaviour:low · governance:high

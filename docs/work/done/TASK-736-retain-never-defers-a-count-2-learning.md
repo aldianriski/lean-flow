@@ -48,13 +48,13 @@ docs/sprint/archive/logs/SPRINT-185 to SPRINT-192 (SPRINT-186's records "Disposi
 
 ## Done when
 
-- [ ] The promote governance review says a count ≥ 2 entry is promoted at that promote (`promoted: yes → <where>` with a
+- [x] The promote governance review says a count ≥ 2 entry is promoted at that promote (`promoted: yes → <where>` with a ✓ 155e435c: the promote review line promotes every count-2 learning at that promote and forbids disposition retain on a promoted no line; 139 lines, one line replaced
       disposition), and that for a learning `retain` keeps a promoted rule where it already sits; a `promoted: no` line
       never carries `disposition: retain`. The generator SKILL.md stays at or under 140 lines (139 now: replace text, never add a line).
-- [ ] Exercised on real input: the clause read against L-255's pre-SPRINT-193 line rejects it, and against L-170's
+- [x] Exercised on real input: the clause read against L-255's pre-SPRINT-193 line rejects it, and against L-170's ✓ Codex read the clause against L-255's line at c6c0ea5a (rejected) and L-170's promoted line (accepted); Codex CLEAR
       SPRINT-192 ruling (`promoted` + `disposition: retain`) accepts it.
-- [ ] CHANGELOG line for the user-visible change.
-- [ ] Negative: an entry with count 1 is still never promoted on that single occurrence, a promoted entry may still
+- [x] CHANGELOG line for the user-visible change. ✓ CHANGELOG Unreleased entry
+- [x] Negative: an entry with count 1 is still never promoted on that single occurrence, a promoted entry may still ✓ the count-2 threshold and STANDARD 10 keep count 1 unpromoted; L-170's promoted retain and a cap-dispositions retain row are accepted (Codex exercise)
       keep `retain` as its disposition, and a soft cap breach's `retain` row in `.cap-dispositions` stays valid (the same
       line governs it; check-doc-caps reads it).
 
