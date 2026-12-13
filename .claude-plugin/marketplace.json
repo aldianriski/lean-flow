@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "lean-flow",
-      "description": "Stops your coding agent saying 'Done' before it is true: you sign the scope and the design, and a failing test comes before the code.",
+      "description": "Know what you approved, what passed, and what's left when you reopen your coding agent.",
       "version": "2.30.3",
       "source": {
         "source": "url",

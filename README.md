@@ -2,9 +2,11 @@
 
 # lean-flow
 
-Stops your coding agent saying 'Done' before it is true: you sign the scope and the design, and a failing test comes before the code.
+Know what you approved, what passed, and what's left when you reopen your coding agent.
 
-Use one skill on its own, or let `/flow` run the whole loop. Works in Claude Code and Codex.
+Small fixes get your scope approval, the check that proves them and a local commit. Larger changes also get a
+design approval and a task record the next session picks up. Use one skill on its own, or let `/flow` run the whole
+loop. Works in Claude Code and Codex.
 
 </div>
 
@@ -18,18 +20,18 @@ INSTALL.md for the agent you are. Run the commands you can run yourself, then te
 only I can do, such as starting a new session or choosing the plugin in a menu.
 ```
 
-To install by hand, follow [`INSTALL.md`](INSTALL.md). Claude Code uses `/prime` and Codex uses
-`$lean-flow:prime`. The examples below use Claude Code's spelling. In Claude Code the install holds
-only the plugin, about 100 files.
+To install by hand, follow [`INSTALL.md`](INSTALL.md). In Claude Code a skill's full name is `/lean-flow:prime`;
+`/prime` is shorthand for it. Codex uses `$lean-flow:prime`. The first example below is written out in full and the
+rest use Claude Code's shorthand. In Claude Code the install holds only the plugin, about 100 files.
 
 **Have a `TODO.md`?** A root `TODO.md` with no `docs/work/` reads as an old (v1) lean-flow task list, by its name
 alone. If it is your own checklist, the skills that track tasks say so and offer `/lean-doc-generator migrate` (it runs
 only on your approval) or a standalone skill such as `/diagnose` or `/tdd`, which never reads, edits or moves it.
 
-**2. Make your first change.** Start a new session in your own repo and run:
+**2. Make your first change.** Start a new session in your own repo and run one small change, such as:
 
 ```text
-/orchestrator quick "<one small change, for example: fix the typo in the login error message>"
+/lean-flow:orchestrator quick "Export the CSV header even when there are no orders. Keep nonempty output unchanged. Show the failing test first."
 ```
 
 It asks a few questions about the change and shows you the task it drafted. Type `approve` and it saves the

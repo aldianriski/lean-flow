@@ -26,15 +26,15 @@ owner's to change.
 
 ## Done when
 
-- [ ] D2's line is the README's first line under the title and the description in every `.*-plugin/*.json` manifest and
+- [x] D2's line is the README's first line under the title and the description in every `.*-plugin/*.json` manifest and ✓ evidence/TASK-741: D2's line once in README under the title and in all three manifest descriptions; JSON parses
       marketplace.json, as identical text.
-- [ ] The GitHub About reads D2's line, observed with `gh repo view --json description` after the owner approves the change.
-- [ ] The first example is the fully qualified `/lean-flow:orchestrator quick "Export the CSV header even when there are
+- [x] The GitHub About reads D2's line, observed with `gh repo view --json description` after the owner approves the change. ✓ gh repo view --json description returns D2's line after the owner-approved gh repo edit (2026-12-14)
+- [x] The first example is the fully qualified `/lean-flow:orchestrator quick "Export the CSV header even when there are ✓ README step 2 first example is the fully qualified /lean-flow:orchestrator quick command; /prime labelled shorthand; INSTALL Claude Code and Codex notes updated
       no orders. Keep nonempty output unchanged. Show the failing test first."`; shorter forms are labelled shorthand,
       and INSTALL's per-host notes describe the README examples correctly.
-- [ ] The opening says small fixes get scope approval, the proving check and a local commit, and larger ones a design
+- [x] The opening says small fixes get scope approval, the proving check and a local commit, and larger ones a design ✓ README opening: scope approval, proving check, local commit for small fixes; design approval and task record for larger; no design gate promised on quick
       approval and a task record; nothing promises a design gate on quick.
-- [ ] Negative: a census of the old line finds zero copies outside CHANGELOG and archives (`docs/work/done/` and
+- [x] Negative: a census of the old line finds zero copies outside CHANGELOG and archives (`docs/work/done/` and ✓ census of the old line outside CHANGELOG and archives (done/, evidence/ per G2 ruling): 0 files; TASK-740 TODO.md note survives
       `docs/work/evidence/` count as archives, owner ruling G2 2026-12-13), and TASK-740's TODO.md note
       survives the rewrite.
 

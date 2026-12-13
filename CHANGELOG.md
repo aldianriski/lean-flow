@@ -23,6 +23,7 @@ status: current
 - **`tick-box` refuses empty, malformed, or duplicate sprint stamps before writing** (SPRINT-195 T1, TASK-737). Maintainer-only.
 - **`/prime` advises closing a finished sprint before new work** (SPRINT-195 T3, TASK-739): a sprint whose every member sits in `done/` or `cancel/` gets `/lean-doc-generator close`, one line per stream, ahead of every backlog rung; mode-choice checks it before recommending a mode.
 - **A lone root `TODO.md` is explained, not just refused** (SPRINT-195 T4, TASK-740): every skill that refuses a v1 layout says a `TODO.md` with no `docs/work/` reads as a v1 store by its name alone, checks that from a file listing without opening the file, and offers either `migrate` (on the owner's approval) or a standalone skill that needs no task store. A mixed tree keeps the migrate-only refusal; the README says this before the first command.
+- **The first promise and the first command match what `quick` does** (SPRINT-195 T5, TASK-741): the README, every manifest and the GitHub About now read "Know what you approved, what passed, and what's left when you reopen your coding agent."; the opening says small fixes get scope approval, the proving check and a local commit, and larger ones a design approval and a task record; the first example is the fully qualified `/lean-flow:orchestrator quick …`, and shorter forms are labelled shorthand.
 
 ## v2.30.3 — entry points and docs say what the loop does (2026-12-13)
 

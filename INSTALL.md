@@ -21,7 +21,8 @@ claude plugin marketplace add https://github.com/aldianriski/lean-flow
 claude plugin install lean-flow@lean-flow
 ```
 
-Start a new Claude Code session, then invoke skills with slash commands such as `/prime`.
+Start a new Claude Code session, then invoke skills with slash commands: the full form is `/lean-flow:prime`,
+and `/prime` is shorthand for it.
 
 The install holds only the plugin (about 100 files), built from the repository's `dist` branch. To update to
 a new version, refresh the marketplace, update the plugin, then start a new session:
@@ -49,6 +50,6 @@ namespaced, so use `$lean-flow:prime` instead of `/prime`:
 $lean-flow:prime Prime this repository.
 ```
 
-You can also enter `/skills` and select any `lean-flow:*` skill. The README's command examples use
-Claude Code's shorter `/skill-name` spelling; in Codex, use the corresponding
-`$lean-flow:skill-name` mention.
+You can also enter `/skills` and select any `lean-flow:*` skill. The README's first example uses Claude Code's
+full `/lean-flow:skill-name` form and the rest its `/skill-name` shorthand; in Codex, use the corresponding
+`$lean-flow:skill-name` mention for either.
