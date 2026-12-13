@@ -101,3 +101,14 @@ stage still sends an all-blocked backlog to /triage, outside T3's Layers. Parked
 line (fix it under a scope-change, or file it as debt); its boxes stay open, and nothing else waits on it.
 consequence · T3 · behaviour:material · governance:low
 review · T3 · scoped-reviewer · behaviour:material · governance:low
+### 2026-12-13 | progress | T4 built and reviewed; parked on two findings outside its Layers
+TASK-733, built inline in 5339642e: a blocked task joins only when a predecessor task joins, every other open predecessor
+joins, and no blocked-by condition stays open; a cancelled predecessor is re-assessed. Exercised by reading: TASK-723 and
+TASK-724 (predecessors TASK-719 and TASK-722 in done/, measurement conditions open) both stay out, and a fixture where a
+predecessor joins while a condition stays open is kept out by the condition alone. Layout and work-store harnesses green.
+Codex R1 NOT CLEAR, two Meds, both outside T4's Layers: the generator SKILL.md lifecycle row still summarises co-promotion
+as "every open blocker joins", and the triage skill treats a cancelled dependency as satisfied. No in-Layers retry fixes
+either. Parked T4 pending an owner ruling on those two lines (fix under a scope-change, or file as debt); its boxes stay
+open, and nothing else waits on it.
+consequence · T4 · behaviour:low · governance:high
+review · T4 · scoped-reviewer · behaviour:low · governance:high
