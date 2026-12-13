@@ -24,11 +24,11 @@ early build found.
 
 ## Done when
 
-- [ ] Promote's co-promotion rule says a blocked task joins only when at least one predecessor task actually joins the
+- [x] Promote's co-promotion rule says a blocked task joins only when at least one predecessor task actually joins the ✓ 5339642e: promote's co-promotion rule needs a predecessor task that joins, every other open predecessor joining, and no open blocked-by condition; a cancelled predecessor is re-assessed (a00dfeaa: the generator row and triage agree); Codex re-check CLEAR
       same sprint, every other open predecessor joins too, and no `blocked-by:` condition remains open; a cancelled
       predecessor is re-assessed, never assumed delivered.
-- [ ] Exercised against TASK-723 and TASK-724: both stay out.
-- [ ] Negative: a task with an open `blocked-by:` measurement condition is never co-promoted, even when every
+- [x] Exercised against TASK-723 and TASK-724: both stay out. ✓ applied by reading: TASK-723 (TASK-719 in done/, measurement condition open) and TASK-724 (TASK-722 in done/, condition open) both stay out
+- [x] Negative: a task with an open `blocked-by:` measurement condition is never co-promoted, even when every ✓ the same pair: every depends-on task done, blocked-by open, kept out; a fixture with a joining predecessor and an open condition is kept out by the condition alone
       `depends-on` task is done.
 
 ## Touches

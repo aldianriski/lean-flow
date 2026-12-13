@@ -158,3 +158,10 @@ What broke: the Codex re-check of the sibling fixes cleared T2 and T4 and found 
 entry table sending a backlog with nothing ready to /triage, so a night run on a groomed, all-blocked backlog re-grooms it.
 A census of every routing line that sends unready work to /triage finds no other. Owner ruling (popup): "Fix under
 scope-change (Recommended)". Impact: one table row; no criterion changes. G2 re-confirmed.
+### 2026-12-13 | progress | T2, T3 and T4 done after the owner-ruled sibling fixes
+Each parked task resumed under its scope-change. T2: GUIDE.md now says an untracked one-off records G1 in its commit body
+(c0af8217). T3: flow's Feed (616b5a48) and the night-run entry table (7e197e1b) send an all-blocked backlog to prime's
+no-ready-work line, never /triage; a census of every routing line that sends unready work to /triage finds no other. T4:
+the generator's lifecycle row defers to the co-promotion rule, and triage re-assesses a cancelled dependency (a00dfeaa).
+Codex re-checks: T2 and T4 CLEAR on the first; T3 CLEAR after the night-run row. Splits kept every touched file at its old
+dense-line count; one store-readers text contract pinned flow's lead-in phrase, which stays verbatim (21 pass, 0 fail).
