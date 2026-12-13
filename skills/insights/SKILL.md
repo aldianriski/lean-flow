@@ -33,6 +33,8 @@ full sprint retro (→ `/lean-doc-generator close`).
 3. **Recurrence → bump, don't duplicate** — a concept-match means it recurred: add the current sprint
    or date to its `seen`, increment `count`, and surface it: *"L-NNN now count N — promotable at the
    next promote (≥ 2)."* Bumping is the promotion signal; it beats a second near-duplicate entry.
+   If the match is already `promoted`, the recurrence tests its durable rule: end the `seen` item with `· held` (the rule
+   caught it) or `· failed` (it recurred despite the rule). Never file a new id for it; promote lists it for a ruling.
 4. **New → draft the entry** — self-contained shape (if the host repo bundles `lean-doc-generator`, its
    `templates/LEARNINGS.md.template` wins on divergence):
 

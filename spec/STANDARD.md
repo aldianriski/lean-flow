@@ -1,8 +1,8 @@
 ---
 owner: Maintainer
-last_updated: 2026-11-07
+last_updated: 2026-12-12
 update_trigger: The standard's content changes (bump per spec/CHANGELOG.md)
-version: 0.21.0
+version: 0.22.0
 status: current
 ---
 
@@ -680,6 +680,13 @@ for investing in a derived knowledge-graph view — track the miss rather than g
 is promoted from a ledger line into a *durable* rule. Mark `promoted: yes → <where>` on the entry.
 One-offs stay ledger lines — they're context, not law. Don't promote on a single occurrence; don't let
 a 2nd occurrence pass unpromoted.
+
+**A promoted rule's recurrence is a re-check, not a new entry.** A sighting of a promoted entry's failure is appended to that
+entry's `seen` as `held` (the rule caught it) or `failed` (it recurred despite the rule), and no new id is filed. Promote lists
+every promoted entry seen since its latest disposition review and asks for a ruling: keep, or a re-check task marked on the
+entry's `promoted` line as `disposition re-check: TASK-NNN` (setting `promoted` is an edit the ledger already allows). The mark
+stays open, and is listed at every promote with or without a new sighting, until its task is in `done/`, or in `cancel/` with
+the reason added to that line.
 
 **Placement test — the three homes are not interchangeable.** Ask **which flows can hit this failure**,
 then place the rule where *all* of them read. A `skills/<x>/SKILL.md` red-flag is scoped to that skill's
