@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-12
+last_updated: 2026-12-13
 update_trigger: Sprint completed and changes reflected in docs
 status: current
 ---
@@ -14,7 +14,11 @@ status: current
 
 ---
 
-## [Unreleased]
+## v2.30.2 — checks fail when they should, and a release says "prepared" (2026-12-13)
+
+**PATCH**: no new skill; the roster stays at 16, and the standard stays spec 0.22.0. Two shipped skills change: the
+`/release-patch` push gate and the promote review in `/lean-doc-generator`. The four check fixes are maintainer-only.
+SPRINT-193, prepared on a Codex review of the shipped diff (CLEAR in one round) and the off-host gate.
 
 ### Changed
 - **L-255 is promoted** (SPRINT-193 promote): a retained fixture or sample is first run red on the unchanged code, and its tick
