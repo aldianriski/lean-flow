@@ -34,7 +34,7 @@ push · EPIC-027's outside trials · a context-budget cap · the owner-question 
 ## Plan
 
 ### T1 — Judge the staged snapshot in the coordinator precheck `[size: M · risk: med · class: execution · HITL · J1]`
-Layers: `scripts/lib/record-line.ts` · `scripts/lib/check-corpus-refs.ts` · `evals/run-record-line-fixtures.ts` · `evals/fixtures/record-line/`
+Layers: `scripts/lib/record-line.ts` · `evals/run-record-line-fixtures.ts` · `evals/fixtures/record-line/`
 Depends-on: none
 Cites: TASK-725 · TASK-722 · L-261 · L-339
 Precheck takes staged names but reads content from disk, so an unstaged correction hides a staged defect. The snapshot's form
@@ -43,7 +43,7 @@ is G2's; this task is also L-261's open re-check.
 **Acceptance:** a staged defect stays a finding after an unstaged correction, and a clean staged write still passes.
 
 ### T2 — Compare a review with its task's latest consequence line `[size: M · risk: med · class: execution · HITL · J1]`
-Layers: `scripts/lib/check-review-depth.sh` · `scripts/lib/record-line.ts` · `evals/run-review-depth-fixtures.sh` · `evals/fixtures/review-depth/` · `TECH-DEBT.md` · `skills/orchestrator/references/review-scoping.md` · `CHANGELOG.md`
+Layers: `scripts/lib/check-review-depth.sh` · `evals/run-review-depth-fixtures.sh` · `evals/fixtures/review-depth/` · `TECH-DEBT.md`
 Depends-on: none
 Cites: TASK-726 · TD-320
 A self-review is judged by the classes on its own line, so a downgrade passes; an unknown depth counts as superseding. A

@@ -27,7 +27,7 @@ preparation. Codex review §1. Shipped skill: consumer-facing. Recovery evidence
 ## Done when
 
 - [ ] When the repo has a deployment runbook, the push gate's manual step points to the runbook's release steps in
-      place of the generic single-branch push; with no runbook the gate is unchanged.
+      place of the generic single-branch push; with no runbook its push command is unchanged.
 - [ ] The push gate labels the result "prepared, not published" and names the runbook's verify step (or, with no
       runbook, says publishing is the owner's step); the CHANGELOG entry the skill writes does not say "released".
 - [ ] Exercised on a scratch repo with a runbook and one without; CHANGELOG entry for the user-visible change.

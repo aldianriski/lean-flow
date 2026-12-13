@@ -58,3 +58,41 @@ G2 notes: (1) reproduce first, per D3; (2) the shared-file order in D1; (3) T2's
 G1 and G2 are not yet signed; `gates_signed` is omitted from the frontmatter until both are signed.
 Each task's consequence line is written at its G2, when review depth is decided; the expected classes are material and high
 for T1 to T4, so each owes an independent review.
+### 2026-12-13 | scope-change | T5/TASK-729 box 1 reads push command unchanged, by owner ruling
+What broke: TASK-729's box 1 said that with no runbook the gate is unchanged, while box 2 has the no-runbook gate say that
+publishing is the owner's step. Owner ruling at G2 (popup, "Add the status line (Recommended)"): the no-runbook gate keeps
+its push command and gains the status line, so box 1 now says the push command is unchanged, matching its Negative box.
+Impact: one phrase in box 1, no scope change. G2 re-confirmed in the same pass.
+### 2026-12-13 | scope-change | T1 T2 Layers pruned to the files their G2 designs change
+G2 leaves T1's corpus-refs checker unchanged (its function already takes a root), and leaves T2's record writer, the
+review-scoping reference and the changelog unchanged (no write-time refusal; the shipped reference already says depth
+follows consequence). Those tokens leave the two Layers lines so none sits unused at close (L-240). D1's orderings for the
+record writer and the changelog then involve no T2 commit. Impact: fewer files, no criterion changes.
+### 2026-12-13 | progress | G1 and G2 signed for T1 to T6; Codex builds T1 to T4, T5 and T6 inline
+Owner rulings, verbatim (popups): build route "Codex builds, Claude reviews (Recommended)"; T5 Done-when "Add the status
+line (Recommended)"; gates "Sign and build (Recommended)". G1 took the fast path: all six members are origin decomposer and
+their scope is unchanged since the intake approval.
+Designs (full records in the G2 packet; summarised here):
+- T1: precheck copies the index's docs tree into a temporary root and runs every content check there, with git reads kept
+  on the real repository for that one spawn; staged names still come from the real index; the temporary root is removed
+  and a failed copy refuses.
+- T2: the latest review per task is compared with the task's latest consequence line, a lower class failing as a
+  downgrade; an unknown depth fails; a member in the cancel folder with no attributed commit owes no review in either
+  absent branch, and the exemption fails closed without git.
+- T3: tick-box resolves the sprint before it writes; zero or several matches refuse with the file unchanged.
+- T4: a per-run id passed by the wrapper; the gate unsets it for its children and prints its run line after its own
+  verdict, before a red exit; the wrapper and the remote runner both require the bound verdict, and the wrapper also
+  requires exit 0 and no signal.
+- T5: with a runbook the push gate points to its release steps and names its Verify section; without one the push command
+  stays and a "prepared, not published" status line is added; the changelog entry never says released.
+- T6: one clause on the promote review line: a count 2 or higher entry is promoted that promote, and retain for a learning
+  means a promoted rule stays where it is; the cap-row retain stays valid.
+Build route: T1 to T4 by Codex in worktrees (T1, then T2 and T3; T4 in parallel with T1), each reviewed by a scoped Sonnet
+reviewer for its governance-high classification; T5 and T6 built inline and reviewed by Codex. Each task first shows its
+probe case failing on the unchanged code (D3). Consequence lines are written at each task's review, with its review line.
+builder-check · T1 · 2 contradictions · 1 questions · settled by coordinator: attribution reads staged names and the snapshot Plan; git reads stay on the real repo for T2's exemption; real-run and gate-verdict evidence named
+builder-check · T2 · 0 contradictions · 4 questions · settled by coordinator: exemption silences both absent branches; latest of each wins (owner ruling); unknown depth is not graded further; Cites confirmed on cancelled blocks
+builder-check · T3 · 1 contradictions · 0 questions · settled by coordinator: real run is a SPRINT-193 tick; the L-338 fixture pins the after-tick policy
+builder-check · T4 · 0 contradictions · 2 questions · settled by coordinator: the gate script spawns qa-check directly; the run line prints before a red exit
+builder-check · T5 · 2 contradictions · 0 questions · settled: owner ruling adds the status line (scope-change); the gate names the runbook's Verify heading
+builder-check · T6 · 0 contradictions · 2 questions · settled by coordinator: line 845 at c6c0ea5a is L-255's; count 2 or higher implies nothing for count 1
