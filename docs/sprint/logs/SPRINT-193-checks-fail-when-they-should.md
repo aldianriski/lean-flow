@@ -130,3 +130,14 @@ still reddens on a seeded extra line, 13 of 14 with the sibling cases green, see
 finished first; T2 builds on top.
 consequence · T4 · behaviour:material · governance:high
 review · T4 · scoped-reviewer · behaviour:material · governance:high
+consequence · T1 · behaviour:material · governance:high
+### 2026-12-13 | progress | T1 done: the coordinator precheck judges the staged snapshot
+TASK-725, built by Codex in a worktree, landed in 25e5d4ac. Reproduced first (D3): the 7 new harness cases fail on the
+unchanged code, their sibling controls stay green. Scoped Sonnet review R1 NOT CLEAR on evidence only (the real-artifact
+run); R2 CLEAR after it. Real run on this log: T1's owed-review consequence line staged with a review line unstaged; the new
+precheck FAILs both absent findings, the d1669026 precheck PASSes on the identical state; the working copy was then
+restored (its hash equals the index blob). bun run gate 236 pass, 0 fail before and after T1 landed. D4: T1 changes the
+precheck TASK-724 measures, inside its ten-close window, so TASK-724's count annotates this fix from here on. Lows for the
+close: no staged-delete, staged-rename or CRLF snapshot fixture; corpus refs read git from the snapshot when TMPDIR sits
+inside a work tree; the temp root can survive an interrupt.
+review · T1 · scoped-reviewer · behaviour:material · governance:high
