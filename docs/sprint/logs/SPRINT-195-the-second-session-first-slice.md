@@ -201,3 +201,27 @@ Close-gate note: `bun test` on main shows one failure that predates T6, `check-e
 check-epic-archive.sh (differential parity)` on evals/fixtures/epic-state/; close's off-host QA_FULL gate decides it.
 Spend this run: Codex builds T1 67,669 · T2 79,588 · T6 66,133 · T7 115,750 tokens; Codex reviews T3 9,017 + R2, T4 14,618
 + 14,158; headless Claude Code proof runs for T4 about 2.93 USD.
+
+### 2026-12-14 | progress | T8 done: host matrix observed and published; TASK-745 filed
+Owner rulings (popups): "Run T8 now, then close (Recommended)"; split "I drive, you approve (Recommended)"; Deep Code CLI
+"Mark it unverified (Recommended)"; DeepSeek Harness and Antigravity "You install, else record failure (Recommended)", then
+Antigravity "Record 'not installed' now (Recommended)"; the default-to-yes "File a P1 bug, fix next (Recommended)". At the
+owner's request ("too much manual … automate") the coordinator drove the remaining steps headless, typing the owner's
+replies as follow-up turns.
+Observed: Claude Code 2.1.346 and Codex 0.177.3 install the candidate from a local checkout (Claude Code `--plugin-dir`;
+Codex personal marketplace, local source; adding the repo as a Codex marketplace installs `dist` instead), discover 16
+skills, ask before building interactively, and commit with the scope in the body. Codex headless asks, and stops on a
+decline with nothing changed; Codex resume 53 s. Claude Code headless edits before approval (denial run and Trial B), so
+the denial is a fail, filed as TASK-745 (P1, backlog). Trial B on Claude Code: resume in 41 s with no re-brief; acceptance
+4/4. Antigravity not installed; DeepSeek Harness has no release (npm placeholder only); Deep Code CLI unverified.
+INSTALL § Host status published; local-checkout routes documented. The owner's Codex personal lean-flow clone moved from
+3b20afd (2.20.0) to dfc4108e and was reinstalled (2.30.3); the restore steps are in the evidence. Finding for the Retro:
+Claude Code's untracked-one-off G1 popup offers no decline option (Codex's does).
+Evidence: docs/work/evidence/TASK-744/run-sheet.md. Spend: headless runs about 4 USD (Claude Code) plus Codex turns.
+
+### 2026-12-14 | progress | rollup
+run · 32 of 32 DoD ticked
+Terminal state: PLAN_EXHAUSTED. All eight members are in done/. Next: system-verify (off-host QA_FULL), then
+`/lean-doc-generator close`, then `/release-patch` (PATCH, ruled at G2; never pushes).
+consequence · T8 · behaviour:low · governance:low
+review · T8 · self-review · behaviour:low · governance:low
