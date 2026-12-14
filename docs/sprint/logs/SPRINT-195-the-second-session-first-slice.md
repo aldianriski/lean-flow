@@ -186,3 +186,18 @@ never observed, now the documented rule only. agy, dsh and Deep Code CLI are not
 in T8.
 consequence · T7 · behaviour:material · governance:low
 review · T7 · scoped-reviewer · behaviour:material · governance:low
+
+### 2026-12-14 | progress | open questions at exit
+run · 27 of 32 DoD ticked
+- T1–T7 (TASK-737 to TASK-743): done, every box ticked, members in done/.
+- T8 (TASK-744): 0 of 5, parked at AUTHORITY_BOUNDARY: J2, the owner runs each host. Run sheet committed
+  (docs/work/evidence/TASK-744/run-sheet.md). Owner actions: install Antigravity (`agy`), DeepSeek Harness and Deep Code
+  CLI, or record an observed install failure; pick the install route (a local checkout path, or a branch the owner pushes);
+  run the sheet per host plus Trial B on Claude Code and report the observations.
+Terminal state: AUTHORITY_BOUNDARY (the only remaining work is J2).
+Open question, recommendation first: run T8 in a fresh session (recommended: this one is long, and T8 is an attended
+owner run) via `/handoff` then `/prime`, or continue here.
+Close-gate note: `bun test` on main shows one failure that predates T6, `check-epic-archive.ts matches
+check-epic-archive.sh (differential parity)` on evals/fixtures/epic-state/; close's off-host QA_FULL gate decides it.
+Spend this run: Codex builds T1 67,669 · T2 79,588 · T6 66,133 · T7 115,750 tokens; Codex reviews T3 9,017 + R2, T4 14,618
++ 14,158; headless Claude Code proof runs for T4 about 2.93 USD.
