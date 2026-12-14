@@ -42,7 +42,7 @@ review's shell probe script (its cases live in the TS fixture harness).
 
 | Sprint | Theme | Status | What it contributed to the outcome |
 |---|---|---|---|
-| [SPRINT-195](../sprint/SPRINT-195-the-second-session-first-slice.md) | The Second Session, first slice | closed | Conditions 1 and 2: the review's defects fixed, D2's line on every first surface, the demo in `examples/` with a recorded Trial B. Condition 3 in part: Kimi removed, Antigravity added, Claude Code and Codex rows observed; TASK-745 (headless default-to-yes) and TASK-746 (remaining hosts) carry the rest. |
+| [SPRINT-195](../sprint/archive/SPRINT-195-the-second-session-first-slice.md) | The Second Session, first slice | closed · `ca3c8dba` | Conditions 1 and 2: the review's defects fixed, D2's line on every first surface, the demo in `examples/` with a recorded Trial B. Condition 3 in part: Kimi removed, Antigravity added, Claude Code and Codex rows observed; TASK-745 (headless default-to-yes) and TASK-746 (remaining hosts) carry the rest. |
 
 ## Decisions
 
