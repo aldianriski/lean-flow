@@ -6,16 +6,16 @@ Know what you approved, what passed, and what's left when you reopen your coding
 
 Small fixes get your scope approval, the check that proves them and a local commit. Larger changes also get a
 design approval and a task record the next session picks up. Use one skill on its own, or let `/flow` run the whole
-loop. Works in Claude Code and Codex.
+loop. Works in Claude Code, Codex, and Antigravity, with skills-folder instructions for DeepSeek Harness and Deep Code CLI.
 
 </div>
 
 ## Quickstart
 
-**1. Install.** Paste this into Claude Code or Codex and let your agent install it:
+**1. Install.** Paste this into Claude Code, Codex, Antigravity, DeepSeek Harness, or Deep Code CLI:
 
 ```text
-Install the lean-flow plugin from https://github.com/aldianriski/lean-flow by following its
+Install lean-flow from https://github.com/aldianriski/lean-flow by following its
 INSTALL.md for the agent you are. Run the commands you can run yourself, then tell me each step
 only I can do, such as starting a new session or choosing the plugin in a menu.
 ```

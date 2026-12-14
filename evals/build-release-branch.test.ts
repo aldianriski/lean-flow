@@ -33,6 +33,7 @@ function fixture(files: Record<string, string> = {}): string {
     ".claude-plugin/plugin.json": manifest("1.2.3"),
     ".claude-plugin/marketplace.json": `{ "plugins": [ { "version": "1.2.3" } ] }\n`,
     ".codex-plugin/plugin.json": manifest("1.2.3"),
+    ".antigravity-plugin/plugin.json": manifest("1.2.3"),
     "skills/a/SKILL.md": "# a\n",
     "skills/a/references/r.md": "r\n",
     "spec/STANDARD.md": "# standard\n",
@@ -95,6 +96,15 @@ describe("build-release-branch", () => {
     expect(r.ok).toBe(false);
     expect(r.message).toContain("out of lockstep");
     expect(r.message).toContain(".codex-plugin/plugin.json says 1.2.4");
+  });
+
+  test("an Antigravity manifest out of lockstep refuses by name", () => {
+    const root = fixture({ ".antigravity-plugin/plugin.json": manifest("1.2.4") });
+    const r = buildRelease(root, { dryRun: true });
+    expect(r.ok).toBe(false);
+    expect(r.message).toBe(
+      "refused: manifests out of lockstep (.antigravity-plugin/plugin.json says 1.2.4, plugin.json says 1.2.3)",
+    );
   });
 
   test("a second build parents on the first; an unchanged tree adds no commit", () => {

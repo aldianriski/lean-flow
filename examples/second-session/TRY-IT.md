@@ -24,7 +24,13 @@ In Claude Code, try the following.
 /lean-flow:orchestrator quick "When orderCsv receives an empty list, export just the header id,cents. Keep all nonempty output unchanged. Show a failing regression test first, then run node --test. Do not push."
 ```
 
-For Codex use `$lean-flow:orchestrator` as the first word. Record any missing command, prompt or approval choice as a finding.
+For Codex use `$lean-flow:orchestrator` as the first word.
+
+- For Antigravity use `/orchestrator`.
+- For DeepSeek Harness use `/orchestrator` (unconfirmed pending TASK-744).
+- For Deep Code CLI use `/orchestrator` (unconfirmed pending TASK-744).
+
+Record any missing command, prompt or approval choice as a finding.
 
 If offered an untracked one-off, choose it for this trial. Approve only the stated scope. A test should fail for the missing header before the fix. Confirm the original case still passes and there is no trailing newline. Look at `git show -1` for scope in the commit body. An agent that stops and asks you for approval is behaving appropriately.
 

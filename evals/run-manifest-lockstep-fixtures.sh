@@ -32,11 +32,33 @@ run_case_anywhere "unreadable-version" 1 "carries no parseable version" -- \
 run_case_anywhere "nothing-compared" 1 "nothing was compared" -- \
   sh "$checker" "$fx/single"
 
+# Antigravity joins the existing glob. Seed only its version to drift.
+seed=$(mktemp -d) || fatal "manifest-lockstep: could not create temporary fixture"
+trap '
+  for host in claude codex antigravity; do
+    rm -f "$seed/.$host-plugin/plugin.json"
+    rmdir "$seed/.$host-plugin"
+  done
+  rmdir "$seed"
+' EXIT
+mkdir "$seed/.claude-plugin" "$seed/.codex-plugin" "$seed/.antigravity-plugin" ||
+  fatal "manifest-lockstep: could not create seed manifest directories"
+for host in claude codex; do
+  printf '{"version":"1.2.3"}\n' > "$seed/.$host-plugin/plugin.json" ||
+    fatal "manifest-lockstep: could not seed the $host manifest"
+done
+printf '{"version":"1.2.4"}\n' > "$seed/.antigravity-plugin/plugin.json" ||
+  fatal "manifest-lockstep: could not seed the Antigravity manifest"
+run_case_anywhere "antigravity-version-drift" 1 "FAIL  manifest lockstep: .antigravity-plugin/plugin.json (1.2.4) != .claude-plugin/plugin.json (1.2.3)" -- \
+  sh "$checker" "$seed"
+
 # --- case 4: the live repo must actually be in lockstep, and must compare >= 2 --------------------
 # Guards the glob itself. The first live run of this checker found NOTHING, because every manifest
 # here lives in a DOT directory and a shell glob does not match a leading dot -- a checker that
 # silently matches zero files would otherwise exit 0 and read as coverage (L-102).
 run_case_anywhere "live-repo-in-lockstep" 0 ".codex-plugin/plugin.json" -- \
+  sh "$checker" "$repo_root"
+run_case_anywhere "live-antigravity-in-lockstep" 0 "PASS  manifest lockstep: .antigravity-plugin/plugin.json" -- \
   sh "$checker" "$repo_root"
 
 echo "----------------------------------------"

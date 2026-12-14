@@ -18,6 +18,7 @@ status: current
 
 ### Added
 - The second-session demo ships in `examples/second-session/`, outside the plugin payload (SPRINT-195 T6, TASK-742).
+- Added the Antigravity manifest and documented skills-folder installation for DeepSeek Harness and Deep Code CLI (SPRINT-195 T7, TASK-743).
 
 ### Removed
 - Kimi Code CLI support; 2.30.3 was the last version that shipped it.

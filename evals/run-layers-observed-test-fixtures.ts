@@ -11,6 +11,7 @@
 // A test-COUNT FLOOR, not just an exit code: `bun test` exits 0 on a file with zero live tests.
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { isExcluded } from "../scripts/lib/check-layers-observed.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const TEST_FILE = "evals/layers-observed.test.ts";
@@ -33,6 +34,15 @@ const ok = (msg: string) => {
   console.log(`PASS  ${msg}`);
   pass++;
 };
+
+const antigravity = ".antigravity-plugin/plugin.json";
+if (!isExcluded(antigravity, false)) {
+  bad(`layers-observed: ${antigravity} is undeclared in working-tree Layers (expected manifest exclusion)`);
+} else if (isExcluded(".antigravity-plugin/README.md", false)) {
+  bad("layers-observed: Antigravity manifest exclusion also hides .antigravity-plugin/README.md");
+} else {
+  ok(`layers-observed: working-tree exclusion covers ${antigravity}`);
+}
 
 if (r.error !== undefined) {
   bad(`layers-observed: could not spawn bun -- ${r.error.message}. NOT a verdict on the fixtures`);

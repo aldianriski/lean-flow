@@ -56,8 +56,9 @@
 // Also: classify() is run against THIS repo's own root and reported (not asserted -- the repo's
 // layout is a fact about today, not a fixture invariant) at the very end of the run.
 
-import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, dirname, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -344,24 +345,90 @@ for (const [dir, expected, nTodo, nStore, who] of CENSUS_CASES) {
   );
 }
 
-// --- (e) Codex resolves the plugin's skills (SPRINT-114 T3 (c)) ------------------------------------
+// --- (e) Runtime manifests resolve the plugin's skills -----------------------------------------
+const PLUGIN_SKILLS = SKILLS.concat([
+  "council", "diagnose", "diagram", "humanizer", "insights", "prototype", "refactor-advisor", "release-patch", "tdd",
+]);
 // Codex reads `<plugin_root>/.codex-plugin/plugin.json` and follows its `skills` path.
-// Asserted: the manifest parses, `skills` resolves to a directory, and every one of the 16 skills
-// has a SKILL.md there. (Live runtime proof is retained in the sprint log, not re-run here.)
-const mpath = join(REPO_ROOT, ".codex-plugin", "plugin.json");
-let ok = false;
-let detail = "";
-try {
-  const m = JSON.parse(readFileSync(mpath, "utf8"));
-  const dir = join(REPO_ROOT, String(m.skills ?? ""));
-  const missing = SKILLS.concat(["council", "diagnose", "diagram", "humanizer", "insights", "prototype", "refactor-advisor", "release-patch", "tdd"])
-    .filter((s) => !existsSync(join(dir, s, "SKILL.md")));
-  ok = m.name === "lean-flow" && typeof m.skills === "string" && missing.length === 0;
-  detail = `name=${m.name} skills=${m.skills} missing=[${missing}]`;
-} catch (e) {
-  detail = `manifest unreadable: ${(e as Error).message}`;
+{
+  let ok = false;
+  let detail = "";
+  try {
+    const m = JSON.parse(readFileSync(join(REPO_ROOT, ".codex-plugin", "plugin.json"), "utf8"));
+    const dir = join(REPO_ROOT, String(m.skills ?? ""));
+    const missing = PLUGIN_SKILLS.filter((s) => !existsSync(join(dir, s, "SKILL.md")));
+    ok = m.name === "lean-flow" && typeof m.skills === "string" && missing.length === 0;
+    detail = `name=${m.name} skills=${m.skills} missing=[${missing}]`;
+  } catch (e) {
+    detail = `manifest unreadable: ${(e as Error).message}`;
+  }
+  report("runtime-manifest-codex-resolves-skills", ok, detail);
 }
-report("runtime-manifest-codex-resolves-skills", ok, detail);
+
+// Antigravity keeps its manifest in the provider directory and resolves skills at the plugin root.
+function checkAntigravityManifest(root: string): { ok: boolean; detail: string } {
+  try {
+    const m = JSON.parse(readFileSync(join(root, ".antigravity-plugin", "plugin.json"), "utf8"));
+    if (m.name !== "lean-flow") return { ok: false, detail: `expected name lean-flow, got ${m.name}` };
+
+    const missing = PLUGIN_SKILLS.filter((s) =>
+      !statSync(join(root, "skills", s, "SKILL.md"), { throwIfNoEntry: false })?.isFile(),
+    );
+    if (missing.length > 0) {
+      return { ok: false, detail: `missing default skills/ SKILL.md: ${missing.join(", ")}` };
+    }
+
+    const extras: unknown[] = m.skills === undefined ? [] : [m.skills].flat();
+    const invalid = extras.filter((dir) =>
+      typeof dir !== "string" || !dir.trim() || isAbsolute(dir) ||
+      !statSync(join(root, dir), { throwIfNoEntry: false })?.isDirectory(),
+    );
+    if (invalid.length > 0) {
+      return { ok: false, detail: `invalid extra skills directories: ${JSON.stringify(invalid)}` };
+    }
+    return { ok: true, detail: `name=${m.name} default skills/=${PLUGIN_SKILLS.length} extra directories=${extras.length}` };
+  } catch (e) {
+    return { ok: false, detail: `manifest check failed: ${(e as Error).message}` };
+  }
+}
+
+const antigravityCase = "runtime-manifest-antigravity-resolves-skills";
+
+{
+  const root = mkdtempSync(join(tmpdir(), "lf-layout-"));
+  try {
+    const manifestDir = join(root, ".antigravity-plugin");
+    mkdirSync(manifestDir);
+    const manifestPath = join(manifestDir, "plugin.json");
+    writeFileSync(manifestPath, JSON.stringify({ name: "lean-flow" }));
+    const expected = `missing default skills/ SKILL.md: ${PLUGIN_SKILLS.join(", ")}`;
+    const finding = checkAntigravityManifest(root);
+    report(
+      `${antigravityCase}-missing-default`,
+      !finding.ok && finding.detail === expected,
+      finding.detail,
+    );
+
+    for (const skill of PLUGIN_SKILLS) {
+      const skillDir = join(root, "skills", skill);
+      mkdirSync(skillDir, { recursive: true });
+      writeFileSync(join(skillDir, "SKILL.md"), "");
+    }
+    mkdirSync(join(root, "extras"));
+    writeFileSync(manifestPath, JSON.stringify({ name: "lean-flow", skills: ["./extras", "./missing"] }));
+    const extraFinding = checkAntigravityManifest(root);
+    report(
+      `${antigravityCase}-missing-extra`,
+      !extraFinding.ok && extraFinding.detail === 'invalid extra skills directories: ["./missing"]',
+      extraFinding.detail,
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+}
+
+const antigravity = checkAntigravityManifest(REPO_ROOT);
+report(antigravityCase, antigravity.ok, antigravity.detail);
 
 // --- summary --------------------------------------------------------------------------------
 

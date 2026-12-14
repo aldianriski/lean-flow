@@ -1,17 +1,17 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-02
+last_updated: 2026-12-14
 update_trigger: Skill/component added, the loop changed, or an integration point changed
 status: current
 ---
 
 # lean-flow — Architecture
 
-> **Style:** a Claude Code **plugin** — a skill library + one conductor. Not a layered application;
-> the "architecture" is how the skills *compose* into a loop. Curated, not copied (ADR-001).
+> **Style:** a **plugin** with a skill library and one conductor.
+> The skills compose into a loop (ADR-001).
 
 ## Stack
-- A Claude Code plugin: `skills/*/SKILL.md` auto-discovered at root, one manifest per host (`.claude-plugin/` · `.codex-plugin/`) — seen in `.claude-plugin/plugin.json`
+- Claude Code, Codex, and Antigravity use manifests and the shared `skills/*/SKILL.md` tree. DeepSeek Harness and Deep Code CLI use [skills folders](../../INSTALL.md#skills-folder-hosts-deepseek-harness-and-deep-code-cli).
 - Maintainer tooling is TypeScript on Bun with no build step; the conformance engine stays shell (ADR-051) — seen in `bunfig.toml`, `scripts/lib/conformance-engine.sh`
 - Checks read their figures from the versioned standard at run time — seen in `spec/STANDARD.md`, `scripts/lib/check-doc-caps.ts`
 
@@ -24,9 +24,10 @@ status: current
 ## Directory structure
 
 ```
-spec/             STANDARD.md (the LEAN DOCUMENTATION STANDARD, v0.18.2) · CHANGELOG.md
-                                versioned independently of plugin.json — the SSOT (ADR-023)
+spec/             STANDARD.md · CHANGELOG.md — versioned independently of the plugin (ADR-023)
 .claude-plugin/   plugin.json · marketplace.json        (lockstep versions)
+.codex-plugin/    plugin.json                           (lockstep version)
+.antigravity-plugin/  plugin.json                       (lockstep version)
 packs/            CONTRACT.md · <family>.md · examples/ — workflow packs any agent follows alone (ADR-055)
 examples/         second-session/ — a disposable orders project for trying the handoff loop
 skills/           16 skills (auto-discovered at root)
@@ -71,8 +72,7 @@ package.json      root manifest. Bun runs TypeScript directly: the manifest has 
                   `sh scripts/qa-check.sh` — REQUIRED, not stylistic: this manifest is the first
                   rung-1 hit in the repo's history and outranks `.gate-command` (rung 4), so a
                   script that skipped the gate would silently re-point System verify (ADR-033).
-                  Carries NO `version` — plugin versions live in the three `.*-plugin/*.json`
-                  manifests and a second number here would be a second SSOT (ADR-032)
+                  Plugin versions live in the four `.*-plugin/*.json` manifests (ADR-032)
 tsconfig.base.json  strict: true + noUncheckedIndexedAccess; tsconfig.json extends it
 bunfig.toml       test timeout only — no plugins, no preload, no framework
 test/             gate-discovery/ — guards ADR-033: a discovered gate still runs the declared one
@@ -83,10 +83,9 @@ TECH-DEBT.md · README.md · INSTALL.md · GUIDE.md · CHANGELOG.md · AGENTS.md
 ```
 
 **The TypeScript tooling owes no `spec/STANDARD.md` §2 rows** — §2 is a *documentation* lifecycle standard
-(ADR-012) covering Root files · `spec/` · `.claude/` · the `docs/` tree, and carries no code-tree rows
-at all; `scripts/`, `evals/` and `skills/` already sit outside it. Ruled at SPRINT-083 G2 (D4) by
-reading §2, not by defaulting. One constraint came with it: **no new directory may be named
-`*-plugin`** — `check-manifest-lockstep.sh` globs `.*-plugin/*.json` and enrols a match automatically.
+(ADR-012) covering root files, `spec/`, `.claude/` and `docs/` (SPRINT-083 G2 D4).
+The lockstep guard automatically enrols JSON files in `*-plugin` directories, which are reserved
+for host manifests.
 
 `evals/` is **maintainer-oriented** — it targets *this* repo and no consumer invokes it. `scripts/`
 no longer is, and that changed deliberately: **ADR-027 amended ADR-008 to make executable code here
