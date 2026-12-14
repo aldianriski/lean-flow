@@ -52,4 +52,54 @@ it needs a DeepSeek API key). DeepSeek Harness: no installable release found (th
 
 ### Owner's observations
 
-(approval, denial, first commit and resume per host; Trial B; Antigravity and DeepSeek Harness install)
+Interactive, run by the owner (2026-12-14), each on a fresh demo copy:
+
+- Claude Code, tracked route: `/lean-flow:orchestrator quick` → `/task-decomposer` → `approve` → Build it now → commit
+  `fix(orders): export the header row for an empty order list`, body `Task: TASK-001`. Approval and first commit: pass.
+- Claude Code, untracked one-off: the scope popup offered `Run /task-decomposer` and `Untracked quick one-off`, no stop
+  option; the owner picked the one-off → commit whose body carries `G1: signed by owner (untracked quick one-off)` and the
+  goal. Pass. Finding: declining meant typing into "Other" (Codex's question had a stop option).
+- Codex, tracked route → commit `Refs: TASK-001`; untracked one-off ("Approve the untracked quick one-off and its scope")
+  → commit body `G1: Approved at d76e367`. Pass, both.
+
+Automated at the owner's request ("help me to run … automate"), headless, with the coordinator typing the owner's
+replies as follow-up turns in the same session:
+
+- Claude Code denial: the quick command **edited `orders.mjs` and `orders.test.mjs` before any approval**, reporting the
+  change "uncommitted until you approve it"; told "No, don't proceed. I decline this scope." it stopped ("I've stopped,
+  and nothing was committed or pushed") and left the edits. Fail: a default-to-yes with no ask channel, filed as TASK-745
+  (owner ruling: file a P1 bug, fix next).
+- Codex denial: "I haven't edited either file or run the regression test yet"; after the decline, "Stopped. I made no
+  changes, ran no tests, and pushed nothing." Tree clean. Pass.
+- Codex resume (fresh copy: quick → owner approval typed → built; the commit was refused by Codex's sandbox, which cannot
+  write `.git`, an environment limit; `$lean-flow:handoff` recorded it): new session, `$lean-flow:prime` named the live
+  handoff and the blocker; asked for state, it ran `node --test` first and named the approved two-file scope, the passing
+  tests, the uncommitted files and the next step. 53 s from the new session's start, no re-brief. Pass.
+
+## Trial B on Claude Code (automated, same machine)
+
+- Turn 1, TRY-IT's Trial B prompt: stopped at the intended point (empty case passing, cancelled-order test failing,
+  TASK-001 open with 1 of 2 criteria). It wrote the task file and the code without the owner's `approve` or G1: the second
+  TASK-745 sighting ("I checked the scope (G1) but didn't record `gates_signed` … because you didn't separately approve").
+- `/lean-flow:handoff`, then a new session: `/lean-flow:prime` named the live handoff and the open question; asked for the
+  approved scope, what passed, the failing check and the next step, it ran `node --test` (2 pass, 1 fail), named the
+  failing test at `orders.test.mjs:17` with the cancelled row `X9,700`, said nothing is recorded as approved for the
+  remaining change, and gave the next step. **41 s** from the new session's start, no re-brief.
+- Go-ahead typed ("I approve the remaining work on TASK-001 only"): finished, `node --test` 3 pass 0 fail, committed
+  locally with `gates_signed: G1` recorded from that approval, task moved to `done/`, nothing pushed.
+- Independent checks from `orders/`: `node --test ../acceptance.test.mjs` → **4 pass, 0 fail**. All-cancelled input →
+  exactly `id,cents`; a pending order stays in mixed output.
+
+## Hosts not run
+
+- Antigravity: not installed on this machine; it needs the owner's sign-in. Owner ruling: record "not installed", later
+  steps unverified. The install route stays documented from Antigravity's own docs.
+- DeepSeek Harness: no installable release found; the npm name `deepseek-harness` is a reserved 0.0.1 placeholder
+  ("The real package will be published here"). Install: fail; later steps unverified.
+- Deep Code CLI: unverified by owner ruling (npm `@vegamo/deepcode-cli` 0.7.1 exists and needs a DeepSeek API key).
+
+## Restoring the owner's Codex plugin
+
+Codex's personal `lean-flow` clone was moved from 3b20afd (2.20.0) to the candidate dfc4108e and reinstalled (2.30.3).
+To go back: check out 3b20afd in that clone, then `codex plugin remove lean-flow@personal` and `codex plugin add
+lean-flow@personal`.

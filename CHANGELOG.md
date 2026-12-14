@@ -19,6 +19,7 @@ status: current
 ### Added
 - The second-session demo ships in `examples/second-session/`, outside the plugin payload (SPRINT-195 T6, TASK-742).
 - Added the Antigravity manifest and documented skills-folder installation for DeepSeek Harness and Deep Code CLI (SPRINT-195 T7, TASK-743).
+- INSTALL's **Host status** table records what was observed on each host with the SPRINT-195 candidate: Claude Code and Codex install, discover the 16 skills, ask before building, commit and resume (41 s and 53 s); Antigravity was not installed, no DeepSeek Harness release was found, and Deep Code CLI is unverified. INSTALL also documents trying a local checkout on Claude Code and Codex (SPRINT-195 T8, TASK-744).
 
 ### Removed
 - Kimi Code CLI support; 2.30.3 was the last version that shipped it.

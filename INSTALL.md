@@ -32,6 +32,9 @@ claude plugin marketplace update lean-flow
 claude plugin update lean-flow@lean-flow
 ```
 
+To try a local checkout instead, start Claude Code with `claude --plugin-dir /path/to/lean-flow`. If the
+marketplace install is also present, disable it for that session so the checkout is the copy that loads.
+
 ## Codex
 
 Add the GitHub repository as a Codex marketplace:
@@ -53,6 +56,10 @@ $lean-flow:prime Prime this repository.
 You can also enter `/skills` and select any `lean-flow:*` skill. The README's first example uses Claude Code's
 full `/lean-flow:skill-name` form and the rest its `/skill-name` shorthand; in Codex, use the corresponding
 `$lean-flow:skill-name` mention for either.
+
+To try a local checkout, add a plugin entry with `"source": {"source": "local", "path": "<checkout>"}` to a
+personal marketplace file (`~/.agents/plugins/marketplace.json`), then `codex plugin add lean-flow@personal`.
+Adding the repository itself as a marketplace installs the published `dist` branch, not your checkout.
 
 ## Antigravity
 
@@ -81,8 +88,21 @@ Project folders are relative to the project where you run the agent.
 
 - **DeepSeek Harness (`dsh`)** — Use `~/.dsh/skills/` for user scope, or `.dsh/skills/` or
   `.agents/skills/` for project scope. Type `/<skill-name>`, for example `/orchestrator`.
-  Unconfirmed pending the observed run in TASK-744.
+  Not yet observed: no installable DeepSeek Harness release was found (2026-12-14).
 - **Deep Code CLI** — Use `.deepcode/skills/` or `.agents/skills/` for project scope, or
   `~/.deepcode/skills/` or `~/.agents/skills/` for user scope. The first match wins. Type
   `/skills` to list skills and `/<skill-name>` to invoke one, for example `/orchestrator`.
-  Unconfirmed pending the observed run in TASK-744.
+  Unverified: not run yet.
+
+## Host status
+
+Observed on 2026-12-14 with lean-flow 2.30.3 (the SPRINT-195 candidate), installed from a local checkout, on the
+second-session demo (`examples/second-session/`). A step reads "unverified" only where it was not run.
+
+| Host | Version | Install | Discovery | Approval | Denial | First commit | Resume |
+|---|---|---|---|---|---|---|---|
+| Claude Code | 2.1.346 | pass | pass, 16 skills | pass | interactive: not run · headless: **fail**, edits before approval ([TASK-745](docs/work/backlog/TASK-745-headless-claude-code-edits-before-approval.md)) | pass | pass, 41 s |
+| Codex | 0.177.3 | pass | pass, 16 skills | pass | pass | pass | pass, 53 s |
+| Antigravity | not installed | not attempted (needs the owner's sign-in) | unverified | unverified | unverified | unverified | unverified |
+| DeepSeek Harness | none | fail: no installable release found | unverified | unverified | unverified | unverified | unverified |
+| Deep Code CLI | not installed | unverified | unverified | unverified | unverified | unverified | unverified |
