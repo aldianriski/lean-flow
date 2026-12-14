@@ -13,7 +13,7 @@ Compact the current conversation into a handoff document so a fresh agent can co
 re-deriving everything. **Transient, not durable** — this is the conversation's working state, not a
 project record. Pairs with `/prime`: handoff out at session end → `/prime` + read the handoff in.
 `TODO.md` present and no `docs/work/` → v1 · both present → mixed · only `docs/work/` → v2 (existence only, never content).
-On v1 or mixed, name it and refuse to write the status stub — point to `/lean-doc-generator migrate`, the only 2.x path for a v1 tree.
+On v1 or mixed, name it and refuse to write the status stub — point to `/lean-doc-generator migrate`, the only 2.x path for a v1 tree. A lone root `TODO.md` (no `docs/work/`) reads as a v1 store by existence alone, so say so without opening it (only the user knows which it is): if it is the user's own checklist, offer the standalone skills that need no task store (`/diagnose` · `/tdd` · `/prototype` · `/refactor-advisor` · `/diagram` · `/humanizer` · `/council`), which never read, edit or move it; `migrate` runs only on the owner's approval.
 
 ## When to invoke
 

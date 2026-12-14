@@ -12,13 +12,13 @@ An open assumption is marked `**open:**` or asks for confirmation; informational
 
 ## Recommendation and options
 
-Apply this order; advice never selects a mode or signs a gate:
+A finished sprint (every member in `docs/work/done/` or `cancel/`; a member elsewhere is open, even with every box ticked) → advise sprint close, not an execution mode. Otherwise apply this order to the open members; advice never selects a mode or signs a gate:
 
 1. Every member in the proposed run is **AFK and explicitly J0/J1**, with no `needs-info` or open assumptions → recommend `overnight` first. Label it **preparation — pre-flight not yet run** until `night-run.md` Part 1's full pre-flight passes. TD-109 STRICT: any declared J2 blocks launch, even if another task is AFK/J1.
 2. Otherwise, one member, size S, risk low, nothing open → `quick`.
 3. Otherwise, one member → `mvp`; two or more → attended `sprint-bulk`.
 
-No open members → advise sprint close, not an execution mode. Unknown facts prevent the optimistic quick/overnight recommendation; prime's advice names the available attended mode pending intake confirmation.
+Unknown facts prevent the optimistic quick/overnight recommendation; prime's advice names the available attended mode pending intake confirmation.
 
 | Option | One-line reason from the entry facts |
 |---|---|
@@ -46,8 +46,12 @@ attended; the repo has neither `docs/work/` nor `TODO.md` (existence only); and 
 size S and risk low. Then the intake popup offers `/task-decomposer` first (recommended) and **Untracked quick one-off**,
 stating the restated goal, size and risk in the option. Only the owner's explicit pick runs it: G1 only, no task file,
 and the commit body carries the signed G1 (goal · scope · out of scope) after a `G1:` line. Never offer it on a repo with
-`docs/work/` (normal intake), with `TODO.md` only (a v1 layout: name `/lean-doc-generator migrate`, as today), for a
+`docs/work/` (normal intake), with `TODO.md` only (a v1 layout: § A lone TODO.md), for a
 medium- or high-risk or multi-task request, or headless.
+
+## A lone TODO.md
+
+A root `TODO.md` with no `docs/work/` classifies as v1 by existence alone. Never open, read or list its contents to decide, not even to look around: no skill reads it before the owner approves `migrate`. It may be a lean-flow v1 store or the user's own checklist, and only the user knows which. So the refusal offers both routes and the user picks: `/lean-doc-generator migrate`, which runs only on the owner's approval, or a standalone skill that needs no task store (`/diagnose` · `/tdd` · `/prototype` · `/refactor-advisor` · `/diagram` · `/humanizer` · `/council`) and runs on that layout without reading, editing or moving `TODO.md`. A mixed tree (`TODO.md` and `docs/work/`) keeps the migrate-only refusal.
 
 ## Promoted member
 

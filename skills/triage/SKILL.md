@@ -17,7 +17,7 @@ are locked. Re-prioritisation and state changes are **HITL**: propose with reaso
 Pipeline: `/task-decomposer` (intake) → **`/triage`** (groom + re-prioritise) → `/lean-doc-generator promote` (form sprint) → `/orchestrator` (build).
 
 `TODO.md` present and no `docs/work/` → v1 · both present → mixed · only `docs/work/` → v2 (existence only, never content).
-On v1 or mixed, name it and refuse to groom — point to `/lean-doc-generator migrate`, the only 2.x path for a v1 tree.
+On v1 or mixed, name it and refuse to groom — point to `/lean-doc-generator migrate`, the only 2.x path for a v1 tree. A lone root `TODO.md` (no `docs/work/`) reads as a v1 store by existence alone, so say so without opening it (only the user knows which it is): if it is the user's own checklist, offer the standalone skills that need no task store (`/diagnose` · `/tdd` · `/prototype` · `/refactor-advisor` · `/diagram` · `/humanizer` · `/council`), which never read, edit or move it; `migrate` runs only on the owner's approval.
 
 ## When to invoke
 

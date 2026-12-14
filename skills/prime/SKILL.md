@@ -42,7 +42,7 @@ Open DoD = count of `- [ ]` lines under `## Done when` in each member's task fil
 sprint (report per stream when more than one, e.g. `Tasks: 5 open (main: 3 · payments: 2)`); no active
 sprint → fall back to the backlog.
 `TODO.md` present and no `docs/work/` → v1 · both present → mixed · only `docs/work/` → v2 (existence only, never content).
-**On v1 or mixed** — prime reports the `Layout:` row `v1 layout → run /lean-doc-generator migrate`, skips the task count, and continues; it never aborts.
+**On v1 or mixed** — prime reports the `Layout:` row `v1 layout → run /lean-doc-generator migrate`, skips the task count, and continues; it never aborts. On a lone `TODO.md` (v1, not mixed) the row adds that it may be the user's own checklist and names the standalone skills that need no task store (`/diagnose` · `/tdd` · `/prototype` · `/refactor-advisor` · `/diagram` · `/humanizer` · `/council`), which never read, edit or move it; `migrate` runs only on the owner's approval.
 **Coverage (read-only count):** an open `- [ ]` § Closed-when item of a `status: active` epic, and a roadmap row with `Status: active`,
 is **covered** when its mark names `next slice:`, an open task (outside `done/` · `cancel/`), or (rows) an active `EPIC-NNN`; else
 **uncovered**. Count both; `proposed` epics and `planned`/`done` rows exempt. Procedure → `lean-doc-generator/references/epic-coverage.md`.
@@ -81,7 +81,8 @@ session's call. One row covers every skill (one version-scoped root). Out of sco
 3. Compare the base-dir version against the plugin manifest — or, with no version segment, the live-checkout row (above).
 4. Read the LATEST `handoff` entry (§ Handoff status), resolve its live path and recover questions (§ Questions before mode advice) — report only, never write.
 5. Emit the health report (below) — health check ONLY, no inline file summaries. Its first line — the banner itself — carries the **verdict** (ready · stale · blocked, why in one clause) and the next step, so the reader has both before reading a row.
-6. Emit one `Next:` line: uncertain-write reconciliation first, then any `Questions:` digest (§ above), then the advice below, where only the first matching rung fires (the coverage and unprofiled bullets add to it). The first rung's "other open work" is a task in `todo/` to `review/` outside any active sprint, never a backlog item:
+6. Emit one `Next:` line (with several active sprints, one per stream, each matched against the rungs on its own): uncertain-write reconciliation first, then any `Questions:` digest (§ above), then the advice below, where only the first matching rung fires (the coverage and unprofiled bullets add to it). The open-members rung's "other open work" is a task in `todo/` to `review/` outside any active sprint, never a backlog item:
+   - an **active sprint** is finished — every member sits in `docs/work/done/` or `cancel/`; one elsewhere is open, even with every box ticked → `/lean-doc-generator close` for it, one line per stream
    - open members in an **active sprint** → name the mode `orchestrator/references/mode-choice.md` recommends from prime's allowed entry facts (member frontmatter + open-DoD counts). Advice only: name unknown facts for intake confirmation; priming never asks or launches. Other open work → `/orchestrator` intake.
    - no open tasks but the backlog has `state: ready` tasks → `/lean-doc-generator` to promote / close
    - a backlog item with no `state:`, or one `needs-info` → `/triage` to groom
@@ -90,7 +91,7 @@ session's call. One row covers every skill (one version-scoped root). Out of sco
      when an active epic names one, else `; /task-decomposer "<intent>"` for new work. Read the declared `state:`; never re-derive it.
    - uncovered epic conditions or roadmap rows > 0 → also name `/triage` (it lists them), except after the all-blocked rung, where the `Coverage:` row reports them
    - **unprofiled** (slots already checked, never a new file: none of slots 1·2·6 exists → `/lean-doc-generator init`; else the heading search finds no `## Stack` in slot 6, or no slot-6 file → `migrate`) → with work tracked, also name that command;
-     with nothing tracked, it is the `Next:` instead of `/task-decomposer`. Name it, never run it; on a v1/mixed layout skip this bullet and the next (the `Layout:` row's migrate is the `Next:`)
+     with nothing tracked, it is the `Next:` instead of `/task-decomposer`. Name it, never run it; on a v1/mixed layout skip this bullet and the next (the `Layout:` row's route is the `Next:`: migrate on mixed; on a lone `TODO.md`, the owner's choice of migrate or a standalone skill)
    - nothing tracked yet, profiled → `/task-decomposer "<intent>"`
 
 ## Output format

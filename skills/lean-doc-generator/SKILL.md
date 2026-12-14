@@ -49,7 +49,7 @@ SSOT for every standard-owned rule (ADR-023).
 | `/lean-doc-generator init` | **Scaffold a fresh repo** — writes the **repo profile** (Stack, Conventions in use, five business topics: Business goal · Main flows · Invariants · Quality attributes · Non-goals) from the scan, the repo's docs and any matched question set; asks only what none settles, with one reviewed suggestion per applicable prompt; docs-only (never `settings.json`), never overwrites; hands over to migrate when chosen for existing docs. |
 
 `TODO.md` present and no `docs/work/` → v1 · both present → mixed · only `docs/work/` → v2 (existence only, never content).
-`promote` / `close` / epic rollup refuse v1 or mixed by name and point to `/lean-doc-generator migrate` — the only 2.x path accepting one; doc/ADR generation and `migrate` itself are unaffected.
+`promote` / `close` / epic rollup refuse v1 or mixed by name and point to `/lean-doc-generator migrate` — the only 2.x path accepting one; doc/ADR generation and `migrate` itself are unaffected. A lone root `TODO.md` (no `docs/work/`) reads as a v1 store by existence alone, so say so without opening it (only the user knows which it is): if it is the user's own checklist, offer the standalone skills that need no task store (`/diagnose` · `/tdd` · `/prototype` · `/refactor-advisor` · `/diagram` · `/humanizer` · `/council`), which never read, edit or move it; `migrate` runs only on the owner's approval.
 
 ## Migrate (adopt + clean existing docs)
 
