@@ -152,3 +152,21 @@ it was logged in by T5. J2: the owner approved the About change (popup, "Change 
 T6 launched on Codex in worktree s195-t6 from bb0ff9a2.
 consequence · T5 · behaviour:low · governance:low
 review · T5 · self-review · behaviour:low · governance:low
+
+### 2026-12-14 | progress | T6 done: the second-session demo ships in examples/, outside the payload and the test run
+Built by Codex gpt-6.2-sol in worktree s195-t6 (66,133 tokens); it returned `blocked` only because its sandbox could not
+read the parent checkout for a clean `bun test`. The coordinator ran it outside the sandbox: worktree 663 pass, 1 fail,
+2 errors (no node_modules in a worktree), 0 `examples` hits; main at bb0ff9a2 670 pass, 1 fail. The single failure is the
+same in both, `check-epic-archive.ts matches check-epic-archive.sh (differential parity)`, so it predates T6 and goes to
+the close gate. Demo checks in a disposable copy: 1/4, 2/4, 4/4. Four bundle files byte-identical; TRY-IT minus its Kimi
+sentence. Dist dry-run: 100 files, no examples/. Claude review: no findings. The bare gate then failed one cap,
+docs/architecture/overview.md 151 > 150, from the new examples/ line; a two-line docs/ entry was folded into one (150 <=
+150), inside T6's Layers. QA bare gate otherwise 238 pass. Landed by patch, hashes equal.
+Design amendments for T7 from Antigravity's own docs (fetched 2026-12-13, cited in T7's evidence), settled as facts, not
+owner rulings: the manifest omits `skills` (the field names extra directories; the default skills/ at the plugin root is
+always loaded), so the red-first fixture seeds a plugin root with no skills/; Antigravity installs from GitHub's default
+branch (main) or a local path, not dist, so SHIP_FILES stays unless the builder's lockstep needs it. DeepSeek Harness
+(~/.dsh/skills/) and Deep Code CLI (~/.deepcode/skills/ or ~/.agents/skills/, `/<skill>`) come from third-party guides and
+are marked unconfirmed until TASK-744 observes them. T7 launched on Codex in worktree s195-t7 from ec837587.
+consequence · T6 · behaviour:low · governance:low
+review · T6 · scoped-reviewer · behaviour:low · governance:low
