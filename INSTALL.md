@@ -70,8 +70,8 @@ agy plugin install /path/to/lean-flow
 
 Type `/<skill-name>` in Antigravity, for example `/orchestrator`.
 
-Run `agy plugin validate --strict /path/to/lean-flow` to check the checkout. Strict mode treats
-warnings about ignored files such as the root `AGENTS.md` as errors.
+Run `agy plugin validate --strict /path/to/lean-flow` to check the checkout; `--strict` also fails on
+warnings, such as a file or field the loader ignores.
 
 ## Skills-folder hosts: DeepSeek Harness and Deep Code CLI
 

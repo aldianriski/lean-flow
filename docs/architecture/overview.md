@@ -7,8 +7,8 @@ status: current
 
 # lean-flow — Architecture
 
-> **Style:** a **plugin** with a skill library and one conductor.
-> The skills compose into a loop (ADR-001).
+> **Style:** a **plugin** — a skill library + one conductor. Not a layered application;
+> the "architecture" is how the skills *compose* into a loop. Curated, not copied (ADR-001).
 
 ## Stack
 - Claude Code, Codex, and Antigravity use manifests and the shared `skills/*/SKILL.md` tree. DeepSeek Harness and Deep Code CLI use [skills folders](../../INSTALL.md#skills-folder-hosts-deepseek-harness-and-deep-code-cli).
@@ -72,7 +72,8 @@ package.json      root manifest. Bun runs TypeScript directly: the manifest has 
                   `sh scripts/qa-check.sh` — REQUIRED, not stylistic: this manifest is the first
                   rung-1 hit in the repo's history and outranks `.gate-command` (rung 4), so a
                   script that skipped the gate would silently re-point System verify (ADR-033).
-                  Plugin versions live in the four `.*-plugin/*.json` manifests (ADR-032)
+                  Carries NO `version` — plugin versions live in the four `.*-plugin/*.json`
+                  manifests and a second number here would be a second SSOT (ADR-032)
 tsconfig.base.json  strict: true + noUncheckedIndexedAccess; tsconfig.json extends it
 bunfig.toml       test timeout only — no plugins, no preload, no framework
 test/             gate-discovery/ — guards ADR-033: a discovered gate still runs the declared one

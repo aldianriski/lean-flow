@@ -26,15 +26,15 @@ layers-exclusion and skill-resolution fixtures change.
 
 ## Done when
 
-- [ ] An Antigravity manifest, at the path and shape Antigravity's docs give (cited in evidence), carries the lockstep
+- [x] An Antigravity manifest, at the path and shape Antigravity's docs give (cited in evidence), carries the lockstep ✓ .antigravity-plugin/plugin.json per antigravity.google/docs/build-plugins (cited in evidence/TASK-743): 2.30.3, D2 description, default skills/; layout case runtime-manifest-antigravity-resolves-skills red first on a plugin root with no skills/, then 43/0
       version and D2's description and resolves all 16 skills, shown by a fixture like the runtime-manifest
       resolves-skills case that runs red first on a manifest pointing nowhere.
-- [ ] Every versioned manifest stays in lockstep in both the QA leg and the dist builder, with the README footer equal;
+- [x] Every versioned manifest stays in lockstep in both the QA leg and the dist builder, with the README footer equal; ✓ live lockstep: four manifests 2.30.3 incl. Antigravity; QA leg fixture antigravity-version-drift and builder test 'Antigravity manifest out of lockstep refuses by name' fail by name; layers-observed excludes the manifest with a retained case; README footer equal
       layers-observed excludes the new manifest; each changed guard has a retained must-FAIL case with its named finding.
-- [ ] INSTALL.md has an Antigravity section and one skills-folder section covering DeepSeek Harness and Deep Code CLI
+- [x] INSTALL.md has an Antigravity section and one skills-folder section covering DeepSeek Harness and Deep Code CLI ✓ INSTALL: Antigravity section (GitHub main or local path, /orchestrator, validate) and one skills-folder section for DeepSeek Harness and Deep Code CLI (folders, /<skill>, unconfirmed until TASK-744); dist dry-run lists the Claude Code route's 100 files
       (copy or link `skills/*` into the host's skills folder), each with its invocation form and the branch it installs
       from; a dist dry-run listing shows the files each documented dist route needs.
-- [ ] Negative: a manifest that resolves no skill, or a version-drifted manifest, fails its fixture; the Claude Code and
+- [x] Negative: a manifest that resolves no skill, or a version-drifted manifest, fails its fixture; the Claude Code and ✓ seeded no-skills and missing-extra manifests and a version-drifted manifest each FAIL by name; Claude Code and Codex INSTALL commands unchanged (evidence diff)
       Codex install routes are unchanged.
 
 ## Touches
