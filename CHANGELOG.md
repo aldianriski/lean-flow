@@ -16,6 +16,9 @@ status: current
 
 ## Unreleased
 
+### Added
+- The second-session demo ships in `examples/second-session/`, outside the plugin payload (SPRINT-195 T6, TASK-742).
+
 ### Removed
 - Kimi Code CLI support; 2.30.3 was the last version that shipped it.
 

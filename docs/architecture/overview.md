@@ -28,6 +28,7 @@ spec/             STANDARD.md (the LEAN DOCUMENTATION STANDARD, v0.18.2) · CHAN
                                 versioned independently of plugin.json — the SSOT (ADR-023)
 .claude-plugin/   plugin.json · marketplace.json        (lockstep versions)
 packs/            CONTRACT.md · <family>.md · examples/ — workflow packs any agent follows alone (ADR-055)
+examples/         second-session/ — a disposable orders project for trying the handoff loop
 skills/           16 skills (auto-discovered at root)
   flow/                                                  opt-in conductor
   prime/ lean-doc-generator/ orchestrator/ task-decomposer/ triage/
@@ -44,8 +45,7 @@ skills/           16 skills (auto-discovered at root)
     orchestrator/references/coordinator.md        multi-session work: a coordinator session + one lane session per stream or repo · mode-choice.md: the recommended run mode at each hand-off · sprint-bulk-run.md: pre-run sweep + post-G2 park-continue-ask rule
   lean-doc-generator/templates/   34 canonical doc templates (core; +2 non-core: DESIGN · QA-TESTCASE = 36 total)
 .claude/          CLAUDE.md (shape) · CONTEXT.md (vocab · loop · gates · modes — SSOT)
-docs/             architecture/ · development/ · deployment/ · adr/ · DECISIONS.md · LEARNINGS.md
-                  · research/ · qa/
+docs/             architecture/ · development/ · deployment/ · adr/ · DECISIONS.md · LEARNINGS.md · research/ · qa/
   work/             <status>/TASK-NNN-<slug>.md — the task store, status = folder (backlog · todo · in_progress · review · done · cancel);
                     a sprint lists its members by reference (## Members)
   epic/             EPIC-NNN-<slug>.md + INDEX.md — multi-sprint outcomes (ADR-014 era; archive/ once closed)

@@ -25,12 +25,12 @@ a safe first try.
 
 ## Done when
 
-- [ ] examples/second-session/ holds orders/ (README, orders.mjs, orders.test.mjs), TRY-IT.md and acceptance.test.mjs
+- [x] examples/second-session/ holds orders/ (README, orders.mjs, orders.test.mjs), TRY-IT.md and acceptance.test.mjs ✓ examples/second-session/ holds orders/ (README, orders.mjs, orders.test.mjs), TRY-IT.md, acceptance.test.mjs; four byte-identical to the bundle, TRY-IT minus its Kimi sentence (Claude Code and Codex only)
       from the owner's bundle, each read before commit; TRY-IT's host lines name only supported hosts.
-- [ ] The four independent checks, re-run in a disposable copy, pass 1/4 on the original, 2/4 after the header fix and
+- [x] The four independent checks, re-run in a disposable copy, pass 1/4 on the original, 2/4 after the header fix and ✓ evidence/TASK-742: node --test ../acceptance.test.mjs in a disposable copy: 1/4 original, 2/4 after the header fix, 4/4 after filtering
       4/4 after filtering, recorded in evidence.
-- [ ] The README links the demo.
-- [ ] Negative: the dist dry-run's file listing contains no `examples/` path, and the repo's own test run and gate do not
+- [x] The README links the demo. ✓ README 'Try it.' line links examples/second-session/TRY-IT.md
+- [x] Negative: the dist dry-run's file listing contains no `examples/` path, and the repo's own test run and gate do not ✓ bun test lists no examples/ file (pathIgnorePatterns; 0 hits, coordinator run); qa-check runs no test discovery; dist dry-run 100 files, no examples/ path
       execute the demo's tests (observed).
 
 ## Touches
