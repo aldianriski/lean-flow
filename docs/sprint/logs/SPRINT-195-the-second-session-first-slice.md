@@ -170,3 +170,19 @@ branch (main) or a local path, not dist, so SHIP_FILES stays unless the builder'
 are marked unconfirmed until TASK-744 observes them. T7 launched on Codex in worktree s195-t7 from ec837587.
 consequence · T6 · behaviour:low · governance:low
 review · T6 · scoped-reviewer · behaviour:low · governance:low
+
+### 2026-12-14 | progress | T7 done: Antigravity manifest in lockstep; DeepSeek Harness and Deep Code CLI by skills folder
+Built by Codex gpt-6.2-sol in worktree s195-t7 (115,750 tokens), status ready. `.antigravity-plugin/plugin.json` per
+Antigravity's docs (cited in evidence): 2.30.3, D2's description, `skills` omitted (default skills/). Guards: layout case
+runtime-manifest-antigravity-resolves-skills, red first on a plugin root with no skills/ and on a missing extra directory;
+QA lockstep leg and dist builder each refuse a drifted Antigravity manifest by name (existing glob/derivation, new retained
+cases); layers-observed excludes the manifest, with a retained case. On main: layout 43/0, lockstep fixtures all green,
+layers 2/0 (47 underlying), builder test 10/0, live lockstep four manifests at 2.30.3. Antigravity installs from GitHub
+main or a local path, so SHIP_FILES is unchanged; the Claude Code dist dry-run lists 100 files.
+Claude review, two doc findings, fixed in a coordinator commit (fd41a1aa): Medium (Standards), the build compressed
+overview prose past what the 150-line cap needed and dropped "Curated, not copied (ADR-001)" and ADR-032's second-SSOT
+rationale, restored at the same line count (150); Low, INSTALL said the root AGENTS.md fails strict validation, which was
+never observed, now the documented rule only. agy, dsh and Deep Code CLI are not installed here; their routes are observed
+in T8.
+consequence · T7 · behaviour:material · governance:low
+review · T7 · scoped-reviewer · behaviour:material · governance:low
