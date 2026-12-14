@@ -3,8 +3,8 @@ sprint: 195
 slug: the-second-session-first-slice
 epic: EPIC-028
 owner: Maintainer
-last_updated: 2026-12-13
-status: active
+last_updated: 2026-12-14
+status: closed
 plan_commit: aaecdc76
 gates_signed: G1,G2 @ 5c307703
 update_trigger: sprint execute/close events
@@ -148,5 +148,46 @@ blocked by a recorded failure), and Trial B shows a fresh session naming scope, 
 
 | File | Task | Change (WHY) | Risk | Test |
 |------|------|--------------|------|------|
+| `scripts/lib/tick-box.ts` · `evals/run-record-line-fixtures.ts` | T1 | refuse an unusable `sprint:` stamp before writing | med | record-line fixtures 131/0, 3 red first |
+| `.kimi-plugin/` (deleted) · lockstep, layout, layers guards and fixtures · README · INSTALL · GUIDE · overview · setup · LEARNINGS rule | T2 | Kimi support ends (D4) | low | fixtures green, seeded FAILs by name |
+| `skills/prime/SKILL.md` · `orchestrator/references/mode-choice.md` | T3 | one finished-sprint definition; prime names close first | low | 4-state scratch exercise, Codex R2 CLEAR |
+| prime · orchestrator · flow · task-decomposer · triage · handoff · lean-doc-generator SKILL.md · mode-choice · README | T4 | explain a lone TODO.md from a listing; offer a standalone route | med | real `claude -p` on 4 shapes; store fixtures green |
+| README · INSTALL · `.claude-plugin/*.json` · `.codex-plugin/plugin.json` · GitHub About | T5 | D2's line; fully qualified first command | low | census 0; `gh repo view` |
+| `examples/second-session/` · `bunfig.toml` · README · overview | T6 | in-repo demo outside payload and test run | low | 1/4, 2/4, 4/4; bun test, dist listing |
+| `.antigravity-plugin/plugin.json` · lockstep/layout/layers guards and builder test · INSTALL · README · GUIDE · overview · TRY-IT | T7 | Antigravity manifest; skills-folder hosts | med | layout 43/0, lockstep, builder 10/0 |
+| INSTALL § Host status · evidence | T8 | observed host matrix | low | Trial B 4/4; TASK-745 filed |
 
 ## Retro
+
+**Retrieval check** — no miss. L-341 drove T4's up-front census of every refusal restatement (none surfaced late); L-277's
+`--plugin-dir` trap was met and worked around in T8; L-284 (run the changed skill for real) was confirmed by T4. No
+contradiction with a prior L-NNN or ADR.
+
+**Cost** — shape: coordinator inline for T3, T4, T5 and T8; Codex gpt-6.2-sol built T1, T2, T6, T7 in worktrees
+(67,669 + 79,588 + 66,133 + 115,750 = 329,140 tokens); Codex reviews T3 (9,017 + one uncounted round) and T4 (14,618 +
+14,158); three Sonnet fresh readers (builder check, two exercises); headless proof runs about 5.3 USD (T4 2.93, T8 about
+2.4) plus T8's Codex turns (one counted, 21,695). Claude session tokens: unavailable (an attended session writes no cost
+row, L-333). 8 members delivered.
+
+**Worked**
+- The G2 builder check caught 8 design-vs-Done-when contradictions before any build; two needed an owner ruling, the rest
+  were settled in the design.
+- Real host dispatch found what reading could not: T4's agent opening TODO.md (fixed) and T8's headless default-to-yes
+  (TASK-745).
+- The hybrid route: Codex built the code-heavy tasks; Claude reviews found two doc problems in T7 that the build's own
+  checks could not see.
+
+**Friction**
+- The host's outbound network dropped for about an hour; the first three Codex launches failed with no work done.
+- Codex's sandbox could not read the parent checkout for `bun test` (T6) or write `.git` (T8); the coordinator ran those.
+- T7's build compressed overview prose past what the 150-line cap needed (restored); T2/T5's frozen censuses could not
+  pass (L-342).
+- The owner's interactive T8 run was too manual; the rest was automated headless with replies typed as follow-up turns.
+
+**Pattern candidate** — L-342 (census Done-when names its exclusions) and L-343 (prove a gate headless with a decline),
+both count 1; L-284 and L-277 now count 2, due for promotion at the next promote.
+
+**Buckets routed** — Shipped → CHANGELOG `## Unreleased` (Added, Removed, Fixed with root causes, Known issues). Tech debt →
+TD-336 (Windows-only epic-archive parity failure), TD-337 (TRY-IT host lines stale). Follow-ups → TASK-746 (remaining host
+rows), TASK-747 (decline option in the one-off popup), both `origin: close-retro`; TASK-745 was filed during T8. Learnings →
+L-342, L-343; L-284 and L-277 bumped.

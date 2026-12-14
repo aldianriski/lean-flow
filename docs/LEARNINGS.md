@@ -151,6 +151,22 @@ A worker's nested `claude -p` can be refused by the host's classifier (SPRINT-16
 
 ---
 
+## L-343 [tags: process] [status: active]: **A gate is proven headless only by a run that declines, because an agent with no ask channel can build before approval and still stop at the commit.** SPRINT-195 T8: headless Claude Code edited both demo files before any approval in the denial run and in Trial B, then stopped on "no" with the edits left behind; an earlier headless run of the same command had stopped clean, and every approval-path run looked correct. Only the decline exposed it (TASK-745).
+- seen: 2026-12-14 (SPRINT-195 T8, denial run and Trial B)
+- count: 1
+- promoted: no
+- related: L-284 · L-293 · CONTEXT § Gates (absence is not consent)
+
+---
+
+## L-342 [tags: process] [status: active]: **A census written into a Done-when must name the history it excludes, or G2 meets the archived records and the criterion cannot pass.** SPRINT-195's Kimi and old-pitch censuses ("zero references outside …") hit ADRs, rotated changelogs, the epic, done tasks and evidence, none in the frozen exclusion lists; both needed a G2 scope-change and an owner ruling, and an excluded path named in the amended box then tripped layers-completeness until it moved to `Cites:`.
+- seen: 2026-12-13 (SPRINT-195 G2, T2 and T5)
+- count: 1
+- promoted: no
+- related: L-315 · L-270 (apply the consumer's exclusions first)
+
+---
+
 ## L-341 [tags: process] [status: active]: **A task that changes a rule must find every other shipped file that restates it before G2, or each restatement surfaces later as a finding outside the task's Layers.** SPRINT-194 changed four rules (when quick may build untracked, where prime sends a blocked backlog, when a blocked task co-promotes, how migrate treats an unknown reader). Each design edited the rule's home file. Codex then found the old rule restated elsewhere: GUIDE.md, flow's Feed, the night-run entry table, the generator's lifecycle row and triage's dependency line. Each needed a park, an owner ruling, a scope-change and another review: three parks and four extra Codex rounds for five one-line fixes. A census of the rule's wording across `skills/`, GUIDE.md and README before G2 would have put those files in `Layers:` at promote.
 - seen: 2026-12-13 (SPRINT-194 T2, T3 and T4: five sibling restatements found by Codex after the build)
 - count: 1
@@ -627,8 +643,9 @@ SPRINT-172 made the error both ways. T3's first draft judged 9 must-FAIL fixture
 ---
 
 ## L-284 [tags: process] [status: active]: **To show a skill change on real input, run the changed skill headless from a pinned clone in a scratch worktree.** SPRINT-159 showed /triage, /diagnose, /prime, /flow and migrate this way, each from `--plugin-dir` on a clone of the commit, in a worktree or a scratch copy, for $0.37 to $2.00 a run. The runs found what reading the diff did not: /triage set a tier from a fact it checked, /diagnose confirmed a root cause with a tagged probe, migrate edited a frozen changelog link. The installed copy of the plugin never sees an unreleased change (L-277).
-- seen: 2026-11-02 (SPRINT-159 T3, T4, T5)
-- count: 1
+- seen: 2026-11-02 (SPRINT-159 T3, T4, T5) · 2026-12-13 (SPRINT-195 T4: a simulated reader of the edited text reported no
+  read of TODO.md; the real `claude -p` dispatch showed the agent opening it, twice, before the fix)
+- count: 2
 - promoted: no
 - related: L-277 · L-282 · ADR-056
 
@@ -683,8 +700,10 @@ SPRINT-172 made the error both ways. T3's first draft judged 9 must-FAIL fixture
 ---
 
 ## L-277 [tags: tooling] [status: active]: **An interactive session started with `--plugin-dir` can still load the installed copy of the same plugin, while a headless run loads the checkout.** SPRINT-155's first two clinic `init` runs were started interactively with `--plugin-dir` pointing at the lean-flow checkout. Both loaded the installed 2.19.1 instead: they lacked the checkout's existing-docs guard, deleted the repo's spec and rewrote its README, and were discarded. Headless runs with the same flag loaded the checkout, and a third interactive run loaded it only with the installed plugin disabled. Nothing in the session said which copy won; the base directory a skill prints is the only tell. Durable form: prove a checkout's behaviour headless, or with the installed copy disabled, and read the skill's printed base directory before trusting the output.
-- seen: 2026-11-01 (SPRINT-155 T1/T2 clinic init attempts)
-- count: 1
+- seen: 2026-11-01 (SPRINT-155 T1/T2 clinic init attempts) · 2026-12-14 (SPRINT-195 T8: disabling the installed
+  `lean-flow@lean-flow` for the session with `--settings '{"enabledPlugins":{...: false}}'` made `--plugin-dir` load only
+  the checkout, interactive and headless; the init event read `lean-flow@inline`)
+- count: 2
 - promoted: no
 - related: CLAUDE.md § plugin-cache traps · L-275 (another run lost before it could count)
 

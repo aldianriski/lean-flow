@@ -2,7 +2,7 @@
 epic: 028
 slug: the-second-session
 owner: Maintainer
-last_updated: 2026-12-13
+last_updated: 2026-12-14
 status: active
 member_sprints: [SPRINT-195]
 update_trigger: a member sprint closes, or a decision lands that changes the outcome
@@ -42,7 +42,7 @@ review's shell probe script (its cases live in the TS fixture harness).
 
 | Sprint | Theme | Status | What it contributed to the outcome |
 |---|---|---|---|
-| [SPRINT-195](../sprint/SPRINT-195-the-second-session-first-slice.md) | The Second Session, first slice | active | — (filled at close) |
+| [SPRINT-195](../sprint/SPRINT-195-the-second-session-first-slice.md) | The Second Session, first slice | closed | Conditions 1 and 2: the review's defects fixed, D2's line on every first surface, the demo in `examples/` with a recorded Trial B. Condition 3 in part: Kimi removed, Antigravity added, Claude Code and Codex rows observed; TASK-745 (headless default-to-yes) and TASK-746 (remaining hosts) carry the rest. |
 
 ## Decisions
 
@@ -66,17 +66,18 @@ review's shell probe script (its cases live in the TS fixture harness).
 
 ## Closed when
 
-- [ ] The first page and the first command agree, and the review's defects are gone: the README, GitHub About
+- [x] The first page and the first command agree, and the review's defects are gone: the README, GitHub About
   and every manifest carry D2's line and a fully qualified first command; `tick-box` refuses an empty,
   malformed or duplicate `sprint:` before writing; a lone root `TODO.md` is explained, with a standalone route,
   before any migrate offer; and prime advises closing a finished sprint before new work.
-  → TASK-737, TASK-739, TASK-740, TASK-741
-- [ ] The orders demo ships in the repo outside the plugin payload, and a recorded same-machine run on it shows
+  → TASK-737, TASK-739, TASK-740, TASK-741 · closed by SPRINT-195
+- [x] The orders demo ships in the repo outside the plugin payload, and a recorded same-machine run on it shows
   a fresh session naming the approved scope, what passed, the failing check and the next step without a
-  re-brief. → TASK-742, TASK-744
+  re-brief. → TASK-742, TASK-744 · closed by SPRINT-195 (Trial B on Claude Code: 41 s, no re-brief, 4/4)
 - [ ] Each supported host (D4) has a published row with version, date and the observed outcome for install,
   discovery, approval, denial, first commit and resume, and Kimi is gone from the shipped surface.
-  → TASK-738, TASK-743, TASK-744
+  → TASK-745, TASK-746 (SPRINT-195 removed Kimi, added the hosts and observed Claude Code and Codex; Antigravity,
+  DeepSeek Harness and Deep Code CLI rows and Claude Code's headless denial remain)
 - [ ] Three outside developers each install from the README and finish one task on their own repo; their
   friction is recorded in a research note, and every blocking friction is fixed or filed (from EPIC-027).
   → next slice: outside trials

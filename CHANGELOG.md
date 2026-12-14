@@ -21,14 +21,17 @@ status: current
 - Added the Antigravity manifest and documented skills-folder installation for DeepSeek Harness and Deep Code CLI (SPRINT-195 T7, TASK-743).
 - INSTALL's **Host status** table records what was observed on each host with the SPRINT-195 candidate: Claude Code and Codex install, discover the 16 skills, ask before building, commit and resume (41 s and 53 s); Antigravity was not installed, no DeepSeek Harness release was found, and Deep Code CLI is unverified. INSTALL also documents trying a local checkout on Claude Code and Codex (SPRINT-195 T8, TASK-744).
 
+### Known issues
+- Run headless (`claude -p`, no ask channel), Claude Code can edit files before the owner approves the scope; it still stops before committing. Interactive sessions and Codex ask first. Tracked as TASK-745.
+
 ### Removed
 - Kimi Code CLI support; 2.30.3 was the last version that shipped it.
 
 ### Fixed
-- **`tick-box` refuses empty, malformed, or duplicate sprint stamps before writing** (SPRINT-195 T1, TASK-737). Maintainer-only.
-- **`/prime` advises closing a finished sprint before new work** (SPRINT-195 T3, TASK-739): a sprint whose every member sits in `done/` or `cancel/` gets `/lean-doc-generator close`, one line per stream, ahead of every backlog rung; mode-choice checks it before recommending a mode.
-- **A lone root `TODO.md` is explained, not just refused** (SPRINT-195 T4, TASK-740): every skill that refuses a v1 layout says a `TODO.md` with no `docs/work/` reads as a v1 store by its name alone, checks that from a file listing without opening the file, and offers either `migrate` (on the owner's approval) or a standalone skill that needs no task store. A mixed tree keeps the migrate-only refusal; the README says this before the first command.
-- **The first promise and the first command match what `quick` does** (SPRINT-195 T5, TASK-741): the README, every manifest and the GitHub About now read "Know what you approved, what passed, and what's left when you reopen your coding agent."; the opening says small fixes get scope approval, the proving check and a local commit, and larger ones a design approval and a task record; the first example is the fully qualified `/lean-flow:orchestrator quick …`, and shorter forms are labelled shorthand.
+- **`tick-box` refuses empty, malformed, or duplicate sprint stamps before writing** (SPRINT-195 T1, TASK-737). Maintainer-only. Root cause: the stamp pattern matched only a valid value, so an unusable field read as "no stamp" and skipped both checks.
+- **`/prime` advises closing a finished sprint before new work** (SPRINT-195 T3, TASK-739): a sprint whose every member sits in `done/` or `cancel/` gets `/lean-doc-generator close`, one line per stream, ahead of every backlog rung; mode-choice checks it before recommending a mode. Root cause: prime's first-match rungs had no finished-sprint rung, so an all-blocked backlog line could win.
+- **A lone root `TODO.md` is explained, not just refused** (SPRINT-195 T4, TASK-740): every skill that refuses a v1 layout says a `TODO.md` with no `docs/work/` reads as a v1 store by its name alone, checks that from a file listing without opening the file, and offers either `migrate` (on the owner's approval) or a standalone skill that needs no task store. A mixed tree keeps the migrate-only refusal; the README says this before the first command. Root cause: the existence-only layout rule refused a lone `TODO.md` without saying why or offering another route.
+- **The first promise and the first command match what `quick` does** (SPRINT-195 T5, TASK-741): the README, every manifest and the GitHub About now read "Know what you approved, what passed, and what's left when you reopen your coding agent."; the opening says small fixes get scope approval, the proving check and a local commit, and larger ones a design approval and a task record; the first example is the fully qualified `/lean-flow:orchestrator quick …`, and shorter forms are labelled shorthand. Root cause: the headline promised scope and design sign-off and a failing test, which `quick` does not give.
 
 ## v2.30.3 — entry points and docs say what the loop does (2026-12-13)
 

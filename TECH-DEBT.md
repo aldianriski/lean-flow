@@ -1910,3 +1910,16 @@ status: current
     138 promotions against the header census's 141 (SPRINT-193 promote).
   - Mitigation: give each a pointer line with its disposition, read from the commit that collapsed it. A hypothesis.
   - Evidence: SPRINT-193 promote entry (Execution Log, census after the rulings)
+
+- **TD-336** severity: minor | status: open | created: Sprint-195 (close retro)
+  - Summary: **`check-epic-archive.ts matches check-epic-archive.sh (differential parity)` fails on this Windows host and passes
+    on Linux.** `bun test` on main gave 670 pass, 1 fail (fixture `evals/fixtures/epic-state/r-nonmember-attrib`) during T6,
+    while the off-host gate on b2cf412b gave 672 pass, 0 fail.
+  - Mitigation: diff the two checkers' stdout on that fixture on Windows; suspect line endings or path separators. A hypothesis.
+  - Evidence: SPRINT-195 Execution Log, T6 and system-verify entries
+
+- **TD-337** severity: trivial | status: open | created: Sprint-195 (close retro)
+  - Summary: **`examples/second-session/TRY-IT.md` still marks DeepSeek Harness and Deep Code CLI "unconfirmed pending
+    TASK-744"** after TASK-744 closed; INSTALL now says "no installable release found" and "unverified".
+  - Mitigation: reword both lines to match INSTALL when TASK-746 observes those hosts.
+  - Evidence: SPRINT-195 T8 (INSTALL § Host status)

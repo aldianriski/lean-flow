@@ -1,0 +1,40 @@
+---
+id: TASK-747
+title: "Give the untracked quick one-off popup an explicit decline option"
+type: bug
+epic: EPIC-028
+priority: P2
+size: S
+risk: low
+autonomy: HITL
+class: execution
+tier: P
+origin: close-retro
+depends-on: []
+---
+
+# TASK-747 — Give the untracked quick one-off popup an explicit decline option
+
+## Why
+
+In SPRINT-195 T8 the owner tried to decline at Claude Code's G1 popup for an untracked quick one-off and could not: it
+offered only `Run /task-decomposer` and `Untracked quick one-off`, so declining meant typing into "Other". Codex's
+equivalent question offered a stop option. mode-choice § Untracked one-off names only the two options.
+
+## Done when
+
+- [ ] The untracked-one-off popup offers a third option that stops with nothing written (e.g. "Stop here").
+- [ ] Exercised on Claude Code with the demo: picking it ends the run with a clear next step and a clean tree.
+- [ ] Negative: picking either other option behaves as today.
+
+## Touches
+
+skills/orchestrator/references/mode-choice.md · docs/work/evidence/TASK-747/ · CHANGELOG.md
+
+## Assumes
+
+- none
+
+## Tracker
+
+SPRINT-195 Retro (T8 finding)

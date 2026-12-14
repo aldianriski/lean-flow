@@ -230,3 +230,10 @@ review · T8 · self-review · behaviour:low · governance:low
 `gate-remote.ts` ran b2cf412b on the VPS: `bun test` 672 pass, 0 fail (rc 0); `QA-CHECK: 249 pass, 0 fail` (rc 0). The
 Windows-only `check-epic-archive` differential-parity failure seen during T6 does not reproduce on Linux, so it is a
 host-specific issue for the Retro, not a close blocker.
+
+### 2026-12-14 | handoff | reconciled at close -- goal and next steps shipped as T1 to T8; the three open questions answered in the G2 and T7 entries; owner actions done in T5 and T8
+handoff-status: spent
+handoff-path: C:\Users\HYPE AMD\AppData\Local\Temp\handoff-sprint-195-start.md
+
+### 2026-12-14 | close | SPRINT-195 closed: 8 of 8 members done, Retro and buckets in the sprint file
+See § Retro. EPIC-028 conditions 1 and 2 ticked; condition 3 stays open, covered by TASK-745 and TASK-746.
