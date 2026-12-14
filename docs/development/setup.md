@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-13
+last_updated: 2026-12-14
 update_trigger: Install steps, environment variables, or dev tooling changed
 status: current
 ---

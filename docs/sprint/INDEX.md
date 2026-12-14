@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-13
+last_updated: 2026-12-14
 update_trigger: A sprint is closed and archived (DOCS_Guide §11)
 status: current
 ---

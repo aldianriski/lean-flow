@@ -96,7 +96,7 @@ Project folders are relative to the project where you run the agent.
 
 ## Host status
 
-Observed on 2026-12-14 with lean-flow 2.30.3 (the SPRINT-195 candidate), installed from a local checkout, on the
+Observed on 2026-12-14 with the SPRINT-195 candidate of lean-flow 2.30.4, installed from a local checkout, on the
 second-session demo (`examples/second-session/`). A step reads "unverified" only where it was not run.
 
 | Host | Version | Install | Discovery | Approval | Denial | First commit | Resume |

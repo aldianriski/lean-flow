@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-13
+last_updated: 2026-12-14
 update_trigger: A learning confirmed at Sprint Close, or a learning promoted to a durable rule
 status: current
 ---

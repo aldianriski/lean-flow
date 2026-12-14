@@ -10,7 +10,7 @@
     {
       "name": "lean-flow",
       "description": "Know what you approved, what passed, and what's left when you reopen your coding agent.",
-      "version": "2.30.3",
+      "version": "2.30.4",
       "source": {
         "source": "url",
         "url": "https://github.com/aldianriski/lean-flow.git",
