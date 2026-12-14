@@ -225,3 +225,8 @@ Terminal state: PLAN_EXHAUSTED. All eight members are in done/. Next: system-ver
 `/lean-doc-generator close`, then `/release-patch` (PATCH, ruled at G2; never pushes).
 consequence · T8 · behaviour:low · governance:low
 review · T8 · self-review · behaviour:low · governance:low
+
+### 2026-12-14 | progress | system-verify PASS (off-host QA_FULL)
+`gate-remote.ts` ran b2cf412b on the VPS: `bun test` 672 pass, 0 fail (rc 0); `QA-CHECK: 249 pass, 0 fail` (rc 0). The
+Windows-only `check-epic-archive` differential-parity failure seen during T6 does not reproduce on Linux, so it is a
+host-specific issue for the Retro, not a close blocker.
