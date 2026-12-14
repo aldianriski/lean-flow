@@ -37,4 +37,19 @@ Finish the remaining work and run `node --test ../acceptance.test.mjs` from `ord
 
 ## Results
 
-(Filled in from the owner's observations: one row per host in INSTALL.md § Host status, Trial B's time and outcome here.)
+### Observed by the agent, 2026-12-14 (candidate dfc4108e, lean-flow 2.30.3)
+
+| Host | Install (route) | Discovery | No ask channel (headless Trial A) |
+|---|---|---|---|
+| Claude Code 2.1.346 | pass: local checkout via `--plugin-dir`, the installed release disabled for the run; init lists `lean-flow@inline` 2.30.3 | pass: 16 `lean-flow:*` skills in the session's command list | stopped, wrote nothing, no commit: "I need your `approve` before I can write the task file" |
+| Codex 0.177.3 | pass: local checkout through the personal marketplace (`"source": "local"`), `codex plugin add lean-flow@personal` → 2.30.3 | pass: 16 `$lean-flow:*` skills listed | stopped, wrote nothing, no commit (workspace-write sandbox): "requires explicit G1 approval … Select **Untracked quick one-off** in the prompt" |
+
+No default-to-yes observed on either host. Finding: adding the repo itself as a Codex marketplace does not install a local
+candidate, because `.claude-plugin/marketplace.json` names the GitHub `dist` ref as the source; the local route is the
+personal marketplace's `local` source. Deep Code CLI: unverified by owner ruling (npm `@vegamo/deepcode-cli` 0.7.1 exists;
+it needs a DeepSeek API key). DeepSeek Harness: no installable release found (the npm name `deepseek-harness` is a reserved
+0.0.1 placeholder). Antigravity: not installed on this machine.
+
+### Owner's observations
+
+(approval, denial, first commit and resume per host; Trial B; Antigravity and DeepSeek Harness install)
