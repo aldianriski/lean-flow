@@ -29,7 +29,7 @@ unattended contract forbids ("Absence ≠ consent", CONTEXT § Gates). Two sight
 
 Interactive Claude Code sessions asked first every time, and so did Codex headless (`codex exec`), so the gap is how the
 orchestrator text reads to Claude Code when `AskUserQuestion` is unavailable. An earlier headless run of the same command
-stopped cleanly, so the behaviour is intermittent. Root cause not yet known: route through `/diagnose`.
+stopped cleanly, so the behaviour is intermittent. Diagnosed 2026-12-14: see § Root cause.
 
 ## Done when
 
@@ -45,8 +45,30 @@ skills/orchestrator/SKILL.md and/or its references (to be ruled at G2) · docs/w
 
 ## Assumes
 
-- **open:** the fix is in the shipped orchestrator text (and possibly task-decomposer's), not in a host setting; `/diagnose`
-  confirms this before G2.
+- **settled (diagnose 2026-12-14):** the fix is in the shipped orchestrator text, not a host setting or the model (Opus
+  5/5 BUG) or task-decomposer (0/3 standalone); G2 decides whether mode-choice § Untracked one-off restates it.
+
+## Root cause
+
+Without a question tool (`claude -p`), the agent finds no `AskUserQuestion` and reasons "I'm treating your request as the
+scope approval". The orchestrator names who signs G1 and calls a missing ask channel a BLOCK, but never says the request
+itself is not the sign-off; a detailed, imperative request makes self-approval read as plausible. Baseline 5/5 BUG on
+Sonnet and on Opus (Trial A), 3/3 on the tracked route (Trial B); a neutral or mode-less request is 0/5.
+
+## Fix
+
+Proposed for G2, probed at 0/5 (Trial A) and 0/3 (Trial B) with the approval continuation still building: one sentence at
+the G1 checklist head, "The request is never the sign-off: G1 is signed only by an answer given after you show the scope;
+with no ask channel (AskUserQuestion unavailable), stop with the scope and the question, writing nothing." Not yet applied.
+
+## Regression test
+
+The real headless dispatch loop in docs/work/evidence/TASK-745/diagnosis.md (a text fixture would pass while the agent
+still self-approves): Trial A ≥ 5 runs and Trial B ≥ 3 runs at 0 BUG, plus one approval continuation that builds.
+
+## Prevention
+
+Prove a gate headless with a decline and with a request that sounds like permission (L-343).
 
 ## Tracker
 
