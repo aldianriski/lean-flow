@@ -107,3 +107,15 @@ reworded the sentence; M3 (a resumed headless reply built an untracked one-off, 
 predates this fix) is filed as a follow-up by owner ruling. Final wording: Trial A 0/5, Trial B 0/3, and the resume
 continuation built test-first and committed with a clean tree. Spend about 4.1 USD over 19 runs, over the 3 USD estimate
 by the owner-approved re-proof. Evidence: `docs/work/evidence/TASK-745/proof.md`.
+consequence · T2 · behaviour:material · governance:high
+review · T2 · scoped-reviewer · behaviour:material · governance:high
+
+### 2026-12-15 | progress | T1 Codex negative observed; T2 built, reviewed and box 1 ticked; final-text smoke green
+T1 box 3, Codex half: Codex's personal clone moved to 2cdbc740 and `lean-flow@personal` re-added (cache carried the
+sentence); `codex exec` on Trial A asked for a route and G1 approval and wrote nothing; after one approval turn it built
+test-first and passed both tests; its sandbox refused the commit (`.git` read-only), the same Codex limit T8 recorded.
+The clone was restored to 5d24439b and the plugin re-added (cache no longer carries the sentence). T2: Codex review gave
+one medium (Stop here could fall through to `/task-decomposer`) and two lows; one builder retry made the stop terminal in
+mode-choice itself (SKILL.md is at its cap and outside T2's Layers); the re-review found it resolved, nothing new.
+Final shipped text (after T2): Trial A 0/3 BUG on a smoke re-run. Spend about 4.7 USD in headless runs plus four Codex
+calls. Remaining: the owner-attended Claude Code run (TASK-747 boxes 2–3, TASK-745 box 3's interactive half).
