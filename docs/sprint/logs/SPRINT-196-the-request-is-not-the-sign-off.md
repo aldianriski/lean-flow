@@ -3,7 +3,7 @@ sprint: 196
 slug: the-request-is-not-the-sign-off
 owner: Maintainer
 last_updated: 2026-12-15
-status: active
+status: closed
 update_trigger: an Execution Log entry is appended
 ---
 
@@ -125,3 +125,7 @@ skipped unless they matter for quality; focus is improving the plugin, not servi
 ticked as waived, never as observed; their wording is unchanged. Basis: the stop branch was reviewed twice by Codex and
 made terminal; an interactive session already has its popup, so T1's sentence only narrows it; the headless risk is
 proven (Trial A 0/5 + 0/3, Trial B 0/3, resume builds; Codex asks then builds). G2 re-confirmed by the same ruling.
+
+### 2026-12-15 | close | SPRINT-196 closed: 2 of 2 members done, Retro and buckets in the sprint file
+See § Retro. EPIC-028 condition 3 stays open, covered by TASK-746 (deprioritised by owner ruling); TASK-745 done. The
+root `HANDOFF-LEDGER.md` 2026-12-14 entry this sprint resumed is reconciled there (spent).

@@ -4,7 +4,7 @@ slug: the-request-is-not-the-sign-off
 epic: EPIC-028
 owner: Maintainer
 last_updated: 2026-12-15
-status: active
+status: closed
 plan_commit: 5eec488b
 gates_signed: G1,G2 @ 47dd1c00
 update_trigger: sprint execute/close events
@@ -83,5 +83,38 @@ tree, and the other two options behave as today.
 
 | File | Task | Change (WHY) | Risk | Test |
 |------|------|--------------|------|------|
+| `skills/orchestrator/SKILL.md` | T1 | G1's lead line says the request is never the sign-off and names the approvals that count | Med | headless Trial A 0/5, Trial B 0/3, resume builds |
+| `skills/orchestrator/references/mode-choice.md` | T1, T2 | one restating sentence (T1); Stop here as a terminal third option (T2) | Low | Codex review ×2 (T2 re-review clean); final-text smoke 0/3 |
+| `CHANGELOG.md` | T1, T2 | `## Unreleased` → Fixed lines with root causes | Low | read |
+| `docs/work/evidence/TASK-745/proof.md` | T1 | the proof runs, Codex negative, waiver | Low | — |
+| `docs/work/evidence/TASK-747/exercise.md` | T2 | review record and waiver | Low | — |
 
 ## Retro
+
+**Retrieval check** — no miss. L-284 and L-277 (promoted at this promote) set T1's proof: a headless run from the checkout
+with the installed copy disabled, its init event naming the loaded copy; L-343 set the request that sounds like
+permission. No contradiction with a prior L-NNN or ADR.
+
+**Cost** — shape: coordinator inline, one Sonnet builder check (68,896 tokens), four Codex reviews and two Codex proof
+turns (50,399 + 25,600 + 29,842 + 17,301 + 51,112 = 174,254 tokens), headless Claude Code proof runs about 4.6 USD over
+22 runs (2 baseline, 16 proof, 2 resume, 3 smoke; one re-proof after the Codex rewording, owner-approved over the 3 USD
+estimate). Claude session tokens: unavailable (an attended session writes no cost row, L-333). 2 members delivered.
+
+**Worked**
+- The diagnosis harness, rebuilt with a resume leg, made the fix provable without a human: a red baseline (2/2), then
+  0/5 and 0/3 on two wordings and a 0/3 smoke after T2.
+- The builder check caught two design contradictions (a dangling colon, the overnight collision) before any edit.
+- Codex review found what the proofs did not ask (approval provenance, a stop that could fall through, M3).
+
+**Friction**
+- Three Done-when boxes could only be proven by the owner at a popup; the owner waived them after the build (L-344).
+- MSYS `sed -i` rewrote two CRLF ledgers to LF during promote; normalised back before commit.
+- The session started on the 2.30.3 cached plugin; triage and promote followed the repo's 2.30.4 text by hand.
+
+**Pattern candidate** — L-344 (flag human-only Done-when boxes at G2) at count 2, due at the next promote; L-345
+(approval proofs check the route) at count 1.
+
+**Buckets routed** — Shipped → CHANGELOG `## Unreleased` → Fixed (both bugs, each with its root cause). Tech debt → none.
+Follow-ups → TASK-748 (a resumed headless reply builds an untracked one-off; filed mid-sprint from T1's Codex review,
+`needs-info`). Learnings → L-344, L-345. TASK-746 is now unblocked by TASK-745 but deprioritised by the owner's ruling
+(focus on the plugin, not host breadth); its `state:` is left to the next triage.

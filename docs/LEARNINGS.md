@@ -151,6 +151,22 @@ A worker's nested `claude -p` can be refused by the host's classifier (SPRINT-16
 
 ---
 
+## L-345 [tags: process] [status: active]: **A proof that an approved run still builds checks that it built, not that it built on a route the routing allows.** SPRINT-196 T1's negative box asked that an approved run still build and commit, and the `--resume` "approve" continuation did, test-first and committed. Codex's review then saw what the proof did not ask: the headless run had built an untracked quick one-off, which mode-choice offers only in an attended session. Durable form: an approval-continuation proof names the route it should take and checks the run took it (TASK-748).
+- seen: 2026-12-15 (SPRINT-196 T1, Codex review M3)
+- count: 1
+- promoted: no
+- related: L-343 · L-284 · TASK-748
+
+---
+
+## L-344 [tags: process] [status: active]: **A Done-when box only a human at a popup can prove becomes a manual run the owner may refuse, so flag it at intake or G2 and design an automatic proof or a waiver then.** SPRINT-195 T8's attended host runs were the sprint's main friction ("too manual"); SPRINT-196 froze three boxes that needed the owner at a Claude Code popup, and after the build the owner ruled them waived ("saya tidak mau melakukan proses manual lagi"). Headless `claude -p`, `--resume` turns and `codex exec` proved everything else without a human. Durable form: at intake and G2, mark any box whose only proof is an attended run, and settle then whether it is reworded to an automatic proof or waived, instead of after the build.
+- seen: 2026-12-14 (SPRINT-195 T8, attended host runs) · 2026-12-15 (SPRINT-196, three popup boxes waived by owner ruling)
+- count: 2
+- promoted: no
+- related: L-343 · L-284 · CONTEXT § Gates
+
+---
+
 ## L-343 [tags: process] [status: active]: **A gate is proven headless only by a run that declines, because an agent with no ask channel can build before approval and still stop at the commit.** SPRINT-195 T8: headless Claude Code edited both demo files before any approval in the denial run and in Trial B, then stopped on "no" with the edits left behind; an earlier headless run of the same command had stopped clean, and every approval-path run looked correct. Only the decline exposed it (TASK-745).
 - seen: 2026-12-14 (SPRINT-195 T8, denial run and Trial B)
 - count: 1

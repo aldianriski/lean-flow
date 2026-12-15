@@ -1,6 +1,6 @@
 ---
 owner: Maintainer
-last_updated: 2026-12-14
+last_updated: 2026-12-15
 update_trigger: Sprint completed and changes reflected in docs
 status: current
 ---
@@ -18,7 +18,7 @@ status: current
 
 ### Fixed
 - Headless Claude Code no longer treats a detailed request as the G1 sign-off: the orchestrator now says the request is never the sign-off, and with no ask channel and no recorded sign-off a run stops with the scope and the question, writing nothing (SPRINT-196 T1, TASK-745).
-- The untracked quick one-off popup now offers **Stop here**, which writes nothing and names the next step, beside `/task-decomposer` and the one-off (SPRINT-196 T2, TASK-747).
+- The untracked quick one-off popup now offers **Stop here**, which writes nothing and names the next step, beside `/task-decomposer` and the one-off; it had named only those two, so declining meant typing into Other (SPRINT-196 T2, TASK-747).
 
 ---
 

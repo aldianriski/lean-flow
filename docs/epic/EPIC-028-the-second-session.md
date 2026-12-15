@@ -43,7 +43,7 @@ review's shell probe script (its cases live in the TS fixture harness).
 | Sprint | Theme | Status | What it contributed to the outcome |
 |---|---|---|---|
 | [SPRINT-195](../sprint/archive/SPRINT-195-the-second-session-first-slice.md) | The Second Session, first slice | closed · `ca3c8dba` | Conditions 1 and 2: the review's defects fixed, D2's line on every first surface, the demo in `examples/` with a recorded Trial B. Condition 3 in part: Kimi removed, Antigravity added, Claude Code and Codex rows observed; TASK-745 (headless default-to-yes) and TASK-746 (remaining hosts) carry the rest. |
-| [SPRINT-196](../sprint/SPRINT-196-the-request-is-not-the-sign-off.md) | The Request Is Not the Sign-Off | active | — (filled at close) |
+| [SPRINT-196](../sprint/SPRINT-196-the-request-is-not-the-sign-off.md) | The Request Is Not the Sign-Off | closed · (sha at archive) | Condition 3 in part: Claude Code's headless denial fixed and proven (TASK-745: Trial A 0/5, Trial B 0/3, an approve reply still builds; Codex asks then builds); the one-off popup gained Stop here (TASK-747). TASK-746 (remaining host rows) still carries the rest, deprioritised by the owner. |
 
 ## Decisions
 
@@ -78,7 +78,8 @@ review's shell probe script (its cases live in the TS fixture harness).
 - [ ] Each supported host (D4) has a published row with version, date and the observed outcome for install,
   discovery, approval, denial, first commit and resume, and Kimi is gone from the shipped surface.
   → TASK-745, TASK-746 (SPRINT-195 removed Kimi, added the hosts and observed Claude Code and Codex; Antigravity,
-  DeepSeek Harness and Deep Code CLI rows and Claude Code's headless denial remain)
+  DeepSeek Harness and Deep Code CLI rows and Claude Code's headless denial remain; SPRINT-196 fixed the headless denial,
+  TASK-745 done)
 - [ ] Three outside developers each install from the README and finish one task on their own repo; their
   friction is recorded in a research note, and every blocking friction is fixed or filed (from EPIC-027).
   → next slice: outside trials
