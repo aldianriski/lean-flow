@@ -96,3 +96,14 @@ interactive negative; (4) G1 and G2 signed, order T1 then T2, headless proof bud
 Sweep closed: no retained member has an open assumption; the J2/HITL steps are the owner run (3) and the Codex clone move (2).
 builder-check · T1 · 2 contradictions · 3 questions · by coordinator: sentence before the BLOCK clause, scoped to no recorded sign-off; prompts in TRY-IT; resume leg added; owner ruling: restate in mode-choice
 builder-check · T2 · 0 contradictions · 2 questions · by coordinator: Stop here in the options sentence, Next names the restated goal; owner ruling: attended owner run proves boxes 2-3
+consequence · T1 · behaviour:material · governance:high
+review · T1 · scoped-reviewer · behaviour:material · governance:high
+
+### 2026-12-15 | progress | T1 boxes 1–2 ticked; box 3 waits on the Codex leg and the owner run
+Baseline on the unchanged text: Trial A 2/2 BUG (both committed), so the loop reproduces the defect. First wording: Trial A
+0/5, Trial B 0/3, resume built. Codex review (scoped reviewer, cross-model, `codex exec` read-only): no high; M1 (approval
+routes), M2 (`gates_signed:` provenance) and a low (one long sentence) went to one builder retry by owner ruling, which
+reworded the sentence; M3 (a resumed headless reply built an untracked one-off, which mode-choice never offers headless;
+predates this fix) is filed as a follow-up by owner ruling. Final wording: Trial A 0/5, Trial B 0/3, and the resume
+continuation built test-first and committed with a clean tree. Spend about 4.1 USD over 19 runs, over the 3 USD estimate
+by the owner-approved re-proof. Evidence: `docs/work/evidence/TASK-745/proof.md`.
