@@ -43,8 +43,10 @@ Each offer returns `promote` · `stop` · `<mode>` with its task/sprint and entr
 
 The one build that skips `/task-decomposer`. Offer it only when all four hold: the intake named `quick`; the session is
 attended; the repo has neither `docs/work/` nor `TODO.md` (existence only); and the request is one task you restate as
-size S and risk low. Then the intake popup offers `/task-decomposer` first (recommended) and **Untracked quick one-off**,
-stating the restated goal, size and risk in the option. Only the owner's explicit pick runs it: G1 only, no task file,
+size S and risk low. Then the intake popup offers `/task-decomposer` first (recommended), **Untracked quick one-off**,
+stating the restated goal, size and risk in the option, and **Stop here** last ("leave this request untracked and make no
+changes"). On **Stop here**, change no file and run no skill, not even `/task-decomposer`: return `stop` and emit only
+`Next: /task-decomposer "<the restated goal>"` as advice. Only a pick of **Untracked quick one-off** runs the one-off: G1 only, no task file,
 and the commit body carries the signed G1 (goal · scope · out of scope) after a `G1:` line. A request that names `quick` is
 never that pick and never the G1 sign-off (orchestrator § G1). Never offer it on a repo with
 `docs/work/` (normal intake), with `TODO.md` only (a v1 layout: § A lone TODO.md), for a
