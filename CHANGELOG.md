@@ -14,7 +14,13 @@ status: current
 
 ---
 
-## Unreleased
+## v2.30.5 — the request is never the sign-off (2026-12-15)
+
+**PATCH**: no new skill; the roster stays at 16, and the standard stays spec 0.22.0. The orchestrator's G1 gate now says
+the request itself is never the sign-off, so headless Claude Code with no ask channel stops with the scope and the question
+instead of building, and the untracked one-off popup offers Stop here. SPRINT-196, prepared on Codex reviews of both
+skill diffs and the full local gate (239 pass; its one fail came from close edits in the tree while it ran, and that leg
+passed on the clean tree).
 
 ### Fixed
 - Headless Claude Code no longer treats a detailed request as the G1 sign-off: the orchestrator now says the request is never the sign-off, and with no ask channel and no recorded sign-off a run stops with the scope and the question, writing nothing (SPRINT-196 T1, TASK-745).
