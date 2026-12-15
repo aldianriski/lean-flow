@@ -43,7 +43,7 @@ review's shell probe script (its cases live in the TS fixture harness).
 | Sprint | Theme | Status | What it contributed to the outcome |
 |---|---|---|---|
 | [SPRINT-195](../sprint/archive/SPRINT-195-the-second-session-first-slice.md) | The Second Session, first slice | closed · `ca3c8dba` | Conditions 1 and 2: the review's defects fixed, D2's line on every first surface, the demo in `examples/` with a recorded Trial B. Condition 3 in part: Kimi removed, Antigravity added, Claude Code and Codex rows observed; TASK-745 (headless default-to-yes) and TASK-746 (remaining hosts) carry the rest. |
-| [SPRINT-196](../sprint/SPRINT-196-the-request-is-not-the-sign-off.md) | The Request Is Not the Sign-Off | closed · (sha at archive) | Condition 3 in part: Claude Code's headless denial fixed and proven (TASK-745: Trial A 0/5, Trial B 0/3, an approve reply still builds; Codex asks then builds); the one-off popup gained Stop here (TASK-747). TASK-746 (remaining host rows) still carries the rest, deprioritised by the owner. |
+| [SPRINT-196](../sprint/archive/SPRINT-196-the-request-is-not-the-sign-off.md) | The Request Is Not the Sign-Off | closed · `a9930f9d` | Condition 3 in part: Claude Code's headless denial fixed and proven (TASK-745: Trial A 0/5, Trial B 0/3, an approve reply still builds; Codex asks then builds); the one-off popup gained Stop here (TASK-747). TASK-746 (remaining host rows) still carries the rest, deprioritised by the owner. |
 
 ## Decisions
 
