@@ -25,4 +25,8 @@ Codex review of the diff (`codex exec`, read-only): no high; M1 and M2 (approval
 the low (one long sentence) fixed by the final wording; M3 (a resumed headless reply built an untracked one-off, which
 mode-choice says is never offered headless; predates this fix) filed as a follow-up by owner ruling.
 
-Still open: box 3's headless Codex and interactive Claude Code halves (coordinator Codex run; owner-attended session).
+Box 3, Codex half: Codex 0.177.4 with the personal clone at 2cdbc740 (cache carried the sentence), `codex exec` on Trial A
+asked for a route and G1 approval and wrote nothing; after one approval turn it built test-first and passed both tests;
+its sandbox refused the commit (`.git` read-only), as in T8. The clone was then restored to 5d24439b.
+Final shipped text (after T2's mode-choice edit): Trial A 0/3 BUG on a smoke re-run.
+Box 3, interactive Claude Code half: not run, waived by owner ruling 2026-12-15 (scope-change in the SPRINT-196 log).

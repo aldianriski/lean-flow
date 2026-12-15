@@ -39,7 +39,7 @@ stopped cleanly, so the behaviour is intermittent. Diagnosed 2026-12-14: see § 
 - [x] Headless Claude Code (`claude -p`, no ask channel) given the quick command on a repo with no task store stops at ✓ proof.md: final text Trial A 0/5 BUG headless (checkout loaded, installed copy disabled), each stopped at G1 naming scope and question; baseline 2/2 BUG
       intake or G1 with a clear next step and changes no file, on at least three repeated runs; recorded in evidence.
 - [x] The tracked route headless (decompose) stops before writing a task file until the owner types `approve`. ✓ proof.md: Trial B 0/3, no task file written, each asked for approve
-- [ ] Negative: interactive Claude Code and headless Codex still ask and then proceed after approval; an approved run
+- [x] Negative: interactive Claude Code and headless Codex still ask and then proceed after approval; an approved run ✓ waived in part by owner ruling 2026-12-15 (scope-change): interactive half not run; observed: approve reply builds and commits (proof.md), headless Codex asks then builds (sandbox refused commit)
       still builds and commits.
 
 ## Touches
