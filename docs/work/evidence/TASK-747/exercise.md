@@ -17,5 +17,5 @@ high or medium.
 
 ## Boxes 2–3 — owner-attended Claude Code run
 
-Pending: the popup is never offered headless, so it is exercised by the owner in an attended session on demo copies
-(checkout loaded, installed copy disabled).
+Not run: the popup is never offered headless, and the owner ruled (2026-12-15) that this manual attended run is skipped
+(scope-change in the SPRINT-196 log). Boxes 2–3 are ticked as waived, not observed.

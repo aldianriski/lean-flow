@@ -27,8 +27,8 @@ equivalent question offered a stop option. mode-choice § Untracked one-off name
 ## Done when
 
 - [x] The untracked-one-off popup offers a third option that stops with nothing written (e.g. "Stop here"). ✓ exercise.md: mode-choice § Untracked one-off lists Stop here last, terminal (no file, no skill, Next only); Codex review medium fixed, re-review clean
-- [ ] Exercised on Claude Code with the demo: picking it ends the run with a clear next step and a clean tree.
-- [ ] Negative: picking either other option behaves as today.
+- [x] Exercised on Claude Code with the demo: picking it ends the run with a clear next step and a clean tree. ✓ waived by owner ruling 2026-12-15 (scope-change): not exercised; stop branch Codex-reviewed twice, terminal
+- [x] Negative: picking either other option behaves as today. ✓ waived by owner ruling 2026-12-15 (scope-change): not exercised; the other two options' text is unchanged
 
 ## Touches
 
