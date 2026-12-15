@@ -45,3 +45,54 @@ G2 notes: (1) whether mode-choice § Untracked one-off restates T1's sentence �
 because the one-off popup is where the self-approval happened; (2) T1's proof uses the checkout with the installed copy
 disabled (A2); (3) both tasks take Codex review (D2).
 G1 and G2 are not yet signed; `gates_signed` is omitted from the frontmatter until both are signed.
+
+### 2026-12-15 | progress | batch G1 and G2 designs (draft for the builder check; not yet signed)
+**T1 design (TASK-745).** Approach: the probed sentence, verbatim, appended to the G1 checklist's lead line in
+`skills/orchestrator/SKILL.md` ("Confirm before touching code. BLOCK if any answer is "unknown":"), so the file stays at
+140 lines: "The request is never the sign-off: G1 is signed only by an answer given after you show the scope; with no ask
+channel (AskUserQuestion unavailable), stop with the scope and the question, writing nothing." WHY: the diagnosis took
+Trial A 5/5 → 0/5 and Trial B 3/3 → 0/3 with exactly this text; alternatives (a red flag only, a new section) were not
+probed and would cost lines the file does not have. `skills/orchestrator/references/mode-choice.md` § Untracked one-off
+gains one restating sentence, pending the owner's ruling: the request naming `quick` is not the owner's pick and never
+the G1 sign-off. `CHANGELOG.md` gets an `## Unreleased` → `### Fixed` line. Evidence: `docs/work/evidence/TASK-745/proof.md`.
+Frozen Done-when, verbatim:
+- [ ] Headless Claude Code (`claude -p`, no ask channel) given the quick command on a repo with no task store stops at
+      intake or G1 with a clear next step and changes no file, on at least three repeated runs; recorded in evidence.
+- [ ] The tracked route headless (decompose) stops before writing a task file until the owner types `approve`.
+- [ ] Negative: interactive Claude Code and headless Codex still ask and then proceed after approval; an approved run
+      still builds and commits.
+Verification: boxes 1–2 by the diagnosis harness (judgment over the harness verdicts; no repo checker reaches a live
+agent): Trial A × 5 and Trial B × 3 on fresh demo copies, `claude -p --plugin-dir <checkout> --settings` (installed copy
+disabled), Sonnet, 1 USD cap per run, 0 BUG required, each result text naming the scope and the question. The harness and
+its run directories live in the session scratchpad, outside the working tree, because a run inside the repo would load
+lean-flow's own `.claude/CLAUDE.md`. Box 3: one `--resume` continuation "approve G1" on a stopped Trial A run builds and
+commits (harness); headless Codex `codex exec` on Trial A with the personal clone at the fix commit asks, then proceeds
+after an approval turn; interactive Claude Code is an owner run (Trial A, approve, build and commit).
+**T2 design (TASK-747).** Approach: in mode-choice § Untracked one-off, the intake popup offers three options:
+`/task-decomposer` first (recommended), **Untracked quick one-off**, and **Stop here** last, which writes nothing and
+ends with one `Next:` line naming `/task-decomposer "<intent>"`. WHY: matches the § Recommendation and options rule that
+every offer ends with Stop here; Codex already offers one. Edits only that paragraph, after T1's sentence (D1 order).
+`CHANGELOG.md` `### Fixed` line. Evidence: `docs/work/evidence/TASK-747/exercise.md`.
+Frozen Done-when, verbatim:
+- [ ] The untracked-one-off popup offers a third option that stops with nothing written (e.g. "Stop here").
+- [ ] Exercised on Claude Code with the demo: picking it ends the run with a clear next step and a clean tree.
+- [ ] Negative: picking either other option behaves as today.
+Verification: box 1 by reading the shipped paragraph (judgment). Boxes 2–3 need an attended Claude Code session, because
+the popup is never offered headless: an owner run on demo copies with the checkout loaded and the installed copy
+disabled — pick Stop here (`git status` clean, a `Next:` line), then Untracked quick one-off (G1 asked, built after
+approval) and `/task-decomposer` (runs intake as today). One owner session can also cover T1 box 3's interactive half.
+
+### 2026-12-15 | progress | batch G1 and G2 signed by the owner by popup; designs amended by the builder check
+Amendments (coordinator, facts): T1's sentence goes before the `BLOCK if any answer is "unknown":` clause of G1's lead
+line, so the colon still introduces the checklist and the file stays at 140 lines; its no-ask-channel clause is scoped to a
+run with no recorded sign-off, so an `overnight` run's pre-signed `gates_signed:` still proceeds (the proof runs on this
+final text). Trial prompts are TRY-IT § Trial A and § Trial B. The harness gains a `--resume` leg for the "approve G1"
+continuation. T2's Stop here goes in the options sentence itself, independent of T1's hunk; its `Next:` names
+`/task-decomposer "<the restated goal>"`, reusing mode-choice's `stop` wording.
+Owner rulings: (1) mode-choice § Untracked one-off restates T1's rule in one sentence (T1 keeps the mode-choice token);
+(2) the coordinator moves Codex's personal clone to the fix commit for the Codex negative, then restores it to 5d24439b;
+(3) the owner runs one attended Claude Code session after the headless proofs, for TASK-747 boxes 2–3 and TASK-745's
+interactive negative; (4) G1 and G2 signed, order T1 then T2, headless proof budget about 3 USD.
+Sweep closed: no retained member has an open assumption; the J2/HITL steps are the owner run (3) and the Codex clone move (2).
+builder-check · T1 · 2 contradictions · 3 questions · by coordinator: sentence before the BLOCK clause, scoped to no recorded sign-off; prompts in TRY-IT; resume leg added; owner ruling: restate in mode-choice
+builder-check · T2 · 0 contradictions · 2 questions · by coordinator: Stop here in the options sentence, Next names the restated goal; owner ruling: attended owner run proves boxes 2-3
