@@ -119,3 +119,9 @@ one medium (Stop here could fall through to `/task-decomposer`) and two lows; on
 mode-choice itself (SKILL.md is at its cap and outside T2's Layers); the re-review found it resolved, nothing new.
 Final shipped text (after T2): Trial A 0/3 BUG on a smoke re-run. Spend about 4.7 USD in headless runs plus four Codex
 calls. Remaining: the owner-attended Claude Code run (TASK-747 boxes 2–3, TASK-745 box 3's interactive half).
+### 2026-12-15 | scope-change | T1/TASK-745 box 3 interactive half, T2/TASK-747 boxes 2-3: owner-attended popup run waived by owner ruling
+What broke: the three boxes need a human at a Claude Code popup, and the owner ruled (2026-12-15) that manual runs are
+skipped unless they matter for quality; focus is improving the plugin, not serving many users. Impact: the boxes are
+ticked as waived, never as observed; their wording is unchanged. Basis: the stop branch was reviewed twice by Codex and
+made terminal; an interactive session already has its popup, so T1's sentence only narrows it; the headless risk is
+proven (Trial A 0/5 + 0/3, Trial B 0/3, resume builds; Codex asks then builds). G2 re-confirmed by the same ruling.
