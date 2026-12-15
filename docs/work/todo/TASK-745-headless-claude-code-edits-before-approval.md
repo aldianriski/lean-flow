@@ -9,6 +9,8 @@ risk: high
 autonomy: HITL
 class: decision
 tier: P
+authority: J1
+sprint: SPRINT-196
 origin: manual
 state: ready
 depends-on: []

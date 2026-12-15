@@ -9,6 +9,8 @@ risk: low
 autonomy: HITL
 class: execution
 tier: P
+authority: J1
+sprint: SPRINT-196
 origin: close-retro
 state: ready
 depends-on: []

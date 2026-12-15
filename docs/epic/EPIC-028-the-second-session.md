@@ -2,9 +2,9 @@
 epic: 028
 slug: the-second-session
 owner: Maintainer
-last_updated: 2026-12-14
+last_updated: 2026-12-15
 status: active
-member_sprints: [SPRINT-195]
+member_sprints: [SPRINT-195, SPRINT-196]
 update_trigger: a member sprint closes, or a decision lands that changes the outcome
 ---
 
@@ -43,6 +43,7 @@ review's shell probe script (its cases live in the TS fixture harness).
 | Sprint | Theme | Status | What it contributed to the outcome |
 |---|---|---|---|
 | [SPRINT-195](../sprint/archive/SPRINT-195-the-second-session-first-slice.md) | The Second Session, first slice | closed · `ca3c8dba` | Conditions 1 and 2: the review's defects fixed, D2's line on every first surface, the demo in `examples/` with a recorded Trial B. Condition 3 in part: Kimi removed, Antigravity added, Claude Code and Codex rows observed; TASK-745 (headless default-to-yes) and TASK-746 (remaining hosts) carry the rest. |
+| [SPRINT-196](../sprint/SPRINT-196-the-request-is-not-the-sign-off.md) | The Request Is Not the Sign-Off | active | — (filled at close) |
 
 ## Decisions
 
