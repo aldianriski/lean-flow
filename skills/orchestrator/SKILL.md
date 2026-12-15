@@ -31,7 +31,7 @@ Before recon/design, read only the affected area's section of `docs/architecture
 
 ## G1 — Scope gate (all modes, always runs)
 
-Confirm before touching code. BLOCK if any answer is "unknown":
+Confirm before touching code. The request is never the sign-off. G1 is signed only by the owner's explicit approval of the scope you have shown: a popup answer, an owner-approved plan-mode exit, or a later reply. An `overnight` run reads the `gates_signed:` the owner recorded at its batch gates and never writes it itself. Without that approval, stop with the scope and the question, writing nothing. BLOCK if any answer is "unknown":
 - [ ] Goal restated as one verifiable sentence ("done when …")
 - [ ] Size estimated S / M / L — an **L splits before proceeding**
 - [ ] Files likely touched listed; blast radius understood — a small lookup stays inline; for unfamiliar / mature code whose recon would read many files, **recon via the `Explore` agent** (condition (a), bulky output: impl + tests + deps read in its own context)

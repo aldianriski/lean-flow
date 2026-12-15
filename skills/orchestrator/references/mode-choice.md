@@ -45,7 +45,8 @@ The one build that skips `/task-decomposer`. Offer it only when all four hold: t
 attended; the repo has neither `docs/work/` nor `TODO.md` (existence only); and the request is one task you restate as
 size S and risk low. Then the intake popup offers `/task-decomposer` first (recommended) and **Untracked quick one-off**,
 stating the restated goal, size and risk in the option. Only the owner's explicit pick runs it: G1 only, no task file,
-and the commit body carries the signed G1 (goal · scope · out of scope) after a `G1:` line. Never offer it on a repo with
+and the commit body carries the signed G1 (goal · scope · out of scope) after a `G1:` line. A request that names `quick` is
+never that pick and never the G1 sign-off (orchestrator § G1). Never offer it on a repo with
 `docs/work/` (normal intake), with `TODO.md` only (a v1 layout: § A lone TODO.md), for a
 medium- or high-risk or multi-task request, or headless.
 

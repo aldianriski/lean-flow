@@ -14,6 +14,13 @@ status: current
 
 ---
 
+## Unreleased
+
+### Fixed
+- Headless Claude Code no longer treats a detailed request as the G1 sign-off: the orchestrator now says the request is never the sign-off, and with no ask channel and no recorded sign-off a run stops with the scope and the question, writing nothing (SPRINT-196 T1, TASK-745).
+
+---
+
 ## v2.30.4 — the second session, shown and fixed (2026-12-14)
 
 **PATCH**: no new skill; the roster stays at 16, and the standard stays spec 0.22.0. Seven shipped skills change what they
