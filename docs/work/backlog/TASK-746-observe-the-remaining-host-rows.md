@@ -11,6 +11,7 @@ class: execution
 tier: P
 authority: J2
 origin: close-retro
+state: blocked
 depends-on: [TASK-745]
 ---
 

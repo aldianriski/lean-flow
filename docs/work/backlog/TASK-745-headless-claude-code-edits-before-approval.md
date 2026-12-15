@@ -10,6 +10,7 @@ autonomy: HITL
 class: decision
 tier: P
 origin: manual
+state: ready
 depends-on: []
 ---
 

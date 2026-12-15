@@ -10,6 +10,7 @@ autonomy: HITL
 class: execution
 tier: P
 origin: close-retro
+state: ready
 depends-on: []
 ---
 
